@@ -1,0 +1,116 @@
+method,split,budget,accuracy,accuracy_ci95_lo,accuracy_ci95_hi,auc,auc_ci95_lo,auc_ci95_hi,f1,lesion_coverage,coverage_ci95_lo,coverage_ci95_hi,unique_visited,selected,inspection_ratio,latency_per_volume_ms,p95_latency_ms,notes
+Full (dense 512),val,native,0.666667,0.42082,0.888889,0.857143,,,0.785714,1,1,1,512,512,1,1.24519,1.96922,
+Random-K,val,K=1,0.633889,0.514235,0.743119,0.74026,,,0.846154,0.00199218,0.0019434,0.00203877,1,1,0.00195312,,,
+Random-K,val,K=2,0.677389,0.518646,0.815824,0.753247,,,0.814815,0.0038244,0.00372965,0.00392136,2,2,0.00390625,,,
+Random-K,val,K=5,0.696222,0.499252,0.87039,0.753247,,,0.785714,0.00969656,0.0095677,0.00983453,5,5,0.00976562,,,
+Random-K,val,K=10,0.692667,0.477985,0.886278,0.792208,,,0.785714,0.0193784,0.0192362,0.0195317,10,10,0.0195312,,,
+Random-K,val,K=20,0.683833,0.459232,0.889229,0.818182,,,0.785714,0.0388498,0.0385889,0.0390607,20,20,0.0390625,,,
+Random-K,val,K=40,0.674778,0.443515,0.888889,0.818182,,,0.785714,0.0781944,0.0778265,0.0785157,40,40,0.078125,,,
+Uniform-K,val,K=1,0.611111,0.352941,0.833333,0.818182,,,0.758621,0.009511,0.00604327,0.0134407,1,1,0.00195312,,,
+Uniform-K,val,K=2,0.722222,0.5,0.9,0.766234,,,0.814815,0.00363702,0.00140302,0.0062777,2,2,0.00390625,,,
+Uniform-K,val,K=5,0.666667,0.42082,0.888889,0.883117,,,0.785714,0.0139013,0.0109378,0.0167978,5,5,0.00976562,,,
+Uniform-K,val,K=10,0.666667,0.42082,0.888889,0.831169,,,0.785714,0.0213064,0.0187236,0.0238357,10,10,0.0195312,,,
+Uniform-K,val,K=20,0.666667,0.42082,0.888889,0.883117,,,0.785714,0.0396887,0.0380423,0.0410448,20,20,0.0390625,,,
+Uniform-K,val,K=40,0.666667,0.42082,0.888889,0.87013,,,0.785714,0.0803462,0.0777859,0.0833013,40,40,0.078125,,,
+Central-K,val,K=1,0.611111,0.352941,0.833333,0.818182,,,0.758621,0.009511,0.00604327,0.0134407,1,1,0.00195312,,,
+Central-K,val,K=2,0.611111,0.352941,0.833333,0.753247,,,0.758621,0.0196329,0.012406,0.0278268,2,2,0.00390625,,,
+Central-K,val,K=5,0.666667,0.42082,0.888889,0.766234,,,0.785714,0.0472589,0.0301294,0.0665446,5,5,0.00976562,,,
+Central-K,val,K=10,0.666667,0.42082,0.888889,0.792208,,,0.785714,0.0907586,0.0582013,0.12734,10,10,0.0195312,,,
+Central-K,val,K=20,0.666667,0.42082,0.888889,0.779221,,,0.785714,0.174603,0.112265,0.243704,20,20,0.0390625,,,
+Central-K,val,K=40,0.666667,0.42082,0.888889,0.779221,,,0.785714,0.321784,0.21149,0.435856,40,40,0.078125,,,
+probe_topk,val,K=1,0.611111,0.352941,0.833333,0.571429,,,0.758621,0.00382284,0.00177068,0.00585897,1,1,0.00195312,,,
+probe_topk,val,K=2,0.611111,0.352941,0.833333,0.571429,,,0.758621,0.00741145,0.00360295,0.011125,2,2,0.00390625,,,
+probe_topk,val,K=5,0.611111,0.352941,0.833333,0.642857,,,0.758621,0.0212168,0.0105923,0.0322388,5,5,0.00976562,,,
+probe_topk,val,K=10,0.611111,0.352941,0.833333,0.714286,,,0.758621,0.051943,0.0246848,0.0810614,10,10,0.0195312,,,
+probe_topk,val,K=20,0.611111,0.352941,0.833333,0.714286,,,0.758621,0.135236,0.0661481,0.209481,20,20,0.0390625,,,
+probe_topk,val,K=40,0.611111,0.352941,0.833333,0.785714,,,0.758621,0.318198,0.195766,0.442714,40,40,0.078125,,,
+probe_topk_pamd,val,K=1,0.611111,0.352941,0.833333,0.571429,,,0.758621,0.00336081,0.00136678,0.00536638,1,1,0.00195312,,,
+probe_topk_pamd,val,K=2,0.611111,0.352941,0.833333,0.571429,,,0.758621,0.0068091,0.00312107,0.0104948,2,2,0.00390625,,,
+probe_topk_pamd,val,K=5,0.611111,0.352941,0.833333,0.642857,,,0.758621,0.0202987,0.0104908,0.029857,5,5,0.00976562,,,
+probe_topk_pamd,val,K=10,0.611111,0.352941,0.833333,0.714286,,,0.758621,0.0485607,0.0238513,0.0737503,10,10,0.0195312,,,
+probe_topk_pamd,val,K=20,0.611111,0.352941,0.833333,0.714286,,,0.758621,0.130712,0.0641026,0.201954,20,20,0.0390625,,,
+probe_topk_pamd,val,K=40,0.611111,0.352941,0.833333,0.785714,,,0.758621,0.311045,0.188549,0.43679,40,40,0.078125,,,
+ORACLE_burden_topk,val,K=1,0.611111,0.352941,0.833333,0.818182,,,0.758621,0.0199492,0.0152519,0.0248257,1,1,0.00195312,,,NEVER-DEPLOYABLE: ground-truth burden ranking; evaluation-only upper bound.
+ORACLE_burden_topk,val,K=2,0.666667,0.42082,0.888889,0.818182,,,0.785714,0.0393491,0.0301772,0.0488936,2,2,0.00390625,,,NEVER-DEPLOYABLE: ground-truth burden ranking; evaluation-only upper bound.
+ORACLE_burden_topk,val,K=5,0.666667,0.42082,0.888889,0.909091,,,0.785714,0.0946676,0.0729471,0.117172,5,5,0.00976562,,,NEVER-DEPLOYABLE: ground-truth burden ranking; evaluation-only upper bound.
+ORACLE_burden_topk,val,K=10,0.666667,0.42082,0.888889,0.922078,,,0.785714,0.180168,0.140322,0.220721,10,10,0.0195312,,,NEVER-DEPLOYABLE: ground-truth burden ranking; evaluation-only upper bound.
+ORACLE_burden_topk,val,K=20,0.666667,0.42082,0.888889,0.909091,,,0.785714,0.333741,0.263543,0.402634,20,20,0.0390625,,,NEVER-DEPLOYABLE: ground-truth burden ranking; evaluation-only upper bound.
+ORACLE_burden_topk,val,K=40,0.666667,0.42082,0.888889,0.915584,,,0.785714,0.573792,0.466815,0.674648,40,40,0.078125,,,NEVER-DEPLOYABLE: ground-truth burden ranking; evaluation-only upper bound.
+Central-K,val,K=matched-to-DRL-mean,,,,,,,,,,,,,,0.698107,0.84035,Latency-only row: artifact measured central_k at per-volume K = ceil(pooled DRL mean n_selected); diagnostic metrics for this K mix are not defined.
+"Dueling Double DQN (R12, seed0)",val,native (mean K=3.44),0.666667,0.470588,0.882353,0.714286,,,0.75,0.0101496,0.005996,0.0150348,26.2963,3.44444,0.05136,35.0403,39.9682,DRL native budget; classification = frozen probe on mean-pooled selected embeddings.
+"Dueling Double DQN (R12, seed1)",val,native (mean K=3.87),0.888889,0.722222,1,0.883117,,,0.916667,0.0120351,0.00726507,0.017222,19.8333,3.87037,0.038737,33.2021,37.0332,DRL native budget; classification = frozen probe on mean-pooled selected embeddings.
+"Dueling Double DQN (R12, seed2)",val,native (mean K=3.81),0.722222,0.526316,0.888889,0.766234,,,0.782609,0.0122563,0.00931059,0.0154189,21.5741,3.81481,0.0421369,31.745,37.6407,DRL native budget; classification = frozen probe on mean-pooled selected embeddings.
+Full (dense 512),test,native,0.857143,0.684211,1,0.865385,0.640351,1,0.896552,1,1,1,512,512,1,1.02754,1.1678,
+Random-K,test,K=1,0.658095,0.543848,0.761143,0.75,0.4,1,0.928571,0.00199835,0.00193633,0.00206062,1,1,0.00195312,,,
+Random-K,test,K=2,0.732286,0.606099,0.8389,0.759615,0.428571,1,0.928571,0.00388099,0.00382937,0.00393232,2,2,0.00390625,,,
+Random-K,test,K=5,0.8,0.657044,0.912457,0.769231,0.444444,1,0.896552,0.00981573,0.00972062,0.00990518,5,5,0.00976562,,,
+Random-K,test,K=10,0.826619,0.673943,0.945191,0.778846,0.462924,1,0.896552,0.0196895,0.0194394,0.0199859,10,10,0.0195312,,,
+Random-K,test,K=20,0.834048,0.676282,0.955589,0.807692,0.52135,1,0.896552,0.0390176,0.0388083,0.0392199,20,20,0.0390625,,,
+Random-K,test,K=40,0.838,0.678174,0.96195,0.836538,0.577778,1,0.896552,0.0782413,0.077971,0.0785258,40,40,0.078125,,,
+Uniform-K,test,K=1,0.761905,0.564837,0.916667,0.932692,0.783333,1,0.83871,0.00852337,0.00650114,0.010456,1,1,0.00195312,,,
+Uniform-K,test,K=2,0.809524,0.636364,0.952381,0.817308,0.560585,1,0.857143,0.00177723,0.000961652,0.00275634,2,2,0.00390625,,,
+Uniform-K,test,K=5,0.857143,0.684211,1,0.836538,0.583333,1,0.896552,0.0111396,0.00954657,0.0126329,5,5,0.00976562,,,
+Uniform-K,test,K=10,0.809524,0.619048,0.954545,0.875,0.658333,1,0.866667,0.0235718,0.021984,0.0253846,10,10,0.0195312,,,
+Uniform-K,test,K=20,0.857143,0.684211,1,0.875,0.660714,1,0.896552,0.040821,0.0397634,0.0420571,20,20,0.0390625,,,
+Uniform-K,test,K=40,0.809524,0.619048,0.954545,0.884615,0.683756,1,0.866667,0.0806668,0.0793818,0.082086,40,40,0.078125,,,
+Central-K,test,K=1,0.761905,0.564837,0.916667,0.932692,0.783333,1,0.83871,0.00852337,0.00650114,0.010456,1,1,0.00195312,,,
+Central-K,test,K=2,0.761905,0.564837,0.916667,0.9375,0.8,1,0.83871,0.0165784,0.01281,0.0202742,2,2,0.00390625,,,
+Central-K,test,K=5,0.761905,0.55,0.91675,0.9375,0.8,1,0.83871,0.0424487,0.0325596,0.0519077,5,5,0.00976562,,,
+Central-K,test,K=10,0.809524,0.619048,0.954545,0.9375,0.8,1,0.866667,0.0865506,0.0674171,0.10604,10,10,0.0195312,,,
+Central-K,test,K=20,0.761905,0.55,0.92,0.9375,0.8,1,0.83871,0.179055,0.144061,0.214632,20,20,0.0390625,,,
+Central-K,test,K=40,0.761905,0.55,0.92,0.9375,0.8,1,0.83871,0.359044,0.298636,0.418504,40,40,0.078125,,,
+probe_topk,test,K=1,0.619048,0.380952,0.818182,0.75,0.571429,0.928571,0.764706,0.00299416,0.00138416,0.00501336,1,1,0.00195312,,,
+probe_topk,test,K=2,0.619048,0.380952,0.818182,0.8125,0.625,1,0.764706,0.00685306,0.00351976,0.0110152,2,2,0.00390625,,,
+probe_topk,test,K=5,0.619048,0.380952,0.818182,0.8125,0.625,1,0.764706,0.0196011,0.010854,0.0294598,5,5,0.00976562,,,
+probe_topk,test,K=10,0.619048,0.380952,0.818182,0.875,0.7,1,0.764706,0.0409299,0.0222858,0.0605956,10,10,0.0195312,,,
+probe_topk,test,K=20,0.666667,0.45,0.863636,0.875,0.7,1,0.787879,0.100704,0.0596976,0.147987,20,20,0.0390625,,,
+probe_topk,test,K=40,0.666667,0.45,0.863636,0.875,0.7,1,0.787879,0.253057,0.150511,0.360363,40,40,0.078125,,,
+probe_topk_pamd,test,K=1,0.619048,0.380952,0.818182,0.75,0.571429,0.928571,0.764706,0.00287111,0.00120271,0.00495857,1,1,0.00195312,,,
+probe_topk_pamd,test,K=2,0.619048,0.380952,0.818182,0.8125,0.625,1,0.764706,0.00642197,0.00310863,0.0106501,2,2,0.00390625,,,
+probe_topk_pamd,test,K=5,0.619048,0.380952,0.818182,0.8125,0.625,1,0.764706,0.0176044,0.00946253,0.027548,5,5,0.00976562,,,
+probe_topk_pamd,test,K=10,0.619048,0.380952,0.818182,0.875,0.7,1,0.764706,0.0396618,0.0214328,0.0590664,10,10,0.0195312,,,
+probe_topk_pamd,test,K=20,0.619048,0.380952,0.818182,0.875,0.7,1,0.764706,0.0954182,0.0543089,0.140542,20,20,0.0390625,,,
+probe_topk_pamd,test,K=40,0.619048,0.380952,0.818182,0.875,0.7,1,0.764706,0.243106,0.153604,0.341842,40,40,0.078125,,,
+ORACLE_burden_topk,test,K=1,0.714286,0.5,0.904762,1,1,1,0.8125,0.0194087,0.0141476,0.024859,1,1,0.00195312,,,NEVER-DEPLOYABLE: ground-truth burden ranking; evaluation-only upper bound.
+ORACLE_burden_topk,test,K=2,0.714286,0.5,0.904762,1,1,1,0.8125,0.0382564,0.0278841,0.0489924,2,2,0.00390625,,,NEVER-DEPLOYABLE: ground-truth burden ranking; evaluation-only upper bound.
+ORACLE_burden_topk,test,K=5,0.666667,0.45,0.857143,1,1,1,0.787879,0.0921227,0.0676682,0.117141,5,5,0.00976562,,,NEVER-DEPLOYABLE: ground-truth burden ranking; evaluation-only upper bound.
+ORACLE_burden_topk,test,K=10,0.666667,0.45,0.863636,1,1,1,0.787879,0.176674,0.131264,0.223339,10,10,0.0195312,,,NEVER-DEPLOYABLE: ground-truth burden ranking; evaluation-only upper bound.
+ORACLE_burden_topk,test,K=20,0.619048,0.380952,0.818182,1,1,1,0.764706,0.326258,0.248608,0.404202,20,20,0.0390625,,,NEVER-DEPLOYABLE: ground-truth burden ranking; evaluation-only upper bound.
+ORACLE_burden_topk,test,K=40,0.619048,0.380952,0.818182,0.9375,0.8,1,0.764706,0.544522,0.440052,0.644277,40,40,0.078125,,,NEVER-DEPLOYABLE: ground-truth burden ranking; evaluation-only upper bound.
+Central-K,test,K=matched-to-DRL-mean,,,,,,,,,,,,,,0.630974,0.9284,Latency-only row: artifact measured central_k at per-volume K = ceil(pooled DRL mean n_selected); diagnostic metrics for this K mix are not defined.
+"Dueling Double DQN (R12, seed0)",test,native (mean K=3.32),0.666667,0.454545,0.857143,0.769231,0.525,0.959184,0.72,0.00895432,0.00549197,0.0123014,24.127,3.31746,0.047123,35.6779,38.2732,DRL native budget; classification = frozen probe on mean-pooled selected embeddings.
+"Dueling Double DQN (R12, seed1)",test,native (mean K=3.48),0.904762,0.75,1,0.913462,0.736264,1,0.928571,0.00981327,0.0068962,0.0128513,18.9524,3.47619,0.0370164,33.9287,38.6357,DRL native budget; classification = frozen probe on mean-pooled selected embeddings.
+"Dueling Double DQN (R12, seed2)",test,native (mean K=4.37),0.904762,0.75,1,0.884615,0.677743,1,0.928571,0.010309,0.00668281,0.0139315,19.619,4.36508,0.0383185,31.6851,38.7785,DRL native budget; classification = frozen probe on mean-pooled selected embeddings.
+Attention-MIL (seed0),val,bag (all slices),0.833333,,,0.961039,,,0.869565,,,,,,,,,VALIDATION-ONLY: frozen MIL weights never persisted; no TEST evaluation exists (see test rows).
+Attention-MIL (seed0),test,n/a,,,,,,,,,,,,,,,,TEST null: frozen attention-MIL weights were never persisted before unseal (no torch.save in experiments/v2_patient_clean/attention_mil_v2.py); retraining post-unseal is forbidden (terminal measurement). Validation-only row.
+Attention-MIL (seed1),val,bag (all slices),0.888889,,,1,,,0.916667,,,,,,,,,VALIDATION-ONLY: frozen MIL weights never persisted; no TEST evaluation exists (see test rows).
+Attention-MIL (seed1),test,n/a,,,,,,,,,,,,,,,,TEST null: frozen attention-MIL weights were never persisted before unseal (no torch.save in experiments/v2_patient_clean/attention_mil_v2.py); retraining post-unseal is forbidden (terminal measurement). Validation-only row.
+Attention-MIL (seed2),val,bag (all slices),0.833333,,,0.974026,,,0.869565,,,,,,,,,VALIDATION-ONLY: frozen MIL weights never persisted; no TEST evaluation exists (see test rows).
+Attention-MIL (seed2),test,n/a,,,,,,,,,,,,,,,,TEST null: frozen attention-MIL weights were never persisted before unseal (no torch.save in experiments/v2_patient_clean/attention_mil_v2.py); retraining post-unseal is forbidden (terminal measurement). Validation-only row.
+Attention-MIL topK (seed0),val,K=1,0.777778,,,,,,,0.00637871,,,1,1,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed0),val,K=2,0.833333,,,,,,,0.0144947,,,2,2,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed0),val,K=5,0.833333,,,,,,,0.0368514,,,5,5,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed0),val,K=10,0.833333,,,,,,,0.0723289,,,10,10,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed0),val,K=20,0.833333,,,,,,,0.146029,,,20,20,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed0),val,K=40,0.888889,,,,,,,0.261791,,,40,40,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed1),val,K=1,0.944444,,,,,,,0.00789241,,,1,1,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed1),val,K=2,0.944444,,,,,,,0.0165417,,,2,2,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed1),val,K=5,1,,,,,,,0.0412237,,,5,5,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed1),val,K=10,0.944444,,,,,,,0.080378,,,10,10,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed1),val,K=20,0.944444,,,,,,,0.15443,,,20,20,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed1),val,K=40,0.888889,,,,,,,0.270064,,,40,40,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed2),val,K=1,0.777778,,,,,,,0.00470235,,,1,1,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed2),val,K=2,0.833333,,,,,,,0.0127015,,,2,2,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed2),val,K=5,0.833333,,,,,,,0.0322587,,,5,5,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed2),val,K=10,0.944444,,,,,,,0.0638631,,,10,10,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed2),val,K=20,0.888889,,,,,,,0.129188,,,20,20,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+Attention-MIL topK (seed2),val,K=40,0.944444,,,,,,,0.247708,,,40,40,,,,VALIDATION-ONLY: aggregated from attention_mil_budget.csv (frozen pre-unseal artifact); MIL weights never persisted.
+"DQN (R12 coefficients, seed0)",val,native (mean K=4.80),0.611111,,,,,,,0.0102839,,,22.6667,4.7963,0.0442708,,,VALIDATION-ONLY ablation at frozen R12 coefficients (Exp-V2-A); never evaluated on TEST (decision freeze §7). AUC/F1 not carried by dqn_family_gates.json.
+"DQN (R12 coefficients, seed1)",val,native (mean K=4.69),0.666667,,,,,,,0.0154202,,,21.0741,4.68519,0.0411603,,,VALIDATION-ONLY ablation at frozen R12 coefficients (Exp-V2-A); never evaluated on TEST (decision freeze §7). AUC/F1 not carried by dqn_family_gates.json.
+"DQN (R12 coefficients, seed2)",val,native (mean K=2.35),0.611111,,,,,,,0.00548326,,,26.537,2.35185,0.0518302,,,VALIDATION-ONLY ablation at frozen R12 coefficients (Exp-V2-A); never evaluated on TEST (decision freeze §7). AUC/F1 not carried by dqn_family_gates.json.
+"Double DQN (R12 coefficients, seed0)",val,native (mean K=4.22),0.777778,,,,,,,0.0129727,,,20.2037,4.22222,0.0394604,,,VALIDATION-ONLY ablation at frozen R12 coefficients (Exp-V2-A); never evaluated on TEST (decision freeze §7). AUC/F1 not carried by dqn_family_gates.json.
+"Double DQN (R12 coefficients, seed1)",val,native (mean K=3.52),0.722222,,,,,,,0.00974198,,,23.5556,3.51852,0.0460069,,,VALIDATION-ONLY ablation at frozen R12 coefficients (Exp-V2-A); never evaluated on TEST (decision freeze §7). AUC/F1 not carried by dqn_family_gates.json.
+"Double DQN (R12 coefficients, seed2)",val,native (mean K=3.70),0.777778,,,,,,,0.0121825,,,18.037,3.7037,0.0352286,,,VALIDATION-ONLY ablation at frozen R12 coefficients (Exp-V2-A); never evaluated on TEST (decision freeze §7). AUC/F1 not carried by dqn_family_gates.json.
+"Dueling DQN (R12 coefficients, seed0)",val,native (mean K=3.46),0.722222,,,,,,,0.00880578,,,30.537,3.46296,0.0596427,,,VALIDATION-ONLY ablation at frozen R12 coefficients (Exp-V2-A); never evaluated on TEST (decision freeze §7). AUC/F1 not carried by dqn_family_gates.json.
+"Dueling DQN (R12 coefficients, seed1)",val,native (mean K=4.37),0.777778,,,,,,,0.0119606,,,26.2963,4.37037,0.05136,,,VALIDATION-ONLY ablation at frozen R12 coefficients (Exp-V2-A); never evaluated on TEST (decision freeze §7). AUC/F1 not carried by dqn_family_gates.json.
+"Dueling DQN (R12 coefficients, seed2)",val,native (mean K=2.93),0.722222,,,,,,,0.00613548,,,21.3889,2.92593,0.0417752,,,VALIDATION-ONLY ablation at frozen R12 coefficients (Exp-V2-A); never evaluated on TEST (decision freeze §7). AUC/F1 not carried by dqn_family_gates.json.

@@ -1,0 +1,131 @@
+{
+  "audit": "V2 unlabeled (no lesion mask) volume usage audit \u2014 CODE-PATH AUDITOR",
+  "readonly": true,
+  "test_metrics_computed": false,
+  "all_pass": true,
+  "checks": {
+    "split_counts": {
+      "method": "pandas read of data/splits/v2/{train,val,test}.csv, labeled column",
+      "result": {
+        "train": {
+          "total": 130,
+          "labeled": 65,
+          "unlabeled": 65,
+          "unlabeled_names_sample": [
+            "AMD4401_unlabeled",
+            "AMD4601_unlabeled",
+            "AMD4602_unlabeled",
+            "AMD4701_unlabeled",
+            "AMD4702_unlabeled"
+          ]
+        },
+        "val": {
+          "total": 30,
+          "labeled": 18,
+          "unlabeled": 12,
+          "unlabeled_names_sample": [
+            "AMD5101_unlabeled",
+            "AMD5102_unlabeled",
+            "AMD5201_unlabeled",
+            "AMD5202_unlabeled",
+            "AMD7201_unlabeled"
+          ]
+        },
+        "test": {
+          "total": 32,
+          "labeled": 21,
+          "unlabeled": 11,
+          "unlabeled_names_sample": [
+            "AMD4501_unlabeled",
+            "AMD4502_unlabeled",
+            "AMD4901_unlabeled",
+            "AMD5601_unlabeled",
+            "AMD6001_unlabeled"
+          ]
+        }
+      },
+      "expected": {
+        "train": [
+          130,
+          65,
+          65
+        ],
+        "val": [
+          30,
+          18,
+          12
+        ],
+        "test": [
+          32,
+          21,
+          11
+        ]
+      },
+      "pass": true
+    },
+    "classifier_training": {
+      "code": "experiments/v2_patient_clean/train_v2_classifier.py:139-140 (OCTVolumeDataset without labeled_only; default False at src/datasets/oct_dataset.py:19,22-23); mirror src/training/train_classifier.py:96-99",
+      "log_header": "train volumes=130 val volumes=30",
+      "batches_per_epoch_in_log": 65,
+      "batch_size": 2,
+      "sidecar_train_volumes": 130,
+      "sidecar_val_volumes": 30,
+      "best_val_acc": 0.6666666666666666,
+      "val_acc_denominator_check": "val_acc 0.533=16/30 and 0.667=20/30 -> selection over ALL 30 val rows (18 labeled + 12 unlabeled)",
+      "pass": true
+    },
+    "embeddings": {
+      "code": "experiments/v2_patient_clean/extract_v2_embeddings.py:68-69 (labeled_only=True, all three splits)",
+      "sidecar_counts": {
+        "train": 65,
+        "val": 18,
+        "test": 21
+      },
+      "sidecar_total": 104,
+      "n_emb_files": 104,
+      "matches_labeled_set_exactly": true,
+      "pass": true
+    },
+    "unlabeled_npz_spotcheck": {
+      "result": {
+        "AMD4401_unlabeled": {
+          "split": "train",
+          "disease_field": "AMD",
+          "mask_sum": 0,
+          "lesion_burden_sum": 0.0
+        },
+        "AMD5101_unlabeled": {
+          "split": "val",
+          "disease_field": "AMD",
+          "mask_sum": 0,
+          "lesion_burden_sum": 0.0
+        },
+        "AMD4501_unlabeled": {
+          "split": "test",
+          "disease_field": "AMD",
+          "mask_sum": 0,
+          "lesion_burden_sum": 0.0
+        },
+        "AMD0201": {
+          "split": "train",
+          "disease_field": "AMD",
+          "mask_sum": 10905,
+          "lesion_burden_sum": 0.6621284484863281,
+          "note": "labeled control"
+        }
+      },
+      "conclusion": "unlabeled = all-zero mask AND all-zero burden, but disease/diagnosis known from name grammar; never lesion-negative",
+      "pass": true
+    },
+    "code_citations": {
+      "rl_env_labeled_filter": "src/env/oct_navigation_env_v2.py:189  self.df = df[df.labeled].reset_index(drop=True)",
+      "rl_train_env": "experiments/v2_patient_clean/train_rl_v2.py:663 (env on train.csv -> 65 labeled volumes)",
+      "rl_val_traces": "experiments/v2_patient_clean/train_rl_v2.py:406-423 validate_agent_v2 on val.csv; env filter -> 18 labeled (comment line 420)",
+      "clinical_reward": "src/env/oct_navigation_env_v2.py:472-473 (_logprob_true_scan vs self.label, needs diagnosis only) -> computable for unlabeled in principle",
+      "lesion_reward": "src/env/oct_navigation_env_v2.py:478-485 (needs burden from .emb.pt / npz; B_v==0 -> r_lesion=0) -> not computable for unlabeled",
+      "final_test_cohort": "experiments/v2_patient_clean/eval_final_test_v2.py:213-215 (df[df.labeled], assert 21, 13 AMD/8 DME); env assert len==21 at :262",
+      "coverage_burden_source": "experiments/v2_patient_clean/eval_baselines_v2.py:160-171 (burden from stored embeddings_v2/*.emb.pt); eval_final_test_v2.py:462,597",
+      "attention_mil": "experiments/v2_patient_clean/attention_mil_v2.py:135 (df[labeled]==True -> 65 train bags; val 18 report-only)"
+    }
+  }
+}

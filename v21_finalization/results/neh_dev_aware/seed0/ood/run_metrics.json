@@ -1,0 +1,847 @@
+{
+ "label": "development-aware external evaluation \u2014 this cohort informed the design of the system under test; results are consistency checks, not confirmatory external validation",
+ "arm": "A1 native-depth (no resampling; fractional actions are depth-relative)",
+ "cohort": "ood",
+ "run": {
+  "config": "M1_fractional",
+  "seed": 0,
+  "fold": "neh_native",
+  "checkpoint": "results\\final_model\\seed0\\ckpt_best.pt",
+  "checkpoint_meta": {
+   "run_id": "m1_fractional__seed0__final",
+   "val": {
+    "mean_reward": 1.1217378964098683,
+    "std_reward": 1.922219677980768,
+    "min_reward": -4.162624306644975,
+    "max_reward": 5.409907936981169,
+    "n_volumes": 83,
+    "trunc_rate": 0.12048192771084337,
+    "stop_rate": 0.8795180722891566
+   }
+  }
+ },
+ "schedule": {
+  "val_seed": 0,
+  "restarts": 3
+ },
+ "n_volumes": 50,
+ "diagnostics_episode_secondary": {
+  "unit_of_analysis": "episode (restart) \u2014 secondary convention (C5); inferential statistics use volumes only",
+  "n_episodes": 150,
+  "n_diagnostic_episodes": 150,
+  "accuracy_episodes": 0.22,
+  "stop_rate": 0.92,
+  "truncation_rate": 0.08
+ },
+ "navigation": {
+  "unit_note": "rates are per-episode means; inspection/selection ratios are vs the volume's NATIVE depth N",
+  "n_episodes": 150,
+  "n_stopped": 138,
+  "stop_rate": 0.92,
+  "truncation_rate": 0.08,
+  "unique_visited": {
+   "n": 150,
+   "mean": 17.086666666666666,
+   "median": 16.0,
+   "sd": 7.787390139845094,
+   "p95": 31.549999999999983,
+   "min": 3.0,
+   "max": 47.0
+  },
+  "inspection_ratio": {
+   "n": 150,
+   "mean": 0.5975217963053924,
+   "median": 0.5611111111111111,
+   "sd": 0.256216416194406,
+   "p95": 1.0,
+   "min": 0.11666666666666667,
+   "max": 1.0
+  },
+  "selected": {
+   "n": 150,
+   "mean": 2.1,
+   "median": 2.0,
+   "sd": 1.0016764471115345,
+   "p95": 4.0,
+   "min": 1.0,
+   "max": 5.0
+  },
+  "selection_ratio": {
+   "n": 150,
+   "mean": 0.08176942191353272,
+   "median": 0.06666666666666667,
+   "sd": 0.052935069703421586,
+   "p95": 0.16666666666666666,
+   "min": 0.01639344262295082,
+   "max": 0.29411764705882354
+  },
+  "revisits_total": 3046,
+  "revisits": {
+   "n": 150,
+   "mean": 20.30666666666667,
+   "median": 20.0,
+   "sd": 9.821867580763303,
+   "p95": 36.54999999999998,
+   "min": 0.0,
+   "max": 43.0
+  },
+  "revisit_rate": {
+   "n": 150,
+   "mean": 0.38572209628105525,
+   "median": 0.4036774628879892,
+   "sd": 0.17702126182693156,
+   "p95": 0.6775293095961787,
+   "min": 0.0,
+   "max": 0.8541666666666666
+  },
+  "episode_length": {
+   "n": 150,
+   "mean": 52.653333333333336,
+   "median": 52.0,
+   "sd": 5.729924588874049,
+   "p95": 64.0,
+   "min": 38.0,
+   "max": 64.0
+  },
+  "stop_step_norm": {
+   "n": 138,
+   "mean": 0.8072916666666666,
+   "median": 0.8125,
+   "sd": 0.0756645713465421,
+   "p95": 0.921875,
+   "min": 0.59375,
+   "max": 0.984375
+  },
+  "stop_pos_norm": {
+   "n": 138,
+   "mean": 0.6141217297130303,
+   "median": 0.635593220338983,
+   "sd": 0.2764100745139043,
+   "p95": 1.0,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "invalid_stop_rate_per_step": 0.011268675614079514,
+  "lesion_coverage": {
+   "n": 0,
+   "mean": null,
+   "median": null,
+   "sd": null,
+   "p95": null,
+   "min": null,
+   "max": null
+  },
+  "precision_at_k": {
+   "n": 150,
+   "mean": 0.0,
+   "median": 0.0,
+   "sd": 0.0,
+   "p95": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "recall_at_k": {
+   "n": 0,
+   "mean": null,
+   "median": null,
+   "sd": null,
+   "p95": null,
+   "min": null,
+   "max": null
+  },
+  "premature_stop_count": 43,
+  "premature_stop_share_of_stops": 0.3115942028985507,
+  "premature_stop_share_of_episodes": 0.2866666666666667,
+  "aba_cycle_episodes": 118,
+  "aba_cycles_total": 629,
+  "aba_detector": "predeclared (protocol C3): moves-only stream, x->y->x within <=3 consecutive movement actions, consecutive duplicate positions collapsed; SELECT/STOP ignored",
+  "mask_blocked_total": 7720,
+  "structural_zero_checks": {
+   "masked_config": false,
+   "duplicate_select_total": 908,
+   "invalid_stop_total": 89,
+   "note": "legacy advisory masking (M0/M1): counts are measured, not structurally enforced"
+  },
+  "clamped_jump_analysis": {
+   "definition": "movement step clipped iff pos_before + jump outside [0, N-1] at native depth N (landing clipped by the env); share over all executed movement steps",
+   "n_move_steps": 6586,
+   "n_clipped": 171,
+   "clipped_share": 0.025964166413604616,
+   "n_noop_boundary_clip": 112,
+   "n_zero_rounding_noop": 1015,
+   "zero_rounding_note": "fractional +-1/64 rounds to jump 0 at short N (priced no-op in M1 legacy mode, masked under full mask) \u2014 pre-registered structural caveat (feasibility \u00a74.1), NOT a clamp",
+   "per_volume": {
+    "NEH_NORM01": {
+     "move_steps": 118,
+     "clipped": 10
+    },
+    "NEH_NORM02": {
+     "move_steps": 123,
+     "clipped": 1
+    },
+    "NEH_NORM03": {
+     "move_steps": 153,
+     "clipped": 4
+    },
+    "NEH_NORM04": {
+     "move_steps": 141,
+     "clipped": 5
+    },
+    "NEH_NORM05": {
+     "move_steps": 160,
+     "clipped": 6
+    },
+    "NEH_NORM06": {
+     "move_steps": 116,
+     "clipped": 0
+    },
+    "NEH_NORM07": {
+     "move_steps": 109,
+     "clipped": 1
+    },
+    "NEH_NORM08": {
+     "move_steps": 107,
+     "clipped": 0
+    },
+    "NEH_NORM09": {
+     "move_steps": 130,
+     "clipped": 1
+    },
+    "NEH_NORM10": {
+     "move_steps": 157,
+     "clipped": 0
+    },
+    "NEH_NORM11": {
+     "move_steps": 155,
+     "clipped": 15
+    },
+    "NEH_NORM12": {
+     "move_steps": 155,
+     "clipped": 7
+    },
+    "NEH_NORM13": {
+     "move_steps": 139,
+     "clipped": 4
+    },
+    "NEH_NORM14": {
+     "move_steps": 150,
+     "clipped": 10
+    },
+    "NEH_NORM15": {
+     "move_steps": 137,
+     "clipped": 3
+    },
+    "NEH_NORM16": {
+     "move_steps": 111,
+     "clipped": 6
+    },
+    "NEH_NORM17": {
+     "move_steps": 159,
+     "clipped": 2
+    },
+    "NEH_NORM18": {
+     "move_steps": 133,
+     "clipped": 0
+    },
+    "NEH_NORM19": {
+     "move_steps": 125,
+     "clipped": 2
+    },
+    "NEH_NORM20": {
+     "move_steps": 162,
+     "clipped": 1
+    },
+    "NEH_NORM21": {
+     "move_steps": 144,
+     "clipped": 2
+    },
+    "NEH_NORM22": {
+     "move_steps": 168,
+     "clipped": 1
+    },
+    "NEH_NORM23": {
+     "move_steps": 137,
+     "clipped": 0
+    },
+    "NEH_NORM24": {
+     "move_steps": 159,
+     "clipped": 0
+    },
+    "NEH_NORM25": {
+     "move_steps": 153,
+     "clipped": 2
+    },
+    "NEH_NORM26": {
+     "move_steps": 155,
+     "clipped": 1
+    },
+    "NEH_NORM27": {
+     "move_steps": 81,
+     "clipped": 0
+    },
+    "NEH_NORM28": {
+     "move_steps": 129,
+     "clipped": 5
+    },
+    "NEH_NORM29": {
+     "move_steps": 149,
+     "clipped": 15
+    },
+    "NEH_NORM30": {
+     "move_steps": 160,
+     "clipped": 11
+    },
+    "NEH_NORM31": {
+     "move_steps": 158,
+     "clipped": 4
+    },
+    "NEH_NORM32": {
+     "move_steps": 152,
+     "clipped": 7
+    },
+    "NEH_NORM33": {
+     "move_steps": 130,
+     "clipped": 0
+    },
+    "NEH_NORM34": {
+     "move_steps": 108,
+     "clipped": 0
+    },
+    "NEH_NORM35": {
+     "move_steps": 104,
+     "clipped": 1
+    },
+    "NEH_NORM36": {
+     "move_steps": 28,
+     "clipped": 0
+    },
+    "NEH_NORM37": {
+     "move_steps": 104,
+     "clipped": 7
+    },
+    "NEH_NORM38": {
+     "move_steps": 124,
+     "clipped": 2
+    },
+    "NEH_NORM39": {
+     "move_steps": 151,
+     "clipped": 6
+    },
+    "NEH_NORM40": {
+     "move_steps": 163,
+     "clipped": 4
+    },
+    "NEH_NORM41": {
+     "move_steps": 105,
+     "clipped": 0
+    },
+    "NEH_NORM42": {
+     "move_steps": 107,
+     "clipped": 3
+    },
+    "NEH_NORM43": {
+     "move_steps": 150,
+     "clipped": 1
+    },
+    "NEH_NORM44": {
+     "move_steps": 128,
+     "clipped": 0
+    },
+    "NEH_NORM45": {
+     "move_steps": 91,
+     "clipped": 0
+    },
+    "NEH_NORM46": {
+     "move_steps": 162,
+     "clipped": 0
+    },
+    "NEH_NORM47": {
+     "move_steps": 97,
+     "clipped": 4
+    },
+    "NEH_NORM48": {
+     "move_steps": 92,
+     "clipped": 2
+    },
+    "NEH_NORM49": {
+     "move_steps": 148,
+     "clipped": 12
+    },
+    "NEH_NORM50": {
+     "move_steps": 109,
+     "clipped": 3
+    }
+   }
+  }
+ },
+ "ood_forced_choice": {
+  "unit_note": "forced-choice confidence/entropy ONLY \u2014 never accuracy; the system is never presented as 3-class",
+  "n_volumes_with_forced_choice": 50,
+  "p_amd_volume": {
+   "mean": 0.48815292517344155,
+   "sd": 0.09551940428235753,
+   "median": 0.4525626103083292,
+   "min": 0.3966970245043437,
+   "max": 0.8242752949396769
+  },
+  "entropy_volume_nats": {
+   "mean": 0.6743124790609595,
+   "sd": 0.040482667579650904
+  },
+  "p_amd_episode_mean": 0.48815292517344155,
+  "per_volume": [
+   {
+    "volume_id": "NEH_NORM01",
+    "mean_terminal_probs": [
+     0.7629965941111246,
+     0.23700340588887533
+    ],
+    "n_selected_mean": 1.3333333333333333,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM02",
+    "mean_terminal_probs": [
+     0.4725054105122884,
+     0.5274945894877116
+    ],
+    "n_selected_mean": 2.3333333333333335,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM03",
+    "mean_terminal_probs": [
+     0.4447586139043172,
+     0.5552413860956827
+    ],
+    "n_selected_mean": 2.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM04",
+    "mean_terminal_probs": [
+     0.444365918636322,
+     0.555634081363678
+    ],
+    "n_selected_mean": 1.3333333333333333,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM05",
+    "mean_terminal_probs": [
+     0.4618152976036072,
+     0.5381847023963928
+    ],
+    "n_selected_mean": 2.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM06",
+    "mean_terminal_probs": [
+     0.4256487488746643,
+     0.5743512511253357
+    ],
+    "n_selected_mean": 2.3333333333333335,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM07",
+    "mean_terminal_probs": [
+     0.40734392404556274,
+     0.5926560759544373
+    ],
+    "n_selected_mean": 2.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM08",
+    "mean_terminal_probs": [
+     0.4391684929529826,
+     0.5608315070470175
+    ],
+    "n_selected_mean": 1.6666666666666667,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM09",
+    "mean_terminal_probs": [
+     0.41616763671239215,
+     0.5838323632876078
+    ],
+    "n_selected_mean": 1.3333333333333333,
+    "truncation_fraction": 0.3333333333333333
+   },
+   {
+    "volume_id": "NEH_NORM10",
+    "mean_terminal_probs": [
+     0.45931663115819293,
+     0.540683368841807
+    ],
+    "n_selected_mean": 1.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM11",
+    "mean_terminal_probs": [
+     0.4748128255208333,
+     0.5251871744791666
+    ],
+    "n_selected_mean": 1.3333333333333333,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM12",
+    "mean_terminal_probs": [
+     0.46650950113932294,
+     0.5334904988606771
+    ],
+    "n_selected_mean": 2.3333333333333335,
+    "truncation_fraction": 0.6666666666666666
+   },
+   {
+    "volume_id": "NEH_NORM13",
+    "mean_terminal_probs": [
+     0.4293418327967326,
+     0.5706581672032675
+    ],
+    "n_selected_mean": 2.6666666666666665,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM14",
+    "mean_terminal_probs": [
+     0.4803149700164795,
+     0.5196850299835205
+    ],
+    "n_selected_mean": 1.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM15",
+    "mean_terminal_probs": [
+     0.44397489229838055,
+     0.5560251077016195
+    ],
+    "n_selected_mean": 1.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM16",
+    "mean_terminal_probs": [
+     0.42251118024190265,
+     0.5774888197580973
+    ],
+    "n_selected_mean": 3.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM17",
+    "mean_terminal_probs": [
+     0.3966970245043437,
+     0.6033029754956564
+    ],
+    "n_selected_mean": 2.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM18",
+    "mean_terminal_probs": [
+     0.4407549301783244,
+     0.5592450698216757
+    ],
+    "n_selected_mean": 2.3333333333333335,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM19",
+    "mean_terminal_probs": [
+     0.4790505568186442,
+     0.5209494431813558
+    ],
+    "n_selected_mean": 2.6666666666666665,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM20",
+    "mean_terminal_probs": [
+     0.5246632099151611,
+     0.47533679008483887
+    ],
+    "n_selected_mean": 2.3333333333333335,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM21",
+    "mean_terminal_probs": [
+     0.7409473260243734,
+     0.25905267397562665
+    ],
+    "n_selected_mean": 2.3333333333333335,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM22",
+    "mean_terminal_probs": [
+     0.4177039861679077,
+     0.5822960138320923
+    ],
+    "n_selected_mean": 2.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM23",
+    "mean_terminal_probs": [
+     0.43925652901331586,
+     0.5607434709866842
+    ],
+    "n_selected_mean": 2.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM24",
+    "mean_terminal_probs": [
+     0.47724105914433795,
+     0.522758940855662
+    ],
+    "n_selected_mean": 2.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM25",
+    "mean_terminal_probs": [
+     0.45432746410369873,
+     0.5456725358963013
+    ],
+    "n_selected_mean": 1.3333333333333333,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM26",
+    "mean_terminal_probs": [
+     0.6132692297299703,
+     0.3867307702700297
+    ],
+    "n_selected_mean": 3.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM27",
+    "mean_terminal_probs": [
+     0.43376503388086957,
+     0.5662349661191305
+    ],
+    "n_selected_mean": 3.3333333333333335,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM28",
+    "mean_terminal_probs": [
+     0.45968695481618244,
+     0.5403130451838175
+    ],
+    "n_selected_mean": 2.0,
+    "truncation_fraction": 0.3333333333333333
+   },
+   {
+    "volume_id": "NEH_NORM29",
+    "mean_terminal_probs": [
+     0.5006406307220459,
+     0.4993593692779541
+    ],
+    "n_selected_mean": 1.6666666666666667,
+    "truncation_fraction": 0.3333333333333333
+   },
+   {
+    "volume_id": "NEH_NORM30",
+    "mean_terminal_probs": [
+     0.4138059417406718,
+     0.5861940582593282
+    ],
+    "n_selected_mean": 1.6666666666666667,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM31",
+    "mean_terminal_probs": [
+     0.4546329379081726,
+     0.5453670620918274
+    ],
+    "n_selected_mean": 2.6666666666666665,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM32",
+    "mean_terminal_probs": [
+     0.43999969959259033,
+     0.5600003004074097
+    ],
+    "n_selected_mean": 1.3333333333333333,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM33",
+    "mean_terminal_probs": [
+     0.5512103835741679,
+     0.4487896164258321
+    ],
+    "n_selected_mean": 2.3333333333333335,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM34",
+    "mean_terminal_probs": [
+     0.4167984922726949,
+     0.5832015077273051
+    ],
+    "n_selected_mean": 1.6666666666666667,
+    "truncation_fraction": 0.3333333333333333
+   },
+   {
+    "volume_id": "NEH_NORM35",
+    "mean_terminal_probs": [
+     0.4140459696451823,
+     0.5859540303548177
+    ],
+    "n_selected_mean": 2.0,
+    "truncation_fraction": 0.3333333333333333
+   },
+   {
+    "volume_id": "NEH_NORM36",
+    "mean_terminal_probs": [
+     0.5512382586797079,
+     0.4487617413202922
+    ],
+    "n_selected_mean": 3.0,
+    "truncation_fraction": 1.0
+   },
+   {
+    "volume_id": "NEH_NORM37",
+    "mean_terminal_probs": [
+     0.8242752949396769,
+     0.1757247050603231
+    ],
+    "n_selected_mean": 2.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM38",
+    "mean_terminal_probs": [
+     0.6835768222808838,
+     0.3164231777191162
+    ],
+    "n_selected_mean": 2.6666666666666665,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM39",
+    "mean_terminal_probs": [
+     0.4414491653442383,
+     0.5585508346557617
+    ],
+    "n_selected_mean": 1.3333333333333333,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM40",
+    "mean_terminal_probs": [
+     0.4638013044993083,
+     0.5361986955006918
+    ],
+    "n_selected_mean": 1.3333333333333333,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM41",
+    "mean_terminal_probs": [
+     0.44643189509709674,
+     0.5535681049029032
+    ],
+    "n_selected_mean": 2.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM42",
+    "mean_terminal_probs": [
+     0.4398786624272664,
+     0.5601213375727335
+    ],
+    "n_selected_mean": 2.6666666666666665,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM43",
+    "mean_terminal_probs": [
+     0.4257383743921916,
+     0.5742616256078085
+    ],
+    "n_selected_mean": 1.6666666666666667,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM44",
+    "mean_terminal_probs": [
+     0.5096920927365621,
+     0.4903079072634379
+    ],
+    "n_selected_mean": 3.6666666666666665,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM45",
+    "mean_terminal_probs": [
+     0.4441424409548442,
+     0.5558575590451559
+    ],
+    "n_selected_mean": 3.3333333333333335,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM46",
+    "mean_terminal_probs": [
+     0.5474224289258321,
+     0.4525775710741679
+    ],
+    "n_selected_mean": 2.3333333333333335,
+    "truncation_fraction": 0.3333333333333333
+   },
+   {
+    "volume_id": "NEH_NORM47",
+    "mean_terminal_probs": [
+     0.6177021066347758,
+     0.3822978933652242
+    ],
+    "n_selected_mean": 2.0,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM48",
+    "mean_terminal_probs": [
+     0.42649320761362713,
+     0.5735067923863729
+    ],
+    "n_selected_mean": 3.3333333333333335,
+    "truncation_fraction": 0.3333333333333333
+   },
+   {
+    "volume_id": "NEH_NORM49",
+    "mean_terminal_probs": [
+     0.4507977565129598,
+     0.5492022434870402
+    ],
+    "n_selected_mean": 1.3333333333333333,
+    "truncation_fraction": 0.0
+   },
+   {
+    "volume_id": "NEH_NORM50",
+    "mean_terminal_probs": [
+     0.6149566173553467,
+     0.3850433826446533
+    ],
+    "n_selected_mean": 3.0,
+    "truncation_fraction": 0.0
+   }
+  ]
+ },
+ "diagnostics_volume_headline": null,
+ "accuracy_note": "OOD Normal cohort: accuracy is NEVER computed or reported (feasibility \u00a74.2/\u00a74.6); forced-choice confidence/entropy and navigation behavior only"
+}

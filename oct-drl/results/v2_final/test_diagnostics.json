@@ -1,0 +1,2130 @@
+{
+ "label": "V2 FINAL TEST \u2014 ONE-TIME evaluation (terminal measurement; decision freeze in force)",
+ "provenance": {
+  "script": "experiments\\v2_patient_clean\\eval_final_test_v2.py",
+  "protocol": "reports/v2_final_test_protocol.md (FROZEN 2026-10-25)",
+  "authorization": "owner-approved one-time unseal; data/splits/v2/TEST_ACCESS_LOG.md entry 1 (2026-10-25T14:31:21Z)",
+  "cohort": "data/splits/v2/test.csv, labeled==True (21 volumes, 13 AMD / 8 DME; the ONLY read of the sealed TEST split; V1 data/splits/test.csv never touched)",
+  "classifier": "checkpoints/v2/classifier.pt (MD5 pinned, frozen)",
+  "embeddings": "data/embeddings_v2/",
+  "drl_checkpoints": "runs/v2_patient_clean/R12_lesion5_ptrunc2_gamma099/seed{0,1,2}/checkpoints/agent_final.pt (SHA-256 pinned, frozen)",
+  "env": "OCTNavigationEnvV2, R12 env kwargs (w_clinical=1.0, w_lesion=5.0, beta=0.05, step_cost=0.01, revisit_pen=0.05, w_term_q=1.0, kappa=0.03, trunc_pen=2.0, invalid_pen=0.05), gamma=0.99, max_steps=64, greedy + amendment-7 masked",
+  "budgets": [
+   1,
+   2,
+   5,
+   10,
+   20,
+   40
+  ],
+  "seeds": {
+   "schedule_val_seed": 0,
+   "restarts": 3,
+   "random_k": 42,
+   "matched_random_k_coverage": 42,
+   "bootstrap": 44,
+   "n_bootstrap": 10000,
+   "n_random_k_draws": 1000
+  },
+  "attention_mil_null_reason": "Frozen attention-MIL weights were NEVER persisted: experiments/v2_patient_clean/attention_mil_v2.py contains no torch.save call and results/v2_patient_clean/baselines/ holds only attention_mil_budget.csv + attention_mil_summary.json (verified at unseal). Reload-by-retraining is forbidden after unseal (terminal measurement; the 200-epoch budget was trained on V2-train only and re-running it now would be a post-unseal action). All attention_mil TEST metrics are null \u2014 no substitute is invented.",
+  "scope_note": "CORE evaluator deliverable: diagnostics, navigation, coverage, budget curves, bootstrap CIs. Failure-mode taxonomy (protocol \u00a75.6) and TEST-cohort latency (\u00a75.7) are the sibling evaluator's assignment.",
+  "conventions": {
+   "classification": "frozen probe on mean-pooled selected embeddings (env terminal path)",
+   "uniform_k": "round(linspace(0, n-1, K+2)[1:-1]); Uniform-1 == Central-1 (asserted)",
+   "central_k": "contiguous block centered at N//2 (start = N//2 - K//2)",
+   "probe_topk": "rank by |p_AMD - p_DME| (max-prob margin; stable argsort); probe_topk_pamd = p_AMD-ranked sensitivity variant",
+   "oracle_burden_topk": "NEVER-DEPLOYABLE \u2014 ground-truth burden ranking, evaluation-only upper bound",
+   "random_k": "1000 seeded draws, volume -> K -> draw stream; per-volume values are draw expectations",
+   "drl_prefix": "first K unique selections in trajectory order (replay-verified vs TEST traces); capped at actual selections; PENALIZES late-selecting policies; zero-selection restart = empty set = incorrect, coverage 0, score 0.5",
+   "auc": "AMD positive (label 0 verified); score = p_AMD",
+   "specificity": "AMD-positive convention: specificity = recall of the DME (negative) class",
+   "bootstrap": "case-key-clustered, 10000 draws, seed 44; descriptive only; eye-level clean cohort with the ~8 unidentifiable fellow-eye straddle caveat (reports/v2_provenance.md \u00a76)"
+  },
+  "power_honesty": "n=21 TEST volumes -> Wilson 95% half-widths ~+-0.13..0.20 (protocol \u00a77); ALL statements are interval statements; no point-estimate or superiority claims permitted"
+ },
+ "integrity": {
+  "checkpoints": {
+   "seed0": {
+    "path": "runs\\v2_patient_clean\\R12_lesion5_ptrunc2_gamma099\\seed0\\checkpoints\\agent_final.pt",
+    "size_bytes": 5376675,
+    "sha256": "38af8d8affa390d5883dd8a9d70ee2fc2f7dbd4078320219f65d2447f1d7d10d",
+    "size_matches_pin": true,
+    "sha256_matches_pin": true
+   },
+   "seed1": {
+    "path": "runs\\v2_patient_clean\\R12_lesion5_ptrunc2_gamma099\\seed1\\checkpoints\\agent_final.pt",
+    "size_bytes": 5376675,
+    "sha256": "c6253eb3a7c6f51115c241ccfb7789107bbfdb3eef6ded095c66a2608328d85e",
+    "size_matches_pin": true,
+    "sha256_matches_pin": true
+   },
+   "seed2": {
+    "path": "runs\\v2_patient_clean\\R12_lesion5_ptrunc2_gamma099\\seed2\\checkpoints\\agent_final.pt",
+    "size_bytes": 5376675,
+    "sha256": "e49c187b5c4aa60113f45ab212e3079559c10872aa8c368723263483c53b1a56",
+    "size_matches_pin": true,
+    "sha256_matches_pin": true
+   }
+  },
+  "probe_md5": "9fd5392341f14204cb4a7b10e7047af9",
+  "probe_md5_matches_pin": true,
+  "test_csv_sha256": "3e762a09720cba873ec97491c6814277250d4c2432580e3763299c46847ae1ab"
+ },
+ "cohort": {
+  "n_volumes": 21,
+  "n_amd": 13,
+  "n_dme": 8,
+  "n_case_keys": 19,
+  "volume_ids": [
+   "AMD0601",
+   "AMD0701",
+   "AMD0901",
+   "AMD1001",
+   "AMD1201",
+   "AMD1301",
+   "AMD1501",
+   "AMD2101",
+   "AMD2102",
+   "AMD2301",
+   "AMD2901",
+   "AMD2902",
+   "AMD4101",
+   "DME0201",
+   "DME0901",
+   "DME1101",
+   "DME1701",
+   "DME3101",
+   "DME3301",
+   "DME3501",
+   "DME3601"
+  ],
+  "case_keys_sorted": [
+   "AMD06",
+   "AMD07",
+   "AMD09",
+   "AMD10",
+   "AMD12",
+   "AMD13",
+   "AMD15",
+   "AMD21",
+   "AMD23",
+   "AMD29",
+   "AMD41",
+   "DME02",
+   "DME09",
+   "DME11",
+   "DME17",
+   "DME31",
+   "DME33",
+   "DME35",
+   "DME36"
+  ],
+  "cleanliness": "case/eye-level clean; expected ~8 unidentifiable fellow-eye straddle pairs (reports/v2_provenance.md \u00a76) \u2014 every claim inherits this limitation"
+ },
+ "per_seed_diagnostics": {
+  "seed0": {
+   "n_volumes": 21,
+   "diagnostic_complete": true,
+   "n_correct": 14,
+   "accuracy": 0.6666666666666666,
+   "accuracy_wilson_ci95": [
+    0.4537345197425524,
+    0.8280524739491653
+   ],
+   "accuracy_cluster_boot_ci95": [
+    0.45454545454545453,
+    0.8571428571428571
+   ],
+   "auc_amd_positive": 0.7692307692307693,
+   "f1_macro": 0.6541176470588235,
+   "f1_amd_positive": 0.72,
+   "amd_recall_sensitivity": 0.6923076923076923,
+   "dme_recall": 0.625,
+   "specificity": 0.625,
+   "balanced_accuracy": 0.6586538461538461,
+   "confusion_matrix_labels_0amd_1dme": [
+    [
+     9,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "pred_amd_count": 12,
+   "pred_dme_count": 9,
+   "calibration": {
+    "binning": "10 equal-width bins over max-prob in [0, 1]; empty bins are null and excluded from ECE",
+    "bins": [
+     {
+      "bin_index": 0,
+      "lo": 0.0,
+      "hi": 0.1,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 1,
+      "lo": 0.1,
+      "hi": 0.2,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 2,
+      "lo": 0.2,
+      "hi": 0.30000000000000004,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 3,
+      "lo": 0.30000000000000004,
+      "hi": 0.4,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 4,
+      "lo": 0.4,
+      "hi": 0.5,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 5,
+      "lo": 0.5,
+      "hi": 0.6000000000000001,
+      "count": 2,
+      "mean_confidence": 0.5559994379679363,
+      "empirical_accuracy": 0.0
+     },
+     {
+      "bin_index": 6,
+      "lo": 0.6000000000000001,
+      "hi": 0.7000000000000001,
+      "count": 3,
+      "mean_confidence": 0.6475700206226772,
+      "empirical_accuracy": 1.0
+     },
+     {
+      "bin_index": 7,
+      "lo": 0.7000000000000001,
+      "hi": 0.8,
+      "count": 5,
+      "mean_confidence": 0.7318543712298076,
+      "empirical_accuracy": 0.4
+     },
+     {
+      "bin_index": 8,
+      "lo": 0.8,
+      "hi": 0.9,
+      "count": 2,
+      "mean_confidence": 0.8155355254809062,
+      "empirical_accuracy": 0.5
+     },
+     {
+      "bin_index": 9,
+      "lo": 0.9,
+      "hi": 1.0,
+      "count": 9,
+      "mean_confidence": 0.973208147066611,
+      "empirical_accuracy": 0.8888888888888888
+     }
+    ],
+    "ece": 0.24850024022753284,
+    "brier_score_full_vector": 0.42557559548951884,
+    "brier_score_predicted_class": 0.21278779774475942,
+    "brier_definition": "full vector: mean sum_c (p_c - y_c)^2 over the two classes (range [0, 2]); predicted class: mean (max_prob - correct)^2",
+    "n_predictions": 21
+   },
+   "per_volume": [
+    {
+     "volume_id": "AMD0601",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999986092249552,
+      1.3907750447591145e-06
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999986092249552
+    },
+    {
+     "volume_id": "AMD0701",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      1.0,
+      0.0
+     ],
+     "volume_pred": 0,
+     "confidence": 1.0
+    },
+    {
+     "volume_id": "AMD0901",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.24060400327046713,
+      0.7593959967295328
+     ],
+     "volume_pred": 1,
+     "confidence": 0.7593959967295328
+    },
+    {
+     "volume_id": "AMD1001",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.6750255624453226,
+      0.3249744375546773
+     ],
+     "volume_pred": 0,
+     "confidence": 0.6750255624453226
+    },
+    {
+     "volume_id": "AMD1201",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      1.0,
+      0.0
+     ],
+     "volume_pred": 0,
+     "confidence": 1.0
+    },
+    {
+     "volume_id": "AMD1301",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.8015587329864502,
+      0.1984412670135498
+     ],
+     "volume_pred": 0,
+     "confidence": 0.8015587329864502
+    },
+    {
+     "volume_id": "AMD1501",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.27993208169937134,
+      0.7200679183006287
+     ],
+     "volume_pred": 1,
+     "confidence": 0.7200679183006287
+    },
+    {
+     "volume_id": "AMD2101",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.7296297152837118,
+      0.27037028471628827
+     ],
+     "volume_pred": 0,
+     "confidence": 0.7296297152837118
+    },
+    {
+     "volume_id": "AMD2102",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.6103890538215637,
+      0.3896109461784363
+     ],
+     "volume_pred": 0,
+     "confidence": 0.6103890538215637
+    },
+    {
+     "volume_id": "AMD2301",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.2960779666900635,
+      0.7039220333099365
+     ],
+     "volume_pred": 1,
+     "confidence": 0.7039220333099365
+    },
+    {
+     "volume_id": "AMD2901",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.4179815451304118,
+      0.5820184548695883
+     ],
+     "volume_pred": 1,
+     "confidence": 0.5820184548695883
+    },
+    {
+     "volume_id": "AMD2902",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999994039535522,
+      5.960464477539062e-07
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999994039535522
+    },
+    {
+     "volume_id": "AMD4101",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999931653340658,
+      6.834665934244792e-06
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999931653340658
+    },
+    {
+     "volume_id": "DME0201",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9990891416867574,
+      0.0009108583132425944
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9990891416867574
+    },
+    {
+     "volume_id": "DME0901",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.5299804210662842,
+      0.4700195789337158
+     ],
+     "volume_pred": 0,
+     "confidence": 0.5299804210662842
+    },
+    {
+     "volume_id": "DME1101",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.05411400397618612,
+      0.9458859960238138
+     ],
+     "volume_pred": 1,
+     "confidence": 0.9458859960238138
+    },
+    {
+     "volume_id": "DME1701",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.8295123179753622,
+      0.17048768202463785
+     ],
+     "volume_pred": 0,
+     "confidence": 0.8295123179753622
+    },
+    {
+     "volume_id": "DME3101",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.0918527642885844,
+      0.9081472357114156
+     ],
+     "volume_pred": 1,
+     "confidence": 0.9081472357114156
+    },
+    {
+     "volume_id": "DME3301",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.09424022833506267,
+      0.9057597716649374
+     ],
+     "volume_pred": 1,
+     "confidence": 0.9057597716649374
+    },
+    {
+     "volume_id": "DME3501",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.34270455439885456,
+      0.6572954456011454
+     ],
+     "volume_pred": 1,
+     "confidence": 0.6572954456011454
+    },
+    {
+     "volume_id": "DME3601",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.25374380747477215,
+      0.7462561925252279
+     ],
+     "volume_pred": 1,
+     "confidence": 0.7462561925252279
+    }
+   ]
+  },
+  "seed1": {
+   "n_volumes": 21,
+   "diagnostic_complete": true,
+   "n_correct": 19,
+   "accuracy": 0.9047619047619048,
+   "accuracy_wilson_ci95": [
+    0.7108586092608176,
+    0.9734812325619255
+   ],
+   "accuracy_cluster_boot_ci95": [
+    0.75,
+    1.0
+   ],
+   "auc_amd_positive": 0.9134615384615384,
+   "f1_macro": 0.8928571428571428,
+   "f1_amd_positive": 0.9285714285714286,
+   "amd_recall_sensitivity": 1.0,
+   "dme_recall": 0.75,
+   "specificity": 0.75,
+   "balanced_accuracy": 0.875,
+   "confusion_matrix_labels_0amd_1dme": [
+    [
+     13,
+     0
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "pred_amd_count": 15,
+   "pred_dme_count": 6,
+   "calibration": {
+    "binning": "10 equal-width bins over max-prob in [0, 1]; empty bins are null and excluded from ECE",
+    "bins": [
+     {
+      "bin_index": 0,
+      "lo": 0.0,
+      "hi": 0.1,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 1,
+      "lo": 0.1,
+      "hi": 0.2,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 2,
+      "lo": 0.2,
+      "hi": 0.30000000000000004,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 3,
+      "lo": 0.30000000000000004,
+      "hi": 0.4,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 4,
+      "lo": 0.4,
+      "hi": 0.5,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 5,
+      "lo": 0.5,
+      "hi": 0.6000000000000001,
+      "count": 1,
+      "mean_confidence": 0.5081096291542053,
+      "empirical_accuracy": 1.0
+     },
+     {
+      "bin_index": 6,
+      "lo": 0.6000000000000001,
+      "hi": 0.7000000000000001,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 7,
+      "lo": 0.7000000000000001,
+      "hi": 0.8,
+      "count": 2,
+      "mean_confidence": 0.738276372353236,
+      "empirical_accuracy": 0.5
+     },
+     {
+      "bin_index": 8,
+      "lo": 0.8,
+      "hi": 0.9,
+      "count": 9,
+      "mean_confidence": 0.8416125487398217,
+      "empirical_accuracy": 1.0
+     },
+     {
+      "bin_index": 9,
+      "lo": 0.9,
+      "hi": 1.0,
+      "count": 9,
+      "mean_confidence": 0.9820637725017689,
+      "empirical_accuracy": 0.8888888888888888
+     }
+    ],
+    "ece": 0.15392876806713293,
+    "brier_score_full_vector": 0.20155923849302543,
+    "brier_score_predicted_class": 0.10077961924651271,
+    "brier_definition": "full vector: mean sum_c (p_c - y_c)^2 over the two classes (range [0, 2]); predicted class: mean (max_prob - correct)^2",
+    "n_predictions": 21
+   },
+   "per_volume": [
+    {
+     "volume_id": "AMD0601",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.7305557330449423,
+      0.2694442669550578
+     ],
+     "volume_pred": 0,
+     "confidence": 0.7305557330449423
+    },
+    {
+     "volume_id": "AMD0701",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.8295125166575114,
+      0.17048748334248862
+     ],
+     "volume_pred": 0,
+     "confidence": 0.8295125166575114
+    },
+    {
+     "volume_id": "AMD0901",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      1.0,
+      0.0
+     ],
+     "volume_pred": 0,
+     "confidence": 1.0
+    },
+    {
+     "volume_id": "AMD1001",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.5081096291542053,
+      0.4918903708457947
+     ],
+     "volume_pred": 0,
+     "confidence": 0.5081096291542053
+    },
+    {
+     "volume_id": "AMD1201",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      1.0,
+      0.0
+     ],
+     "volume_pred": 0,
+     "confidence": 1.0
+    },
+    {
+     "volume_id": "AMD1301",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.8295125166575114,
+      0.17048748334248862
+     ],
+     "volume_pred": 0,
+     "confidence": 0.8295125166575114
+    },
+    {
+     "volume_id": "AMD1501",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.8295123974482218,
+      0.17048760255177817
+     ],
+     "volume_pred": 0,
+     "confidence": 0.8295123974482218
+    },
+    {
+     "volume_id": "AMD2101",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      1.0,
+      0.0
+     ],
+     "volume_pred": 0,
+     "confidence": 1.0
+    },
+    {
+     "volume_id": "AMD2102",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.8295123974482218,
+      0.17048760255177817
+     ],
+     "volume_pred": 0,
+     "confidence": 0.8295123974482218
+    },
+    {
+     "volume_id": "AMD2301",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      1.0,
+      0.0
+     ],
+     "volume_pred": 0,
+     "confidence": 1.0
+    },
+    {
+     "volume_id": "AMD2901",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.999984860420227,
+      1.5139579772949219e-05
+     ],
+     "volume_pred": 0,
+     "confidence": 0.999984860420227
+    },
+    {
+     "volume_id": "AMD2902",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.8182621598243713,
+      0.18173784017562866
+     ],
+     "volume_pred": 0,
+     "confidence": 0.8182621598243713
+    },
+    {
+     "volume_id": "AMD4101",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999996026357015,
+      3.973642985026042e-07
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999996026357015
+    },
+    {
+     "volume_id": "DME0201",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.7459970116615295,
+      0.25400298833847046
+     ],
+     "volume_pred": 0,
+     "confidence": 0.7459970116615295
+    },
+    {
+     "volume_id": "DME0901",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.1426744262377421,
+      0.8573255737622579
+     ],
+     "volume_pred": 1,
+     "confidence": 0.8573255737622579
+    },
+    {
+     "volume_id": "DME1101",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.06642226378122966,
+      0.9335777362187704
+     ],
+     "volume_pred": 1,
+     "confidence": 0.9335777362187704
+    },
+    {
+     "volume_id": "DME1701",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999658266703287,
+      3.417332967122396e-05
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999658266703287
+    },
+    {
+     "volume_id": "DME3101",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.09495407342910767,
+      0.9050459265708923
+     ],
+     "volume_pred": 1,
+     "confidence": 0.9050459265708923
+    },
+    {
+     "volume_id": "DME3301",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.10726213455200195,
+      0.892737865447998
+     ],
+     "volume_pred": 1,
+     "confidence": 0.892737865447998
+    },
+    {
+     "volume_id": "DME3501",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.12305762370427449,
+      0.8769423762957255
+     ],
+     "volume_pred": 1,
+     "confidence": 0.8769423762957255
+    },
+    {
+     "volume_id": "DME3601",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.18880486488342285,
+      0.8111951351165771
+     ],
+     "volume_pred": 1,
+     "confidence": 0.8111951351165771
+    }
+   ]
+  },
+  "seed2": {
+   "n_volumes": 21,
+   "diagnostic_complete": true,
+   "n_correct": 19,
+   "accuracy": 0.9047619047619048,
+   "accuracy_wilson_ci95": [
+    0.7108586092608176,
+    0.9734812325619255
+   ],
+   "accuracy_cluster_boot_ci95": [
+    0.75,
+    1.0
+   ],
+   "auc_amd_positive": 0.8846153846153846,
+   "f1_macro": 0.8928571428571428,
+   "f1_amd_positive": 0.9285714285714286,
+   "amd_recall_sensitivity": 1.0,
+   "dme_recall": 0.75,
+   "specificity": 0.75,
+   "balanced_accuracy": 0.875,
+   "confusion_matrix_labels_0amd_1dme": [
+    [
+     13,
+     0
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "pred_amd_count": 15,
+   "pred_dme_count": 6,
+   "calibration": {
+    "binning": "10 equal-width bins over max-prob in [0, 1]; empty bins are null and excluded from ECE",
+    "bins": [
+     {
+      "bin_index": 0,
+      "lo": 0.0,
+      "hi": 0.1,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 1,
+      "lo": 0.1,
+      "hi": 0.2,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 2,
+      "lo": 0.2,
+      "hi": 0.30000000000000004,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 3,
+      "lo": 0.30000000000000004,
+      "hi": 0.4,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 4,
+      "lo": 0.4,
+      "hi": 0.5,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 5,
+      "lo": 0.5,
+      "hi": 0.6000000000000001,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 6,
+      "lo": 0.6000000000000001,
+      "hi": 0.7000000000000001,
+      "count": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+     },
+     {
+      "bin_index": 7,
+      "lo": 0.7000000000000001,
+      "hi": 0.8,
+      "count": 3,
+      "mean_confidence": 0.7391543255911933,
+      "empirical_accuracy": 1.0
+     },
+     {
+      "bin_index": 8,
+      "lo": 0.8,
+      "hi": 0.9,
+      "count": 4,
+      "mean_confidence": 0.8409976760546366,
+      "empirical_accuracy": 1.0
+     },
+     {
+      "bin_index": 9,
+      "lo": 0.9,
+      "hi": 1.0,
+      "count": 14,
+      "mean_confidence": 0.9911930206276123,
+      "empirical_accuracy": 0.8571428571428571
+     }
+    ],
+    "ece": 0.1569166003711641,
+    "brier_score_full_vector": 0.2202103963772814,
+    "brier_score_predicted_class": 0.1101051981886407,
+    "brier_definition": "full vector: mean sum_c (p_c - y_c)^2 over the two classes (range [0, 2]); predicted class: mean (max_prob - correct)^2",
+    "n_predictions": 21
+   },
+   "per_volume": [
+    {
+     "volume_id": "AMD0601",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9778250058492025,
+      0.022174994150797527
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9778250058492025
+    },
+    {
+     "volume_id": "AMD0701",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999997218449911,
+      2.7815500895182293e-07
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999997218449911
+    },
+    {
+     "volume_id": "AMD0901",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      1.0,
+      0.0
+     ],
+     "volume_pred": 0,
+     "confidence": 1.0
+    },
+    {
+     "volume_id": "AMD1001",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9998257358868917,
+      0.00017426411310831705
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9998257358868917
+    },
+    {
+     "volume_id": "AMD1201",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999941190083822,
+      5.880991617838542e-06
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999941190083822
+    },
+    {
+     "volume_id": "AMD1301",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999244014422098,
+      7.559855779012044e-05
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999244014422098
+    },
+    {
+     "volume_id": "AMD1501",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999911785125732,
+      8.821487426757812e-06
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999911785125732
+    },
+    {
+     "volume_id": "AMD2101",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999998807907104,
+      1.1920928955078125e-07
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999998807907104
+    },
+    {
+     "volume_id": "AMD2102",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.8061682383219401,
+      0.1938317616780599
+     ],
+     "volume_pred": 0,
+     "confidence": 0.8061682383219401
+    },
+    {
+     "volume_id": "AMD2301",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999999602635702,
+      3.9736429850260414e-08
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999999602635702
+    },
+    {
+     "volume_id": "AMD2901",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9998745322227478,
+      0.00012546777725219727
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9998745322227478
+    },
+    {
+     "volume_id": "AMD2902",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.8182700673739115,
+      0.18172993262608847
+     ],
+     "volume_pred": 0,
+     "confidence": 0.8182700673739115
+    },
+    {
+     "volume_id": "AMD4101",
+     "disease": "AMD",
+     "true_label": 0,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999814033508301,
+      1.8596649169921875e-05
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999814033508301
+    },
+    {
+     "volume_id": "DME0201",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9954314827919006,
+      0.004568517208099365
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9954314827919006
+    },
+    {
+     "volume_id": "DME0901",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.09614453713099162,
+      0.9038554628690084
+     ],
+     "volume_pred": 1,
+     "confidence": 0.9038554628690084
+    },
+    {
+     "volume_id": "DME1101",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.23165130615234375,
+      0.7683486938476562
+     ],
+     "volume_pred": 1,
+     "confidence": 0.7683486938476562
+    },
+    {
+     "volume_id": "DME1701",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.9999994039535522,
+      5.960464477539062e-07
+     ],
+     "volume_pred": 0,
+     "confidence": 0.9999994039535522
+    },
+    {
+     "volume_id": "DME3101",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.10968408981959026,
+      0.8903159101804098
+     ],
+     "volume_pred": 1,
+     "confidence": 0.8903159101804098
+    },
+    {
+     "volume_id": "DME3301",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.15076351165771484,
+      0.8492364883422852
+     ],
+     "volume_pred": 1,
+     "confidence": 0.8492364883422852
+    },
+    {
+     "volume_id": "DME3501",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.2958676218986511,
+      0.7041323781013489
+     ],
+     "volume_pred": 1,
+     "confidence": 0.7041323781013489
+    },
+    {
+     "volume_id": "DME3601",
+     "disease": "DME",
+     "true_label": 1,
+     "n_restarts": 3,
+     "n_valid_diagnostic_restarts": 3,
+     "mean_terminal_probs": [
+      0.25501809517542523,
+      0.7449819048245748
+     ],
+     "volume_pred": 1,
+     "confidence": 0.7449819048245748
+    }
+   ]
+  }
+ },
+ "three_seed_summary_mean_sd": {
+  "accuracy": {
+   "mean": 0.8253968253968255,
+   "sd": 0.13746434980705377,
+   "per_seed": {
+    "seed0": 0.6666666666666666,
+    "seed1": 0.9047619047619048,
+    "seed2": 0.9047619047619048
+   }
+  },
+  "auc_amd_positive": {
+   "mean": 0.8557692307692308,
+   "sd": 0.07631974935763237,
+   "per_seed": {
+    "seed0": 0.7692307692307693,
+    "seed1": 0.9134615384615384,
+    "seed2": 0.8846153846153846
+   }
+  },
+  "f1_macro": {
+   "mean": 0.8132773109243697,
+   "sd": 0.1378363121653552,
+   "per_seed": {
+    "seed0": 0.6541176470588235,
+    "seed1": 0.8928571428571428,
+    "seed2": 0.8928571428571428
+   }
+  },
+  "f1_amd_positive": {
+   "mean": 0.8590476190476192,
+   "sd": 0.12041877043097912,
+   "per_seed": {
+    "seed0": 0.72,
+    "seed1": 0.9285714285714286,
+    "seed2": 0.9285714285714286
+   }
+  },
+  "amd_recall_sensitivity": {
+   "mean": 0.8974358974358975,
+   "sd": 0.17764623667373103,
+   "per_seed": {
+    "seed0": 0.6923076923076923,
+    "seed1": 1.0,
+    "seed2": 1.0
+   }
+  },
+  "dme_recall": {
+   "mean": 0.7083333333333334,
+   "sd": 0.07216878364870323,
+   "per_seed": {
+    "seed0": 0.625,
+    "seed1": 0.75,
+    "seed2": 0.75
+   }
+  },
+  "balanced_accuracy": {
+   "mean": 0.8028846153846154,
+   "sd": 0.12490751016121712,
+   "per_seed": {
+    "seed0": 0.6586538461538461,
+    "seed1": 0.875,
+    "seed2": 0.875
+   }
+  },
+  "n_correct": {
+   "mean": 17.333333333333332,
+   "sd": 2.886751345948129,
+   "per_seed": {
+    "seed0": 14,
+    "seed1": 19,
+    "seed2": 19
+   }
+  }
+ },
+ "calibration_pooled_3x21": {
+  "binning": "10 equal-width bins over max-prob in [0, 1]; empty bins are null and excluded from ECE",
+  "bins": [
+   {
+    "bin_index": 0,
+    "lo": 0.0,
+    "hi": 0.1,
+    "count": 0,
+    "mean_confidence": null,
+    "empirical_accuracy": null
+   },
+   {
+    "bin_index": 1,
+    "lo": 0.1,
+    "hi": 0.2,
+    "count": 0,
+    "mean_confidence": null,
+    "empirical_accuracy": null
+   },
+   {
+    "bin_index": 2,
+    "lo": 0.2,
+    "hi": 0.30000000000000004,
+    "count": 0,
+    "mean_confidence": null,
+    "empirical_accuracy": null
+   },
+   {
+    "bin_index": 3,
+    "lo": 0.30000000000000004,
+    "hi": 0.4,
+    "count": 0,
+    "mean_confidence": null,
+    "empirical_accuracy": null
+   },
+   {
+    "bin_index": 4,
+    "lo": 0.4,
+    "hi": 0.5,
+    "count": 0,
+    "mean_confidence": null,
+    "empirical_accuracy": null
+   },
+   {
+    "bin_index": 5,
+    "lo": 0.5,
+    "hi": 0.6000000000000001,
+    "count": 3,
+    "mean_confidence": 0.5400361683633593,
+    "empirical_accuracy": 0.3333333333333333
+   },
+   {
+    "bin_index": 6,
+    "lo": 0.6000000000000001,
+    "hi": 0.7000000000000001,
+    "count": 3,
+    "mean_confidence": 0.6475700206226772,
+    "empirical_accuracy": 1.0
+   },
+   {
+    "bin_index": 7,
+    "lo": 0.7000000000000001,
+    "hi": 0.8,
+    "count": 10,
+    "mean_confidence": 0.735328757762909,
+    "empirical_accuracy": 0.6
+   },
+   {
+    "bin_index": 8,
+    "lo": 0.8,
+    "hi": 0.9,
+    "count": 15,
+    "mean_confidence": 0.837971646255917,
+    "empirical_accuracy": 0.9333333333333333
+   },
+   {
+    "bin_index": 9,
+    "lo": 0.9,
+    "hi": 1.0,
+    "count": 32,
+    "mean_confidence": 0.983567173903187,
+    "empirical_accuracy": 0.875
+   }
+  ],
+  "ece": 0.1259565220938788,
+  "brier_score_full_vector": 0.28244841011994193,
+  "brier_score_predicted_class": 0.14122420505997096,
+  "brier_definition": "full vector: mean sum_c (p_c - y_c)^2 over the two classes (range [0, 2]); predicted class: mean (max_prob - correct)^2",
+  "n_predictions": 63
+ },
+ "navigation": {
+  "definitions": "frozen in results/v2_patient_clean/navigation/navigation_metrics.json",
+  "per_seed": {
+   "seed0": {
+    "n_episodes": 63,
+    "n_stopped": 32,
+    "stop_rate": 0.5079365079365079,
+    "truncation_rate": 0.49206349206349204,
+    "unique_visited": {
+     "mean": 24.126984126984127,
+     "std": 14.437046771273499,
+     "median": 22.0,
+     "min": 5.0,
+     "max": 54.0
+    },
+    "inspection_ratio": {
+     "mean": 0.04712301587301587,
+     "std": 0.028197356975143553,
+     "median": 0.04296875,
+     "min": 0.009765625,
+     "max": 0.10546875
+    },
+    "selected": {
+     "mean": 3.3174603174603177,
+     "std": 1.9092539623815736,
+     "median": 3.0,
+     "min": 0.0,
+     "max": 7.0
+    },
+    "selection_ratio": {
+     "mean": 0.006479414682539683,
+     "std": 0.003729011645276511,
+     "median": 0.005859375,
+     "min": 0.0,
+     "max": 0.013671875
+    },
+    "k0_episodes": 2,
+    "select_actions_total": 1809,
+    "duplicate_select_total": 1600,
+    "duplicate_select_share_of_select_actions": 0.8844665561083471,
+    "revisits_total": 398,
+    "revisits": {
+     "mean": 6.317460317460317,
+     "std": 8.32823729291832,
+     "median": 3.0,
+     "min": 0.0,
+     "max": 39.0
+    },
+    "revisit_rate": {
+     "mean": 0.11140757473574953,
+     "std": 0.15034637302107104,
+     "median": 0.046875,
+     "min": 0.0,
+     "max": 0.7358490566037735
+    },
+    "episode_length": {
+     "mean": 59.80952380952381,
+     "std": 5.806009866241481,
+     "median": 63.0,
+     "min": 40.0,
+     "max": 64.0
+    },
+    "stop_step_norm": {
+     "mean": 0.87109375,
+     "std": 0.08958863235296652,
+     "median": 0.890625,
+     "min": 0.625,
+     "max": 0.984375
+    },
+    "stop_pos_norm": {
+     "mean": 0.2810053816046967,
+     "std": 0.2806159449117492,
+     "median": 0.18101761252446183,
+     "min": 0.0019569471624266144,
+     "max": 0.9980430528375733
+    },
+    "invalid_stop_total": 90,
+    "invalid_stop_rate": {
+     "mean": 0.023617202729044835,
+     "std": 0.11919287449490056,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.7368421052631579
+    },
+    "lesion_coverage": {
+     "mean": 0.00895432057599672,
+     "std": 0.013241860547154368,
+     "median": 0.0026788420291882315,
+     "min": 0.0,
+     "max": 0.06625474803747784
+    },
+    "precision_at_k": {
+     "mean": 0.42833723653395783,
+     "std": 0.40018621945864985,
+     "median": 0.3333333333333333,
+     "min": 0.0,
+     "max": 1.0
+    },
+    "precision_at_k_n_defined": 61,
+    "recall_at_k": {
+     "mean": 0.009412502490048586,
+     "std": 0.011216639426904523,
+     "median": 0.005952380952380952,
+     "min": 0.0,
+     "max": 0.05172413793103448
+    },
+    "recall_at_k_n_defined": 63,
+    "premature_stop_count": 9,
+    "premature_stop_share_of_stops": 0.28125,
+    "premature_stop_share_of_episodes": 0.14285714285714285,
+    "accuracy_restarts": 0.6349206349206349,
+    "oscillation_episodes": 0,
+    "oscillations_total": 0,
+    "action_distribution": {
+     "-32": {
+      "count": 313,
+      "share": 0.08236842105263158
+     },
+     "-8": {
+      "count": 432,
+      "share": 0.11368421052631579
+     },
+     "-1": {
+      "count": 460,
+      "share": 0.12105263157894737
+     },
+     "+1": {
+      "count": 205,
+      "share": 0.05394736842105263
+     },
+     "+8": {
+      "count": 209,
+      "share": 0.055
+     },
+     "+32": {
+      "count": 250,
+      "share": 0.06578947368421052
+     },
+     "SELECT": {
+      "count": 1809,
+      "share": 0.4760526315789474
+     },
+     "STOP": {
+      "count": 122,
+      "share": 0.032105263157894734
+     }
+    },
+    "mask_blocked_total": 1850,
+    "total_budget_steps": 3768,
+    "first_select_vs_max_burden_spearman": {
+     "rho": 0.08188827668433186,
+     "p_value": 0.5304025358261331,
+     "n": 61
+    }
+   },
+   "seed1": {
+    "n_episodes": 63,
+    "n_stopped": 34,
+    "stop_rate": 0.5396825396825397,
+    "truncation_rate": 0.4603174603174603,
+    "unique_visited": {
+     "mean": 18.952380952380953,
+     "std": 13.220268915724885,
+     "median": 16.0,
+     "min": 1.0,
+     "max": 57.0
+    },
+    "inspection_ratio": {
+     "mean": 0.03701636904761905,
+     "std": 0.025820837726025166,
+     "median": 0.03125,
+     "min": 0.001953125,
+     "max": 0.111328125
+    },
+    "selected": {
+     "mean": 3.4761904761904763,
+     "std": 2.238601766389173,
+     "median": 3.0,
+     "min": 0.0,
+     "max": 10.0
+    },
+    "selection_ratio": {
+     "mean": 0.006789434523809524,
+     "std": 0.004372269074978854,
+     "median": 0.005859375,
+     "min": 0.0,
+     "max": 0.01953125
+    },
+    "k0_episodes": 4,
+    "select_actions_total": 1866,
+    "duplicate_select_total": 1647,
+    "duplicate_select_share_of_select_actions": 0.882636655948553,
+    "revisits_total": 280,
+    "revisits": {
+     "mean": 4.444444444444445,
+     "std": 6.366524001836576,
+     "median": 1.0,
+     "min": 0.0,
+     "max": 27.0
+    },
+    "revisit_rate": {
+     "mean": 0.07848594392934966,
+     "std": 0.11053053231687895,
+     "median": 0.016666666666666666,
+     "min": 0.0,
+     "max": 0.421875
+    },
+    "episode_length": {
+     "mean": 58.507936507936506,
+     "std": 7.829275576926695,
+     "median": 61.0,
+     "min": 22.0,
+     "max": 64.0
+    },
+    "stop_step_norm": {
+     "mean": 0.8409926470588235,
+     "std": 0.1268515551403391,
+     "median": 0.8828125,
+     "min": 0.34375,
+     "max": 0.96875
+    },
+    "stop_pos_norm": {
+     "mean": 0.4142972257396109,
+     "std": 0.2838631168027475,
+     "median": 0.4393346379647749,
+     "min": 0.0,
+     "max": 1.0
+    },
+    "invalid_stop_total": 378,
+    "invalid_stop_rate": {
+     "mean": 0.09454066918206264,
+     "std": 0.24748958203765511,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 1.0
+    },
+    "lesion_coverage": {
+     "mean": 0.009813273439050913,
+     "std": 0.010052453729885674,
+     "median": 0.0067494833777274905,
+     "min": 0.0,
+     "max": 0.04365266703967921
+    },
+    "precision_at_k": {
+     "mean": 0.5331920903954801,
+     "std": 0.38354971639522084,
+     "median": 0.5,
+     "min": 0.0,
+     "max": 1.0
+    },
+    "precision_at_k_n_defined": 59,
+    "recall_at_k": {
+     "mean": 0.010630722971882538,
+     "std": 0.010363185938519101,
+     "median": 0.006944444444444444,
+     "min": 0.0,
+     "max": 0.047619047619047616
+    },
+    "recall_at_k_n_defined": 63,
+    "premature_stop_count": 3,
+    "premature_stop_share_of_stops": 0.08823529411764706,
+    "premature_stop_share_of_episodes": 0.047619047619047616,
+    "accuracy_restarts": 0.7936507936507936,
+    "oscillation_episodes": 0,
+    "oscillations_total": 0,
+    "action_distribution": {
+     "-32": {
+      "count": 341,
+      "share": 0.09166666666666666
+     },
+     "-8": {
+      "count": 131,
+      "share": 0.03521505376344086
+     },
+     "-1": {
+      "count": 318,
+      "share": 0.08548387096774193
+     },
+     "+1": {
+      "count": 103,
+      "share": 0.02768817204301075
+     },
+     "+8": {
+      "count": 248,
+      "share": 0.06666666666666667
+     },
+     "+32": {
+      "count": 301,
+      "share": 0.08091397849462366
+     },
+     "SELECT": {
+      "count": 1866,
+      "share": 0.5016129032258064
+     },
+     "STOP": {
+      "count": 412,
+      "share": 0.110752688172043
+     }
+    },
+    "mask_blocked_total": 1437,
+    "total_budget_steps": 3686,
+    "first_select_vs_max_burden_spearman": {
+     "rho": 0.02133764392101928,
+     "p_value": 0.8725589084513817,
+     "n": 59
+    }
+   },
+   "seed2": {
+    "n_episodes": 63,
+    "n_stopped": 49,
+    "stop_rate": 0.7777777777777778,
+    "truncation_rate": 0.2222222222222222,
+    "unique_visited": {
+     "mean": 19.61904761904762,
+     "std": 12.09148798257076,
+     "median": 16.0,
+     "min": 2.0,
+     "max": 53.0
+    },
+    "inspection_ratio": {
+     "mean": 0.038318452380952384,
+     "std": 0.023616187465958515,
+     "median": 0.03125,
+     "min": 0.00390625,
+     "max": 0.103515625
+    },
+    "selected": {
+     "mean": 4.365079365079365,
+     "std": 2.0494024471846863,
+     "median": 4.0,
+     "min": 0.0,
+     "max": 8.0
+    },
+    "selection_ratio": {
+     "mean": 0.008525545634920634,
+     "std": 0.0040027391546575905,
+     "median": 0.0078125,
+     "min": 0.0,
+     "max": 0.015625
+    },
+    "k0_episodes": 1,
+    "select_actions_total": 1781,
+    "duplicate_select_total": 1506,
+    "duplicate_select_share_of_select_actions": 0.845592363840539,
+    "revisits_total": 282,
+    "revisits": {
+     "mean": 4.476190476190476,
+     "std": 7.446863924695091,
+     "median": 1.0,
+     "min": 0.0,
+     "max": 39.0
+    },
+    "revisit_rate": {
+     "mean": 0.07943845471772146,
+     "std": 0.12708025260486294,
+     "median": 0.025,
+     "min": 0.0,
+     "max": 0.609375
+    },
+    "episode_length": {
+     "mean": 56.57142857142857,
+     "std": 7.083883532052996,
+     "median": 58.0,
+     "min": 31.0,
+     "max": 64.0
+    },
+    "stop_step_norm": {
+     "mean": 0.8507653061224489,
+     "std": 0.10393549508311198,
+     "median": 0.875,
+     "min": 0.484375,
+     "max": 0.984375
+    },
+    "stop_pos_norm": {
+     "mean": 0.4613602779663724,
+     "std": 0.21782333455607505,
+     "median": 0.44227005870841485,
+     "min": 0.023483365949119372,
+     "max": 0.9882583170254403
+    },
+    "invalid_stop_total": 314,
+    "invalid_stop_rate": {
+     "mean": 0.0806363353754556,
+     "std": 0.226371297301831,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.96875
+    },
+    "lesion_coverage": {
+     "mean": 0.010309038310515908,
+     "std": 0.013191526643074025,
+     "median": 0.005238168782058482,
+     "min": 0.0,
+     "max": 0.06943023550265891
+    },
+    "precision_at_k": {
+     "mean": 0.4603302611367127,
+     "std": 0.34912549807457516,
+     "median": 0.4642857142857143,
+     "min": 0.0,
+     "max": 1.0
+    },
+    "precision_at_k_n_defined": 62,
+    "recall_at_k": {
+     "mean": 0.011941806209560266,
+     "std": 0.012020788551718316,
+     "median": 0.011450381679389313,
+     "min": 0.0,
+     "max": 0.0603448275862069
+    },
+    "recall_at_k_n_defined": 63,
+    "premature_stop_count": 0,
+    "premature_stop_share_of_stops": 0.0,
+    "premature_stop_share_of_episodes": 0.0,
+    "accuracy_restarts": 0.8571428571428571,
+    "oscillation_episodes": 0,
+    "oscillations_total": 0,
+    "action_distribution": {
+     "-32": {
+      "count": 306,
+      "share": 0.08469415997785773
+     },
+     "-8": {
+      "count": 156,
+      "share": 0.043177414890672575
+     },
+     "-1": {
+      "count": 326,
+      "share": 0.09022972598948242
+     },
+     "+1": {
+      "count": 231,
+      "share": 0.06393578743426516
+     },
+     "+8": {
+      "count": 148,
+      "share": 0.0409631884860227
+     },
+     "+32": {
+      "count": 302,
+      "share": 0.0835870467755328
+     },
+     "SELECT": {
+      "count": 1781,
+      "share": 0.49294215333517855
+     },
+     "STOP": {
+      "count": 363,
+      "share": 0.1004705231109881
+     }
+    },
+    "mask_blocked_total": 1489,
+    "total_budget_steps": 3564,
+    "first_select_vs_max_burden_spearman": {
+     "rho": 0.004059867777355559,
+     "p_value": 0.9750167515358062,
+     "n": 62
+    }
+   }
+  },
+  "pooled": {
+   "n_episodes": 189,
+   "n_stopped": 115,
+   "stop_rate": 0.6084656084656085,
+   "truncation_rate": 0.3915343915343915,
+   "unique_visited": {
+    "mean": 20.8994708994709,
+    "std": 13.481535471223282,
+    "median": 17.0,
+    "min": 1.0,
+    "max": 57.0
+   },
+   "inspection_ratio": {
+    "mean": 0.0408192791005291,
+    "std": 0.026331123967232972,
+    "median": 0.033203125,
+    "min": 0.001953125,
+    "max": 0.111328125
+   },
+   "selected": {
+    "mean": 3.7195767195767195,
+    "std": 2.1208683034352283,
+    "median": 4.0,
+    "min": 0.0,
+    "max": 10.0
+   },
+   "selection_ratio": {
+    "mean": 0.00726479828042328,
+    "std": 0.00414232090514693,
+    "median": 0.0078125,
+    "min": 0.0,
+    "max": 0.01953125
+   },
+   "k0_episodes": 7,
+   "select_actions_total": 5456,
+   "duplicate_select_total": 4753,
+   "duplicate_select_share_of_select_actions": 0.8711510263929618,
+   "revisits_total": 960,
+   "revisits": {
+    "mean": 5.079365079365079,
+    "std": 7.475465876657204,
+    "median": 2.0,
+    "min": 0.0,
+    "max": 39.0
+   },
+   "revisit_rate": {
+    "mean": 0.08977732446094021,
+    "std": 0.13124109656885521,
+    "median": 0.03125,
+    "min": 0.0,
+    "max": 0.7358490566037735
+   },
+   "episode_length": {
+    "mean": 58.2962962962963,
+    "std": 7.082808536080116,
+    "median": 61.0,
+    "min": 22.0,
+    "max": 64.0
+   },
+   "stop_step_norm": {
+    "mean": 0.8535326086956522,
+    "std": 0.10830142503648711,
+    "median": 0.890625,
+    "min": 0.34375,
+    "max": 0.984375
+   },
+   "stop_pos_norm": {
+    "mean": 0.3972602739726027,
+    "std": 0.2674858980193437,
+    "median": 0.3933463796477495,
+    "min": 0.0,
+    "max": 1.0
+   },
+   "invalid_stop_total": 782,
+   "invalid_stop_rate": {
+    "mean": 0.0662647357621877,
+    "std": 0.2077874572326785,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 1.0
+   },
+   "lesion_coverage": {
+    "mean": 0.009692210775187848,
+    "std": 0.012265869805272549,
+    "median": 0.004533973423699032,
+    "min": 0.0,
+    "max": 0.06943023550265891
+   },
+   "precision_at_k": {
+    "mean": 0.47322736787022496,
+    "std": 0.3805077725641508,
+    "median": 0.4642857142857143,
+    "min": 0.0,
+    "max": 1.0
+   },
+   "precision_at_k_n_defined": 182,
+   "recall_at_k": {
+    "mean": 0.010661677223830464,
+    "std": 0.011268068543987023,
+    "median": 0.00749063670411985,
+    "min": 0.0,
+    "max": 0.0603448275862069
+   },
+   "recall_at_k_n_defined": 189,
+   "premature_stop_count": 12,
+   "premature_stop_share_of_stops": 0.10434782608695652,
+   "premature_stop_share_of_episodes": 0.06349206349206349,
+   "accuracy_restarts": 0.7619047619047619,
+   "oscillation_episodes": 0,
+   "oscillations_total": 0,
+   "action_distribution": {
+    "-32": {
+     "count": 960,
+     "share": 0.08623012665049852
+    },
+    "-8": {
+     "count": 719,
+     "share": 0.06458277193927962
+    },
+    "-1": {
+     "count": 1104,
+     "share": 0.0991646456480733
+    },
+    "+1": {
+     "count": 539,
+     "share": 0.04841462319231115
+    },
+    "+8": {
+     "count": 605,
+     "share": 0.05434294439953292
+    },
+    "+32": {
+     "count": 853,
+     "share": 0.0766190604509117
+    },
+    "SELECT": {
+     "count": 5456,
+     "share": 0.49007455313033327
+    },
+    "STOP": {
+     "count": 897,
+     "share": 0.08057127458905955
+    }
+   },
+   "mask_blocked_total": 4776,
+   "total_budget_steps": 11018,
+   "first_select_vs_max_burden_spearman": {
+    "rho": 0.04356244382936516,
+    "p_value": 0.5592757186318162,
+    "n": 182
+   }
+  }
+ },
+ "coverage_matched_random_k": {
+  "per_seed": {
+   "seed0": {
+    "coverage_mean": 0.008954320575996717,
+    "random_k_coverage_bar": 0.006500061358345582,
+    "coverage_advantage": 0.0024542592176511353,
+    "n_volumes": 21,
+    "baseline_seed": 42,
+    "n_baseline_draws": 1000
+   },
+   "seed1": {
+    "coverage_mean": 0.009813273439050911,
+    "random_k_coverage_bar": 0.006774856281729976,
+    "coverage_advantage": 0.0030384171573209348,
+    "n_volumes": 21,
+    "baseline_seed": 42,
+    "n_baseline_draws": 1000
+   },
+   "seed2": {
+    "coverage_mean": 0.010309038310515908,
+    "random_k_coverage_bar": 0.008595280132513209,
+    "coverage_advantage": 0.0017137581780026986,
+    "n_volumes": 21,
+    "baseline_seed": 42,
+    "n_baseline_draws": 1000
+   }
+  },
+  "coverage_mean_3seed_mean": 0.009692210775187846,
+  "coverage_mean_3seed_sd": 0.00068542480367391,
+  "random_k_bar_3seed_mean": 0.007290065924196256,
+  "advantage_3seed_mean": 0.0024021448509915894,
+  "advantage_3seed_sd": 0.0006638654105173367
+ }
+}

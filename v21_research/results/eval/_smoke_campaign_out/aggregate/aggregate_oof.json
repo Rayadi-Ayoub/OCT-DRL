@@ -1,0 +1,697 @@
+{
+ "label": "V2.1 Phase-1 pooled OOF evaluation (unit = volume; 83 labeled volumes across 5 folds when complete)",
+ "eval_root": "results\\eval\\_smoke_campaign_out",
+ "n_runs_included": 1,
+ "runs_skipped_synthetic": [],
+ "runs_included": [
+  "M2_mask_state__seed0__fold0"
+ ],
+ "arms_per_seed": {
+  "M2_mask_state": {
+   "seed0": {
+    "folds_present": [
+     0
+    ],
+    "oof_complete": false,
+    "diagnostics_pooled_oof": {
+     "unit_of_analysis": "volume",
+     "n_volumes": 16,
+     "n_correct": 6,
+     "accuracy": 0.375,
+     "accuracy_wilson_ci95": [
+      0.18481232558863633,
+      0.6135895945449727
+     ],
+     "accuracy_cluster_boot_ci95": [
+      0.125,
+      0.625
+     ],
+     "balanced_accuracy": 0.4666666666666667,
+     "sensitivity_amd_recall": 0.1,
+     "specificity_dme_recall": 0.8333333333333334,
+     "precision_amd": 0.5,
+     "precision_dme": 0.35714285714285715,
+     "f1_amd_positive": 0.16666666666666666,
+     "f1_dme": 0.5,
+     "f1_macro": 0.3333333333333333,
+     "roc_auc_amd_positive": 0.35000000000000003,
+     "ece": 0.14063246175646782,
+     "brier_full_vector": 0.5102850242497721,
+     "brier_predicted_class": 0.25514251212488603,
+     "confusion_matrix_labels_0amd_1dme": [
+      [
+       1,
+       9
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+     "accuracy_wilson_note": null
+    },
+    "navigation_pooled": {
+     "n_episodes": 48,
+     "stop_rate": 0.0,
+     "truncation_rate": 1.0,
+     "premature_stop_share_of_episodes": 0.0,
+     "duplicate_select_total": 0,
+     "invalid_stop_total": 0,
+     "aba_cycles_total": 1477,
+     "inspection_ratio_mean": 0.05770310365437159,
+     "selection_ratio_mean": 0.0006917317708333334
+    },
+    "coverage_pooled": {
+     "coverage_mean": 0.0,
+     "matched_k_random_bar": 0.0006880131913931109,
+     "paired_diff_mean": -0.0006880131913931109,
+     "paired_diff_cluster_boot_ci95": [
+      -0.0011463543873105663,
+      -0.0002489227675444757
+     ],
+     "n_volumes_defined": 16
+    }
+   }
+  },
+  "matched_k_random__M2_mask_state": {
+   "seed0": {
+    "folds_present": [
+     0
+    ],
+    "oof_complete": false,
+    "diagnostics_pooled_oof": {
+     "unit_of_analysis": "volume",
+     "n_volumes": 16,
+     "n_correct": 3.6566666666666667,
+     "accuracy": 0.22854166666666667,
+     "accuracy_wilson_ci95": null,
+     "accuracy_cluster_boot_ci95": [
+      0.06545833333333333,
+      0.42433333333333334
+     ],
+     "balanced_accuracy": 0.24551111111111112,
+     "sensitivity_amd_recall": 0.17763333333333334,
+     "specificity_dme_recall": 0.3133888888888889,
+     "precision_amd": 0.6666666666666666,
+     "precision_dme": 0.5,
+     "f1_amd_positive": 0.7272727272727273,
+     "f1_dme": 0.4,
+     "f1_macro": 0.5636363636363637,
+     "roc_auc_amd_positive": 0.6666666666666667,
+     "ece": 0.08934742771089077,
+     "brier_full_vector": 0.4441578108730521,
+     "brier_predicted_class": 0.22207890543652606,
+     "confusion_matrix_labels_0amd_1dme": [
+      [
+       8,
+       2
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+     "accuracy_wilson_note": "Wilson undefined for draw-expectation correctness (fractional successes); use the clustered bootstrap CI"
+    },
+    "coverage_mean": 0.0007022931289005403,
+    "mean_n_selected": 0.35416666666666663
+   }
+  },
+  "greedy_evidence_k__M2_mask_state": {
+   "seed0": {
+    "folds_present": [
+     0
+    ],
+    "oof_complete": false,
+    "diagnostics_pooled_oof": {
+     "unit_of_analysis": "volume",
+     "n_volumes": 16,
+     "n_correct": 6,
+     "accuracy": 0.375,
+     "accuracy_wilson_ci95": [
+      0.18481232558863633,
+      0.6135895945449727
+     ],
+     "accuracy_cluster_boot_ci95": [
+      0.125,
+      0.625
+     ],
+     "balanced_accuracy": 0.3666666666666667,
+     "sensitivity_amd_recall": 0.4,
+     "specificity_dme_recall": 0.3333333333333333,
+     "precision_amd": 0.5,
+     "precision_dme": 0.25,
+     "f1_amd_positive": 0.4444444444444444,
+     "f1_dme": 0.2857142857142857,
+     "f1_macro": 0.36507936507936506,
+     "roc_auc_amd_positive": 0.8,
+     "ece": 0.31969588599167764,
+     "brier_full_vector": 0.31303104134281234,
+     "brier_predicted_class": 0.15651552067140617,
+     "confusion_matrix_labels_0amd_1dme": [
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+     "accuracy_wilson_note": null
+    },
+    "coverage_mean": 0.004330485231142084,
+    "mean_n_selected": 0.35416666666666663
+   }
+  }
+ },
+ "arms_3seed_mean_sd": {
+  "M2_mask_state": {
+   "accuracy": {
+    "mean": 0.375,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "balanced_accuracy": {
+    "mean": 0.4666666666666667,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "sensitivity_amd_recall": {
+    "mean": 0.1,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "specificity_dme_recall": {
+    "mean": 0.8333333333333334,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "f1_macro": {
+    "mean": 0.3333333333333333,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "roc_auc_amd_positive": {
+    "mean": 0.35000000000000003,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "ece": {
+    "mean": 0.14063246175646782,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "brier_full_vector": {
+    "mean": 0.5102850242497721,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "truncation_rate": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "premature_stop_share_of_episodes": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "inspection_ratio_mean": {
+    "mean": 0.05770310365437159,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "selection_ratio_mean": {
+    "mean": 0.0006917317708333334,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "coverage_mean": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "n_seeds": 1
+   },
+   "coverage_paired_diff_vs_matched_k_random": {
+    "mean": -0.0006880131913931109,
+    "sd": 0.0,
+    "n_seeds": 1
+   }
+  }
+ },
+ "baselines_pooled": {
+  "central_1": {
+   "folds_present": [
+    0
+   ],
+   "oof_complete": false,
+   "diagnostics_pooled_oof": {
+    "unit_of_analysis": "volume",
+    "n_volumes": 16,
+    "n_correct": 16,
+    "accuracy": 1.0,
+    "accuracy_wilson_ci95": [
+     0.8063923194655637,
+     1.0000000000000002
+    ],
+    "accuracy_cluster_boot_ci95": [
+     1.0,
+     1.0
+    ],
+    "balanced_accuracy": 1.0,
+    "sensitivity_amd_recall": 1.0,
+    "specificity_dme_recall": 1.0,
+    "precision_amd": 1.0,
+    "precision_dme": 1.0,
+    "f1_amd_positive": 1.0,
+    "f1_dme": 1.0,
+    "f1_macro": 1.0,
+    "roc_auc_amd_positive": 1.0,
+    "ece": 0.08901522395899518,
+    "brier_full_vector": 0.03973579090748198,
+    "brier_predicted_class": 0.01986789545374099,
+    "confusion_matrix_labels_0amd_1dme": [
+     [
+      10,
+      0
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+    "accuracy_wilson_note": null
+   },
+   "coverage_mean": 0.008172848570356706,
+   "mean_n_selected": 1.0
+  },
+  "dense_reference": {
+   "folds_present": [
+    0
+   ],
+   "oof_complete": false,
+   "diagnostics_pooled_oof": {
+    "unit_of_analysis": "volume",
+    "n_volumes": 16,
+    "n_correct": 14,
+    "accuracy": 0.875,
+    "accuracy_wilson_ci95": [
+     0.639771727342413,
+     0.9650225122567595
+    ],
+    "accuracy_cluster_boot_ci95": [
+     0.6875,
+     1.0
+    ],
+    "balanced_accuracy": 0.9,
+    "sensitivity_amd_recall": 0.8,
+    "specificity_dme_recall": 1.0,
+    "precision_amd": 1.0,
+    "precision_dme": 0.75,
+    "f1_amd_positive": 0.8888888888888888,
+    "f1_dme": 0.8571428571428571,
+    "f1_macro": 0.873015873015873,
+    "roc_auc_amd_positive": 1.0,
+    "ece": 0.21520337066613138,
+    "brier_full_vector": 0.1812199251797981,
+    "brier_predicted_class": 0.09060996258989905,
+    "confusion_matrix_labels_0amd_1dme": [
+     [
+      8,
+      2
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+    "accuracy_wilson_note": null
+   },
+   "coverage_mean": 1.0,
+   "mean_n_selected": 499.0625
+  },
+  "random_k_K1": {
+   "folds_present": [
+    0
+   ],
+   "oof_complete": false,
+   "diagnostics_pooled_oof": {
+    "unit_of_analysis": "volume",
+    "n_volumes": 16,
+    "n_correct": 11.421,
+    "accuracy": 0.7138125,
+    "accuracy_wilson_ci95": null,
+    "accuracy_cluster_boot_ci95": [
+     0.5707421874999999,
+     0.8418796875
+    ],
+    "balanced_accuracy": 0.7637166666666667,
+    "sensitivity_amd_recall": 0.5641,
+    "specificity_dme_recall": 0.9633333333333334,
+    "precision_amd": 1.0,
+    "precision_dme": 0.75,
+    "f1_amd_positive": 0.8888888888888888,
+    "f1_dme": 0.8571428571428571,
+    "f1_macro": 0.873015873015873,
+    "roc_auc_amd_positive": 1.0,
+    "ece": 0.23061322118155658,
+    "brier_full_vector": 0.2671187180234809,
+    "brier_predicted_class": 0.13355935901174046,
+    "confusion_matrix_labels_0amd_1dme": [
+     [
+      8,
+      2
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+    "accuracy_wilson_note": "Wilson undefined for draw-expectation correctness (fractional successes); use the clustered bootstrap CI"
+   },
+   "coverage_mean": 0.0020377607870614156,
+   "mean_n_selected": 1.0
+  },
+  "random_k_K2": {
+   "folds_present": [
+    0
+   ],
+   "oof_complete": false,
+   "diagnostics_pooled_oof": {
+    "unit_of_analysis": "volume",
+    "n_volumes": 16,
+    "n_correct": 12.424,
+    "accuracy": 0.7765,
+    "accuracy_wilson_ci95": null,
+    "accuracy_cluster_boot_ci95": [
+     0.6366203125,
+     0.8959390625
+    ],
+    "balanced_accuracy": 0.8184,
+    "sensitivity_amd_recall": 0.6508,
+    "specificity_dme_recall": 0.9859999999999999,
+    "precision_amd": 1.0,
+    "precision_dme": 0.75,
+    "f1_amd_positive": 0.8888888888888888,
+    "f1_dme": 0.8571428571428571,
+    "f1_macro": 0.873015873015873,
+    "roc_auc_amd_positive": 1.0,
+    "ece": 0.2054196165408939,
+    "brier_full_vector": 0.2278701195929028,
+    "brier_predicted_class": 0.1139350597964514,
+    "confusion_matrix_labels_0amd_1dme": [
+     [
+      8,
+      2
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+    "accuracy_wilson_note": "Wilson undefined for draw-expectation correctness (fractional successes); use the clustered bootstrap CI"
+   },
+   "coverage_mean": 0.004005490569397807,
+   "mean_n_selected": 2.0
+  },
+  "random_k_K4": {
+   "folds_present": [
+    0
+   ],
+   "oof_complete": false,
+   "diagnostics_pooled_oof": {
+    "unit_of_analysis": "volume",
+    "n_volumes": 16,
+    "n_correct": 13.458,
+    "accuracy": 0.841125,
+    "accuracy_wilson_ci95": null,
+    "accuracy_cluster_boot_ci95": [
+     0.711875,
+     0.9473765624999999
+    ],
+    "balanced_accuracy": 0.8723000000000001,
+    "sensitivity_amd_recall": 0.7475999999999999,
+    "specificity_dme_recall": 0.9970000000000002,
+    "precision_amd": 1.0,
+    "precision_dme": 0.75,
+    "f1_amd_positive": 0.8888888888888888,
+    "f1_dme": 0.8571428571428571,
+    "f1_macro": 0.873015873015873,
+    "roc_auc_amd_positive": 1.0,
+    "ece": 0.2373433404136449,
+    "brier_full_vector": 0.2049183970823612,
+    "brier_predicted_class": 0.1024591985411806,
+    "confusion_matrix_labels_0amd_1dme": [
+     [
+      8,
+      2
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+    "accuracy_wilson_note": "Wilson undefined for draw-expectation correctness (fractional successes); use the clustered bootstrap CI"
+   },
+   "coverage_mean": 0.00813769901287742,
+   "mean_n_selected": 4.0
+  },
+  "random_k_K8": {
+   "folds_present": [
+    0
+   ],
+   "oof_complete": false,
+   "diagnostics_pooled_oof": {
+    "unit_of_analysis": "volume",
+    "n_volumes": 16,
+    "n_correct": 14.25,
+    "accuracy": 0.890625,
+    "accuracy_wilson_ci95": null,
+    "accuracy_cluster_boot_ci95": [
+     0.7721250000000001,
+     0.9829999999999999
+    ],
+    "balanced_accuracy": 0.9123666666666668,
+    "sensitivity_amd_recall": 0.8254000000000001,
+    "specificity_dme_recall": 0.9993333333333334,
+    "precision_amd": 1.0,
+    "precision_dme": 0.75,
+    "f1_amd_positive": 0.8888888888888888,
+    "f1_dme": 0.8571428571428571,
+    "f1_macro": 0.873015873015873,
+    "roc_auc_amd_positive": 1.0,
+    "ece": 0.22680233465507627,
+    "brier_full_vector": 0.19230496241030356,
+    "brier_predicted_class": 0.09615248120515178,
+    "confusion_matrix_labels_0amd_1dme": [
+     [
+      8,
+      2
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+    "accuracy_wilson_note": "Wilson undefined for draw-expectation correctness (fractional successes); use the clustered bootstrap CI"
+   },
+   "coverage_mean": 0.01631946105044335,
+   "mean_n_selected": 8.0
+  },
+  "uniform_k_K1": {
+   "folds_present": [
+    0
+   ],
+   "oof_complete": false,
+   "diagnostics_pooled_oof": {
+    "unit_of_analysis": "volume",
+    "n_volumes": 16,
+    "n_correct": 16,
+    "accuracy": 1.0,
+    "accuracy_wilson_ci95": [
+     0.8063923194655637,
+     1.0000000000000002
+    ],
+    "accuracy_cluster_boot_ci95": [
+     1.0,
+     1.0
+    ],
+    "balanced_accuracy": 1.0,
+    "sensitivity_amd_recall": 1.0,
+    "specificity_dme_recall": 1.0,
+    "precision_amd": 1.0,
+    "precision_dme": 1.0,
+    "f1_amd_positive": 1.0,
+    "f1_dme": 1.0,
+    "f1_macro": 1.0,
+    "roc_auc_amd_positive": 1.0,
+    "ece": 0.08901522395899518,
+    "brier_full_vector": 0.03973579090748198,
+    "brier_predicted_class": 0.01986789545374099,
+    "confusion_matrix_labels_0amd_1dme": [
+     [
+      10,
+      0
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+    "accuracy_wilson_note": null
+   },
+   "coverage_mean": 0.008172848570356706,
+   "mean_n_selected": 1.0
+  },
+  "uniform_k_K2": {
+   "folds_present": [
+    0
+   ],
+   "oof_complete": false,
+   "diagnostics_pooled_oof": {
+    "unit_of_analysis": "volume",
+    "n_volumes": 16,
+    "n_correct": 13,
+    "accuracy": 0.8125,
+    "accuracy_wilson_ci95": [
+     0.5699111903802586,
+     0.9340840092857187
+    ],
+    "accuracy_cluster_boot_ci95": [
+     0.625,
+     1.0
+    ],
+    "balanced_accuracy": 0.85,
+    "sensitivity_amd_recall": 0.7,
+    "specificity_dme_recall": 1.0,
+    "precision_amd": 1.0,
+    "precision_dme": 0.6666666666666666,
+    "f1_amd_positive": 0.8235294117647058,
+    "f1_dme": 0.8,
+    "f1_macro": 0.8117647058823529,
+    "roc_auc_amd_positive": 0.9666666666666667,
+    "ece": 0.10343855759128925,
+    "brier_full_vector": 0.2502478214091097,
+    "brier_predicted_class": 0.12512391070455486,
+    "confusion_matrix_labels_0amd_1dme": [
+     [
+      7,
+      3
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+    "accuracy_wilson_note": null
+   },
+   "coverage_mean": 0.0030466640911647348,
+   "mean_n_selected": 2.0
+  },
+  "uniform_k_K4": {
+   "folds_present": [
+    0
+   ],
+   "oof_complete": false,
+   "diagnostics_pooled_oof": {
+    "unit_of_analysis": "volume",
+    "n_volumes": 16,
+    "n_correct": 14,
+    "accuracy": 0.875,
+    "accuracy_wilson_ci95": [
+     0.639771727342413,
+     0.9650225122567595
+    ],
+    "accuracy_cluster_boot_ci95": [
+     0.6875,
+     1.0
+    ],
+    "balanced_accuracy": 0.9,
+    "sensitivity_amd_recall": 0.8,
+    "specificity_dme_recall": 1.0,
+    "precision_amd": 1.0,
+    "precision_dme": 0.75,
+    "f1_amd_positive": 0.8888888888888888,
+    "f1_dme": 0.8571428571428571,
+    "f1_macro": 0.873015873015873,
+    "roc_auc_amd_positive": 1.0,
+    "ece": 0.14271858800202608,
+    "brier_full_vector": 0.20489101963083842,
+    "brier_predicted_class": 0.10244550981541921,
+    "confusion_matrix_labels_0amd_1dme": [
+     [
+      8,
+      2
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+    "accuracy_wilson_note": null
+   },
+   "coverage_mean": 0.008987703817799765,
+   "mean_n_selected": 4.0
+  },
+  "uniform_k_K8": {
+   "folds_present": [
+    0
+   ],
+   "oof_complete": false,
+   "diagnostics_pooled_oof": {
+    "unit_of_analysis": "volume",
+    "n_volumes": 16,
+    "n_correct": 15,
+    "accuracy": 0.9375,
+    "accuracy_wilson_ci95": [
+     0.7167126242970107,
+     0.9888806552353576
+    ],
+    "accuracy_cluster_boot_ci95": [
+     0.8125,
+     1.0
+    ],
+    "balanced_accuracy": 0.95,
+    "sensitivity_amd_recall": 0.9,
+    "specificity_dme_recall": 1.0,
+    "precision_amd": 1.0,
+    "precision_dme": 0.8571428571428571,
+    "f1_amd_positive": 0.9473684210526315,
+    "f1_dme": 0.9230769230769231,
+    "f1_macro": 0.9352226720647774,
+    "roc_auc_amd_positive": 1.0,
+    "ece": 0.18789057084359229,
+    "brier_full_vector": 0.17235302411976883,
+    "brier_predicted_class": 0.08617651205988441,
+    "confusion_matrix_labels_0amd_1dme": [
+     [
+      9,
+      1
+     ],
+     [
+      0,
+      6
+     ]
+    ],
+    "accuracy_convention": "frozen: per-volume 'correct' \u2014 draw-expectation of per-draw argmax correctness for Random-K/matched-K families; binary argmax of (restart-)meaned probabilities for deterministic arms and the DRL headline",
+    "accuracy_wilson_note": null
+   },
+   "coverage_mean": 0.019186714351944124,
+   "mean_n_selected": 8.0
+  }
+ },
+ "generated_by": "src/eval_v21.py aggregate_oof",
+ "git_head": "dc1b98ff7d4d086543ce7f151a7248f0d10b0fcc"
+}

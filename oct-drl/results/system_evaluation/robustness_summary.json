@@ -1,0 +1,444 @@
+{
+  "status": "OK",
+  "section": "Phase 6 part F \u2014 input robustness",
+  "encoder_reproduction": {
+    "volume_id": "AMD0803",
+    "threshold_max_abs_diff": 0.001,
+    "preprocessing": "uint8 -> float32 / 255.0 -> (N,1,224,224); no ImageNet normalization (src/datasets/oct_dataset.py)",
+    "encoding": "encode_volume, batch_size=64, eval mode, CPU",
+    "candidates": {
+      "pretrained_imagenet1k_v1": {
+        "max_abs_diff": 15.794933319091797,
+        "reproduces": false
+      },
+      "finetuned_classifier_checkpoint": {
+        "max_abs_diff": 1.33514404296875e-05,
+        "reproduces": true
+      }
+    },
+    "status": "OK",
+    "encoder_used": "finetuned_classifier_checkpoint"
+  },
+  "seed": 2026,
+  "perturbation_rng": {
+    "seed": 2026,
+    "scheme": "one fresh np.random.default_rng(2026) per perturbation condition; volumes consumed in fixed cohort order; only gaussian_noise conditions draw"
+  },
+  "perturbations": {
+    "gaussian_noise:2": {
+      "kind": "gaussian_noise",
+      "magnitude": 2.0,
+      "domain": "uint8, clipped to [0,255], rounded"
+    },
+    "gaussian_noise:5": {
+      "kind": "gaussian_noise",
+      "magnitude": 5.0,
+      "domain": "uint8, clipped to [0,255], rounded"
+    },
+    "intensity_shift:+10": {
+      "kind": "intensity_shift",
+      "magnitude": 10.0,
+      "domain": "uint8, clipped to [0,255], rounded"
+    },
+    "intensity_shift:-10": {
+      "kind": "intensity_shift",
+      "magnitude": -10.0,
+      "domain": "uint8, clipped to [0,255], rounded"
+    },
+    "contrast_scale:1.10": {
+      "kind": "contrast_scale",
+      "magnitude": 1.1,
+      "domain": "uint8, clipped to [0,255], rounded"
+    },
+    "contrast_scale:0.90": {
+      "kind": "contrast_scale",
+      "magnitude": 0.9,
+      "domain": "uint8, clipped to [0,255], rounded"
+    }
+  },
+  "comparison_reference": "all vs-clean comparisons use the re-encoded clean condition so encoding noise is separated from perturbation effects; 'stored' is the stored-embedding clean reference row set",
+  "conditions_run": [
+    "clean",
+    "gaussian_noise:2",
+    "gaussian_noise:5",
+    "intensity_shift:+10",
+    "intensity_shift:-10",
+    "contrast_scale:1.10",
+    "contrast_scale:0.90",
+    "stored"
+  ],
+  "models": [
+    "C4-S1",
+    "C4-S2",
+    "C4-S3"
+  ],
+  "model_registry": {
+    "C4-S1": {
+      "checkpoint_path": "runs/5c_level6/C4_step_high/seed1/checkpoints/agent_ep3000.pt",
+      "checkpoint_sha256": "7dd9c56958226430500f59d3efbb5c7498146a22a3754097f4b883ef9f5b7609",
+      "training_seed": 1
+    },
+    "C4-S2": {
+      "checkpoint_path": "runs/5c_level6/C4_step_high/seed2/checkpoints/agent_ep4500.pt",
+      "checkpoint_sha256": "cdd7844517dbfaf9603e8dc8745a347a86cc059af2d05305ce32c0bb70c28d00",
+      "training_seed": 2
+    },
+    "C4-S3": {
+      "checkpoint_path": "runs/5c_level6/C4_step_high/seed3/checkpoints/agent_ep4000.pt",
+      "checkpoint_sha256": "b4bc1724324a4f9e29519eb201d156763c291d2d705193223e8203677e0479ef",
+      "training_seed": 3
+    }
+  },
+  "classifier_md5": "76b468f6c7690f2669bb39de64f77fcd",
+  "env_config": {
+    "reward_version": "v2",
+    "w_clinical": 1.0,
+    "w_lesion": 2.0,
+    "step_cost": 0.02,
+    "revisit_pen": 0.05,
+    "w_terminal": 1.0,
+    "invalid_pen": 0.05,
+    "evidence_noise": 0.0,
+    "max_steps": 64
+  },
+  "schedule": {
+    "start_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "controlled_reset_seeds": [
+      4501,
+      4502,
+      4503
+    ],
+    "restarts_used": 3
+  },
+  "n_volumes": 18,
+  "volume_ids": [
+    "AMD0803",
+    "AMD1501",
+    "AMD2101",
+    "AMD2102",
+    "AMD2402",
+    "AMD2701",
+    "AMD2902",
+    "AMD3202",
+    "AMD3302",
+    "AMD3303",
+    "AMD3602",
+    "AMD3702",
+    "DME0601",
+    "DME0702",
+    "DME1001",
+    "DME1401",
+    "DME2501",
+    "DME3201"
+  ],
+  "cli": {
+    "volumes": null,
+    "conditions": null,
+    "models": null,
+    "restarts": 3,
+    "batch_size": 64,
+    "out_dir": "C:\\Users\\you\\Desktop\\Drlkimi\\workspace\\workspace\\oct-drl\\results\\system_evaluation"
+  },
+  "hardware_info": {
+    "cpu_model": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "cpu_cores_physical": 8,
+    "cpu_cores_logical": 16,
+    "ram_total_gb": 63.12,
+    "gpu_model": null,
+    "gpu_vram_gb": null,
+    "cuda_available": false,
+    "os": "Windows 2022Server (10.0.20348)",
+    "python_version": "3.12.10",
+    "torch_version": "2.14.1+cpu",
+    "torch_threads": 8,
+    "measurement_device": "cpu"
+  },
+  "runtime_seconds": 839.2713520526886,
+  "per_condition": {
+    "clean": {
+      "n_trajectories": 162,
+      "per_model": {
+        "C4-S1": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S2": {
+          "accuracy": 1.0,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S3": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        }
+      },
+      "accuracy_mean_over_models": 0.9629629629629629,
+      "auc_mean_over_models": 1.0,
+      "mean_lesion_coverage": 0.007922559055270855,
+      "mean_n_unique_visited": 3.814814814814815,
+      "mean_n_selected": 1.0432098765432098,
+      "truncation_rate": 0.06790123456790123,
+      "trajectory_divergence_vs_clean": null,
+      "mean_jaccard_vs_clean": null,
+      "mean_action_seq_equal_vs_clean": null,
+      "mean_stop_pos_shift_vs_clean": null,
+      "mean_conf_shift_vs_clean": null,
+      "mean_abs_conf_shift_vs_clean": null,
+      "vs_clean_note": "reference condition; comparisons undefined"
+    },
+    "gaussian_noise:2": {
+      "n_trajectories": 162,
+      "per_model": {
+        "C4-S1": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S2": {
+          "accuracy": 1.0,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S3": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        }
+      },
+      "accuracy_mean_over_models": 0.9629629629629629,
+      "auc_mean_over_models": 1.0,
+      "mean_lesion_coverage": 0.008067202726966503,
+      "mean_n_unique_visited": 3.845679012345679,
+      "mean_n_selected": 1.0493827160493827,
+      "truncation_rate": 0.06172839506172839,
+      "trajectory_divergence_vs_clean": 0.12345679012345678,
+      "mean_jaccard_vs_clean": 0.9588477366255143,
+      "mean_action_seq_equal_vs_clean": 0.8765432098765432,
+      "mean_stop_pos_shift_vs_clean": 0.3443708609271523,
+      "mean_conf_shift_vs_clean": 0.00040143575423803087,
+      "mean_abs_conf_shift_vs_clean": 0.0010186731815338135
+    },
+    "gaussian_noise:5": {
+      "n_trajectories": 162,
+      "per_model": {
+        "C4-S1": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S2": {
+          "accuracy": 1.0,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S3": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        }
+      },
+      "accuracy_mean_over_models": 0.9629629629629629,
+      "auc_mean_over_models": 1.0,
+      "mean_lesion_coverage": 0.0075668337120998646,
+      "mean_n_unique_visited": 3.6604938271604937,
+      "mean_n_selected": 1.037037037037037,
+      "truncation_rate": 0.08641975308641975,
+      "trajectory_divergence_vs_clean": 0.25925925925925924,
+      "mean_jaccard_vs_clean": 0.8292181069958846,
+      "mean_action_seq_equal_vs_clean": 0.7407407407407407,
+      "mean_stop_pos_shift_vs_clean": -0.46621621621621623,
+      "mean_conf_shift_vs_clean": -0.0008936728200604839,
+      "mean_abs_conf_shift_vs_clean": 0.0065695877998105945
+    },
+    "intensity_shift:+10": {
+      "n_trajectories": 162,
+      "per_model": {
+        "C4-S1": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S2": {
+          "accuracy": 1.0,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S3": {
+          "accuracy": 1.0,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        }
+      },
+      "accuracy_mean_over_models": 0.9814814814814815,
+      "auc_mean_over_models": 1.0,
+      "mean_lesion_coverage": 0.007975003491554633,
+      "mean_n_unique_visited": 4.1419753086419755,
+      "mean_n_selected": 1.0493827160493827,
+      "truncation_rate": 0.06790123456790123,
+      "trajectory_divergence_vs_clean": 0.12345679012345678,
+      "mean_jaccard_vs_clean": 0.9475308641975309,
+      "mean_action_seq_equal_vs_clean": 0.8765432098765432,
+      "mean_stop_pos_shift_vs_clean": -0.2185430463576159,
+      "mean_conf_shift_vs_clean": 0.0025194206545429846,
+      "mean_abs_conf_shift_vs_clean": 0.0033566359550722185
+    },
+    "intensity_shift:-10": {
+      "n_trajectories": 162,
+      "per_model": {
+        "C4-S1": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S2": {
+          "accuracy": 1.0,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S3": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        }
+      },
+      "accuracy_mean_over_models": 0.9629629629629629,
+      "auc_mean_over_models": 1.0,
+      "mean_lesion_coverage": 0.007922559055270855,
+      "mean_n_unique_visited": 4.018518518518518,
+      "mean_n_selected": 1.0493827160493827,
+      "truncation_rate": 0.06790123456790123,
+      "trajectory_divergence_vs_clean": 0.06172839506172839,
+      "mean_jaccard_vs_clean": 0.9876543209876543,
+      "mean_action_seq_equal_vs_clean": 0.9382716049382716,
+      "mean_stop_pos_shift_vs_clean": 0.15894039735099338,
+      "mean_conf_shift_vs_clean": -1.0183988473354242e-05,
+      "mean_abs_conf_shift_vs_clean": 0.00012340453954843374
+    },
+    "contrast_scale:1.10": {
+      "n_trajectories": 162,
+      "per_model": {
+        "C4-S1": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S2": {
+          "accuracy": 1.0,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S3": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        }
+      },
+      "accuracy_mean_over_models": 0.9629629629629629,
+      "auc_mean_over_models": 1.0,
+      "mean_lesion_coverage": 0.007745544020800469,
+      "mean_n_unique_visited": 3.617283950617284,
+      "mean_n_selected": 1.0617283950617284,
+      "truncation_rate": 0.07407407407407407,
+      "trajectory_divergence_vs_clean": 0.19135802469135801,
+      "mean_jaccard_vs_clean": 0.904320987654321,
+      "mean_action_seq_equal_vs_clean": 0.808641975308642,
+      "mean_stop_pos_shift_vs_clean": -0.54,
+      "mean_conf_shift_vs_clean": -0.0017545632062814175,
+      "mean_abs_conf_shift_vs_clean": 0.00480214258035024
+    },
+    "contrast_scale:0.90": {
+      "n_trajectories": 162,
+      "per_model": {
+        "C4-S1": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S2": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S3": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        }
+      },
+      "accuracy_mean_over_models": 0.9444444444444443,
+      "auc_mean_over_models": 1.0,
+      "mean_lesion_coverage": 0.007911583507926862,
+      "mean_n_unique_visited": 4.12962962962963,
+      "mean_n_selected": 1.0308641975308641,
+      "truncation_rate": 0.07407407407407407,
+      "trajectory_divergence_vs_clean": 0.19753086419753085,
+      "mean_jaccard_vs_clean": 0.8765432098765432,
+      "mean_action_seq_equal_vs_clean": 0.8024691358024691,
+      "mean_stop_pos_shift_vs_clean": 0.44666666666666666,
+      "mean_conf_shift_vs_clean": -0.0016094719209978658,
+      "mean_abs_conf_shift_vs_clean": 0.004351280966112691
+    },
+    "stored": {
+      "n_trajectories": 162,
+      "per_model": {
+        "C4-S1": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S2": {
+          "accuracy": 1.0,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        },
+        "C4-S3": {
+          "accuracy": 0.9444444444444444,
+          "auc": 1.0,
+          "auc_method": "sklearn roc_auc_score",
+          "n_evaluable_volumes": 18
+        }
+      },
+      "accuracy_mean_over_models": 0.9629629629629629,
+      "auc_mean_over_models": 1.0,
+      "mean_lesion_coverage": 0.007922559055270855,
+      "mean_n_unique_visited": 3.814814814814815,
+      "mean_n_selected": 1.0432098765432098,
+      "truncation_rate": 0.06790123456790123,
+      "trajectory_divergence_vs_clean": 0.0,
+      "mean_jaccard_vs_clean": 1.0,
+      "mean_action_seq_equal_vs_clean": 1.0,
+      "mean_stop_pos_shift_vs_clean": 0.0,
+      "mean_conf_shift_vs_clean": 2.292486337515024e-09,
+      "mean_abs_conf_shift_vs_clean": 1.3754918025090145e-08
+    }
+  }
+}

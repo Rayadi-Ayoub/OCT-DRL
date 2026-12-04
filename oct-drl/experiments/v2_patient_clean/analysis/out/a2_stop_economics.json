@@ -1,0 +1,265 @@
+{
+ "empirical_return_by_(termination,n_selected_capped3)": {
+  "stop|nsel=1": {
+   "n": 136,
+   "mean": 1.2879316835246417,
+   "std": 1.489176949356636
+  },
+  "stop|nsel=2": {
+   "n": 11,
+   "mean": 1.4649906777735788,
+   "std": 0.174012469304849
+  },
+  "stop|nsel=3": {
+   "n": 2,
+   "mean": 0.13526074142374123,
+   "std": 1.4099639676229765
+  },
+  "truncated|nsel=0": {
+   "n": 5,
+   "mean": -3.6099999999999985,
+   "std": 1.167732846159599
+  },
+  "truncated|nsel=1": {
+   "n": 6,
+   "mean": -3.856682818370943,
+   "std": 1.0694764316130358
+  },
+  "truncated|nsel=2": {
+   "n": 2,
+   "mean": -4.8880468045216325,
+   "std": 0.7659576979645735
+  }
+ },
+ "clinical_channel_bound": {
+  "theory_max": 0.6931471805599453,
+  "observed_max_episode_sum": 0.6931471805599453,
+  "observed_mean_episode_sum": 0.4894329944235783,
+  "frac_episodes_within_0.02_of_max": 0.6728395061728395,
+  "note": "entire clinical channel telescopes to <= +0.6932 no matter how many scans are SELECTed"
+ },
+ "counterfactual_second_select_val": {
+  "n_volumes": 18,
+  "p_true_after_central1_mean": 0.9376613288594459,
+  "p_true_after_central1_median": 0.9997167553186486,
+  "d_logp_oracle_2nd_mean": 0.11387060585090619,
+  "d_logp_oracle_2nd_median": 0.00022316423746815417,
+  "d_logp_oracle_2nd_max": 1.7914469093084335,
+  "frac_volumes_oracle_2nd_gain_gt_step_cost": 0.2222222222222222,
+  "d_logp_near_2nd_mean": 0.022046987615450715,
+  "d_logp_full_volume_mean": -0.040881536628717186,
+  "step_cost": 0.02,
+  "per_volume": [
+   {
+    "volume": "AMD0803",
+    "label": 0,
+    "lp_central1": -0.007254212629050016,
+    "d_logp_oracle_2nd": 0.007237046638692846,
+    "oracle_2nd_pos": 329,
+    "d_logp_near_2nd": 0.0027557313442230225,
+    "d_logp_full_volume": -0.07236313866451383,
+    "p_true_central": 0.9927720356628034
+   },
+   {
+    "volume": "AMD1501",
+    "label": 0,
+    "lp_central1": -9.536738616588991e-07,
+    "d_logp_oracle_2nd": 5.960460498499742e-07,
+    "oracle_2nd_pos": 258,
+    "d_logp_near_2nd": 3.5762758443524945e-07,
+    "d_logp_full_volume": -0.1348582804207581,
+    "p_true_central": 0.9999990463265931
+   },
+   {
+    "volume": "AMD2101",
+    "label": 0,
+    "lp_central1": -0.08531970530748367,
+    "d_logp_oracle_2nd": 0.08531219515043631,
+    "oracle_2nd_pos": 282,
+    "d_logp_near_2nd": 0.05919960141181946,
+    "d_logp_full_volume": -0.16604309529066086,
+    "p_true_central": 0.9182186780853948
+   },
+   {
+    "volume": "AMD2102",
+    "label": 0,
+    "lp_central1": -2.3841830625315197e-06,
+    "d_logp_oracle_2nd": 2.264973780086166e-06,
+    "oracle_2nd_pos": 272,
+    "d_logp_near_2nd": 1.6689275526005076e-06,
+    "d_logp_full_volume": -0.21796008944784262,
+    "p_true_central": 0.9999976158197796
+   },
+   {
+    "volume": "AMD2402",
+    "label": 0,
+    "lp_central1": -0.0012579393805935979,
+    "d_logp_oracle_2nd": 0.0012482834745242144,
+    "oracle_2nd_pos": 293,
+    "d_logp_near_2nd": 0.0010908219264820218,
+    "d_logp_full_volume": -0.4190400707302615,
+    "p_true_central": 0.9987428514934904
+   },
+   {
+    "volume": "AMD2701",
+    "label": 0,
+    "lp_central1": -0.1145024225115776,
+    "d_logp_oracle_2nd": 0.11438476986222668,
+    "oracle_2nd_pos": 373,
+    "d_logp_near_2nd": 0.04910010099411011,
+    "d_logp_full_volume": 0.07691521570086479,
+    "p_true_central": 0.8918097779959961
+   },
+   {
+    "volume": "AMD2902",
+    "label": 0,
+    "lp_central1": -0.002266102470457554,
+    "d_logp_oracle_2nd": 0.0008423271356150508,
+    "oracle_2nd_pos": 254,
+    "d_logp_near_2nd": -0.013736569322645664,
+    "d_logp_full_volume": -0.4889833992347121,
+    "p_true_central": 0.9977364632013548
+   },
+   {
+    "volume": "AMD3202",
+    "label": 0,
+    "lp_central1": 0.0,
+    "d_logp_oracle_2nd": 0.0,
+    "oracle_2nd_pos": 233,
+    "d_logp_near_2nd": 0.0,
+    "d_logp_full_volume": -0.007564590312540531,
+    "p_true_central": 1.0
+   },
+   {
+    "volume": "AMD3302",
+    "label": 0,
+    "lp_central1": 0.0,
+    "d_logp_oracle_2nd": 0.0,
+    "oracle_2nd_pos": 226,
+    "d_logp_near_2nd": 0.0,
+    "d_logp_full_volume": -0.005553176160901785,
+    "p_true_central": 1.0
+   },
+   {
+    "volume": "AMD3303",
+    "label": 0,
+    "lp_central1": 0.0,
+    "d_logp_oracle_2nd": 0.0,
+    "oracle_2nd_pos": 228,
+    "d_logp_near_2nd": 0.0,
+    "d_logp_full_volume": -0.03136715292930603,
+    "p_true_central": 1.0
+   },
+   {
+    "volume": "AMD3602",
+    "label": 0,
+    "lp_central1": 0.0,
+    "d_logp_oracle_2nd": 0.0,
+    "oracle_2nd_pos": 239,
+    "d_logp_near_2nd": 0.0,
+    "d_logp_full_volume": -0.014517394825816154,
+    "p_true_central": 1.0
+   },
+   {
+    "volume": "AMD3702",
+    "label": 0,
+    "lp_central1": -1.9328365325927734,
+    "d_logp_oracle_2nd": 1.7914469093084335,
+    "oracle_2nd_pos": 406,
+    "d_logp_near_2nd": 0.2606973648071289,
+    "d_logp_full_volume": 1.0876015424728394,
+    "p_true_central": 0.144737064261316
+   },
+   {
+    "volume": "DME0601",
+    "label": 1,
+    "lp_central1": -2.145764938177308e-06,
+    "d_logp_oracle_2nd": 1.192091076518409e-06,
+    "oracle_2nd_pos": 271,
+    "d_logp_near_2nd": -2.8728964480251307e-05,
+    "d_logp_full_volume": -0.0161920860432474,
+    "p_true_central": 0.999997854237364
+   },
+   {
+    "volume": "DME0702",
+    "label": 1,
+    "lp_central1": -0.003273844253271818,
+    "d_logp_oracle_2nd": 0.003122698297374882,
+    "oracle_2nd_pos": 282,
+    "d_logp_near_2nd": 0.0014865878038108349,
+    "d_logp_full_volume": -0.06627903925254941,
+    "p_true_central": 0.9967315089314012
+   },
+   {
+    "volume": "DME1001",
+    "label": 1,
+    "lp_central1": -0.06429256498813629,
+    "d_logp_oracle_2nd": 0.045623671263456345,
+    "oracle_2nd_pos": 234,
+    "d_logp_near_2nd": 0.03627358563244343,
+    "d_logp_full_volume": -0.1336028128862381,
+    "p_true_central": 0.9377306122491831
+   },
+   {
+    "volume": "DME1401",
+    "label": 1,
+    "lp_central1": -9.476689592702314e-05,
+    "d_logp_oracle_2nd": 7.795852798153646e-05,
+    "oracle_2nd_pos": 230,
+    "d_logp_near_2nd": 3.8620895793428645e-05,
+    "d_logp_full_volume": -0.05660807045205729,
+    "p_true_central": 0.9999052375943134
+   },
+   {
+    "volume": "DME2501",
+    "label": 1,
+    "lp_central1": -3.099436753473128e-06,
+    "d_logp_oracle_2nd": 2.622599708956841e-06,
+    "oracle_2nd_pos": 277,
+    "d_logp_near_2nd": -7.510133627874893e-06,
+    "d_logp_full_volume": -0.016290828590399542,
+    "p_true_central": 0.9999969005680498
+   },
+   {
+    "volume": "DME3201",
+    "label": 1,
+    "lp_central1": -0.00047183825518004596,
+    "d_logp_oracle_2nd": 0.0003683699469547719,
+    "oracle_2nd_pos": 251,
+    "d_logp_near_2nd": -2.585587208159268e-05,
+    "d_logp_full_volume": -0.05316119224880822,
+    "p_true_central": 0.9995282730429839
+   }
+  ]
+ },
+ "discounting": {
+  "gamma": 0.99,
+  "per_t": {
+   "2": {
+    "gamma^t": 0.9801,
+    "PV_terminal_+1": 0.9801
+   },
+   "5": {
+    "gamma^t": 0.9509900498999999,
+    "PV_terminal_+1": 0.9509900498999999
+   },
+   "10": {
+    "gamma^t": 0.9043820750088044,
+    "PV_terminal_+1": 0.9043820750088044
+   },
+   "20": {
+    "gamma^t": 0.8179069375972308,
+    "PV_terminal_+1": 0.8179069375972308
+   },
+   "40": {
+    "gamma^t": 0.6689717585696803,
+    "PV_terminal_+1": 0.6689717585696803
+   },
+   "64": {
+    "gamma^t": 0.525596487525562,
+    "PV_terminal_+1": 0.525596487525562
+   }
+  },
+  "note": "PV gap between stopping at t=2 vs t=64 for the SAME correct terminal: +0.98 vs +0.53 \u2014 a ~0.45 guaranteed present-value bonus for stopping immediately"
+ }
+}

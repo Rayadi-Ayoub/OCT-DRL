@@ -1,0 +1,4060 @@
+{
+  "script": "experiments/system_evaluation/computational_cost.py",
+  "generated_utc": "2026-10-24T14:25:28.420196+00:00",
+  "hardware": {
+    "cpu_model": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "cpu_cores_physical": 8,
+    "cpu_cores_logical": 16,
+    "ram_total_gb": 63.12,
+    "gpu_model": null,
+    "gpu_vram_gb": null,
+    "cuda_available": false,
+    "os": "Windows 2022Server (10.0.20348)",
+    "python_version": "3.12.10",
+    "torch_version": "2.14.1+cpu",
+    "torch_threads": 8,
+    "measurement_device": "cpu"
+  },
+  "protocol": {
+    "cohort": "labeled validation volumes (val.csv), fixed CSV order",
+    "n_volumes": 18,
+    "volume_ids": [
+      "AMD0803",
+      "AMD1501",
+      "AMD2101",
+      "AMD2102",
+      "AMD2402",
+      "AMD2701",
+      "AMD2902",
+      "AMD3202",
+      "AMD3302",
+      "AMD3303",
+      "AMD3602",
+      "AMD3702",
+      "DME0601",
+      "DME0702",
+      "DME1001",
+      "DME1401",
+      "DME2501",
+      "DME3201"
+    ],
+    "methods": [
+      "full_volume",
+      "random_k",
+      "uniform_k",
+      "central_k",
+      "drl_C4-S1",
+      "drl_C4-S2",
+      "drl_C4-S3"
+    ],
+    "runs_per_method_volume": 5,
+    "warmup_passes": 1,
+    "reported_time": "median total inference ms over measured runs",
+    "representative_run": "first measured run: scan counts, peak RSS, segment timings",
+    "random_k_base_seed": 20261,
+    "random_k_per_volume_seed": "RANDOM_K_SEED + volume_idx",
+    "drl_reset_seed": 4502,
+    "drl_start_pos": "N // 2 (== \u00a714A controlled stratum R2, start_fraction 0.50, seed 4502); identical to latency_eval.py",
+    "matched_k_definition": "K_v = max(1, ceil(mean unique selected count over restarts)) from C4-S1's frozen validation trace; fallback K=1; identical to latency_eval.py",
+    "k_trace_path": "C:\\Users\\you\\Desktop\\Drlkimi\\workspace\\workspace\\oct-drl\\runs\\5c_level6\\C4_step_high\\seed1\\val_traces_ep3000.jsonl",
+    "k_per_volume": {
+      "AMD0803": 1,
+      "AMD1501": 2,
+      "AMD2101": 1,
+      "AMD2102": 1,
+      "AMD2402": 2,
+      "AMD2701": 1,
+      "AMD2902": 1,
+      "AMD3202": 1,
+      "AMD3302": 2,
+      "AMD3303": 2,
+      "AMD3602": 1,
+      "AMD3702": 1,
+      "DME0601": 1,
+      "DME0702": 1,
+      "DME1001": 1,
+      "DME1401": 1,
+      "DME2501": 1,
+      "DME3201": 1
+    },
+    "csv_peak_rss_mb": "per-process DELTA peak (PeakRssMonitor peak minus RSS immediately before the representative run); JSON per-run records also carry the absolute peak",
+    "classifier_md5": "76b468f6c7690f2669bb39de64f77fcd",
+    "env_config": {
+      "reward_version": "v2",
+      "w_clinical": 1.0,
+      "w_lesion": 2.0,
+      "step_cost": 0.02,
+      "revisit_pen": 0.05,
+      "w_terminal": 1.0,
+      "invalid_pen": 0.05,
+      "evidence_noise": 0.0,
+      "max_steps": 64
+    }
+  },
+  "monetary_cost": null,
+  "monetary_cost_note": "no reproducible price source exists for this measurement host; a monetary estimate is deliberately omitted rather than fabricated",
+  "peak_gpu_mb": null,
+  "peak_gpu_note": "host has no CUDA device (hardware.cuda_available = false)",
+  "model_sizes": {
+    "classifier": {
+      "path": "checkpoints/classifier.pt",
+      "file_bytes": 45024205,
+      "md5": "76b468f6c7690f2669bb39de64f77fcd",
+      "parameters": 65922
+    },
+    "c4_agents": {
+      "C4-S1": {
+        "path": "runs/5c_level6/C4_step_high/seed1/checkpoints/agent_ep3000.pt",
+        "file_bytes": 5376401,
+        "sha256": "7dd9c56958226430500f59d3efbb5c7498146a22a3754097f4b883ef9f5b7609",
+        "checkpoint_episode": 3000,
+        "checkpoint_keys": [
+          "episode",
+          "eps",
+          "meta",
+          "opt",
+          "q",
+          "steps",
+          "target"
+        ],
+        "q_parameters": 335113,
+        "q_architecture": "DuelingQNet"
+      },
+      "C4-S2": {
+        "path": "runs/5c_level6/C4_step_high/seed2/checkpoints/agent_ep4500.pt",
+        "file_bytes": 5376401,
+        "sha256": "cdd7844517dbfaf9603e8dc8745a347a86cc059af2d05305ce32c0bb70c28d00",
+        "checkpoint_episode": 4500,
+        "checkpoint_keys": [
+          "episode",
+          "eps",
+          "meta",
+          "opt",
+          "q",
+          "steps",
+          "target"
+        ],
+        "q_parameters": 335113,
+        "q_architecture": "DuelingQNet"
+      },
+      "C4-S3": {
+        "path": "runs/5c_level6/C4_step_high/seed3/checkpoints/agent_ep4000.pt",
+        "file_bytes": 5376401,
+        "sha256": "b4bc1724324a4f9e29519eb201d156763c291d2d705193223e8203677e0479ef",
+        "checkpoint_episode": 4000,
+        "checkpoint_keys": [
+          "episode",
+          "eps",
+          "meta",
+          "opt",
+          "q",
+          "steps",
+          "target"
+        ],
+        "q_parameters": 335113,
+        "q_architecture": "DuelingQNet"
+      }
+    },
+    "resnet18_encoder": {
+      "parameters": 11170240,
+      "file_bytes": null,
+      "note": "weights are the standard torchvision ResNet18 IMAGENET1K_V1 artifact (conv1 averaged to one OCT channel); no project checkpoint exists, so only the parameter count is reported"
+    },
+    "qnet_vs_dueling": {
+      "state_dim": 1042,
+      "qnet_parameters": 334856,
+      "dueling_qnet_parameters": 335113,
+      "dueling_extra_parameters": 257
+    }
+  },
+  "cpu_utilization": {
+    "full_volume_cpu_percent": 0.0,
+    "drl_cpu_percent": 0.0,
+    "note": "system-wide psutil.cpu_percent(interval=None) sampled immediately after one representative pass each; descriptive only, no inferential claim"
+  },
+  "per_method": {
+    "full_volume": {
+      "n_volumes": 18,
+      "mean_visited_scans": 512.0,
+      "mean_selected_scans": 512.0,
+      "mean_inspection_ratio": 1.0,
+      "mean_scan_reduction_percent": 0.0,
+      "mean_total_inference_ms": 1.0726888689936862,
+      "median_total_inference_ms": 1.0498499614186585,
+      "peak_rss_delta_mb_mean": 0.023654513888888888,
+      "peak_rss_delta_mb_max": 0.08203125,
+      "peak_rss_absolute_mb_max": 303.734375,
+      "peak_gpu_mb": null
+    },
+    "random_k": {
+      "n_volumes": 18,
+      "mean_visited_scans": 1.2222222222222223,
+      "mean_selected_scans": 1.2222222222222223,
+      "mean_inspection_ratio": 0.002387152777777778,
+      "mean_scan_reduction_percent": 99.76128472222223,
+      "mean_total_inference_ms": 0.8703222071441511,
+      "median_total_inference_ms": 0.8494000067003071,
+      "peak_rss_delta_mb_mean": 0.01953125,
+      "peak_rss_delta_mb_max": 0.01953125,
+      "peak_rss_absolute_mb_max": 303.8515625,
+      "peak_gpu_mb": null
+    },
+    "uniform_k": {
+      "n_volumes": 18,
+      "mean_visited_scans": 1.2222222222222223,
+      "mean_selected_scans": 1.2222222222222223,
+      "mean_inspection_ratio": 0.002387152777777778,
+      "mean_scan_reduction_percent": 99.76128472222223,
+      "mean_total_inference_ms": 0.8303055462116996,
+      "median_total_inference_ms": 0.783849973231554,
+      "peak_rss_delta_mb_mean": 0.01953125,
+      "peak_rss_delta_mb_max": 0.01953125,
+      "peak_rss_absolute_mb_max": 303.8828125,
+      "peak_gpu_mb": null
+    },
+    "central_k": {
+      "n_volumes": 18,
+      "mean_visited_scans": 1.2222222222222223,
+      "mean_selected_scans": 1.2222222222222223,
+      "mean_inspection_ratio": 0.002387152777777778,
+      "mean_scan_reduction_percent": 99.76128472222223,
+      "mean_total_inference_ms": 0.8703944493188627,
+      "median_total_inference_ms": 0.8239500457420945,
+      "peak_rss_delta_mb_mean": 0.01953125,
+      "peak_rss_delta_mb_max": 0.01953125,
+      "peak_rss_absolute_mb_max": 303.91015625,
+      "peak_gpu_mb": null
+    },
+    "drl_C4-S1": {
+      "n_volumes": 18,
+      "mean_visited_scans": 1.8333333333333333,
+      "mean_selected_scans": 1.0,
+      "mean_inspection_ratio": 0.0035807291666666665,
+      "mean_scan_reduction_percent": 99.64192708333333,
+      "mean_total_inference_ms": 3.234049997344199,
+      "median_total_inference_ms": 1.817749987822026,
+      "peak_rss_delta_mb_mean": 0.023871527777777776,
+      "peak_rss_delta_mb_max": 0.08203125,
+      "peak_rss_absolute_mb_max": 304.6171875,
+      "peak_gpu_mb": null
+    },
+    "drl_C4-S2": {
+      "n_volumes": 18,
+      "mean_visited_scans": 1.6666666666666667,
+      "mean_selected_scans": 0.9444444444444444,
+      "mean_inspection_ratio": 0.0032552083333333335,
+      "mean_scan_reduction_percent": 99.67447916666667,
+      "mean_total_inference_ms": 3.2055111239767737,
+      "median_total_inference_ms": 1.8492499948479235,
+      "peak_rss_delta_mb_mean": 0.01953125,
+      "peak_rss_delta_mb_max": 0.01953125,
+      "peak_rss_absolute_mb_max": 304.66015625,
+      "peak_gpu_mb": null
+    },
+    "drl_C4-S3": {
+      "n_volumes": 18,
+      "mean_visited_scans": 1.3333333333333333,
+      "mean_selected_scans": 0.8888888888888888,
+      "mean_inspection_ratio": 0.0026041666666666665,
+      "mean_scan_reduction_percent": 99.73958333333333,
+      "mean_total_inference_ms": 3.7737555814803474,
+      "median_total_inference_ms": 1.7984500154852867,
+      "peak_rss_delta_mb_mean": 0.01953125,
+      "peak_rss_delta_mb_max": 0.01953125,
+      "peak_rss_absolute_mb_max": 304.73046875,
+      "peak_gpu_mb": null
+    }
+  },
+  "full_vs_drl": {
+    "full_volume_mean_scans_inspected": 512.0,
+    "drl_mean_scans_inspected": 1.6111111111111112,
+    "drl_mean_scans_selected": 0.9444444444444444,
+    "fewer_scans_inspected_per_volume": 510.3888888888889,
+    "scan_reduction_vs_full_volume_percent": 99.68532986111111,
+    "embedding_load_ms": {
+      "full_volume": 0.6897222030804389,
+      "drl": 1.0226814667004402,
+      "note": "embeddings are frozen precomputed artifacts; each pass loads the volume's whole embedding file once (for DRL, inside env.reset). The scan-level saving (fewer scans inspected) would additionally remove one ResNet18 forward per skipped scan in a deployment without precomputed embeddings; that encoder cost is not re-measured here (frozen embeddings) \u2014 see model_sizes.resnet18_encoder."
+    },
+    "classifier_ms": {
+      "full_volume": 0.4271833394240174,
+      "drl_terminal": 0.11916665998459966,
+      "note": "one forward per volume for full_volume; one terminal forward per episode for DRL, skipped entirely on zero-select truncations (plus per-SELECT probe forwards, counted inside DRL navigation time)."
+    },
+    "drl_decision_network_overhead_ms_per_volume": 1.38497037416393,
+    "gross_saving_ms": -0.9467796577761569,
+    "net_latency_effect_ms": -2.331750031940087,
+    "direction": "drl_slower_than_full_volume",
+    "note": "net = full_volume mean total inference time minus DRL mean total inference time = gross saving minus measured decision-network overhead; purely descriptive \u2014 faster, similar, and slower are all scientifically valid outcomes."
+  },
+  "per_run": [
+    {
+      "method": "full_volume",
+      "volume_id": "AMD0803",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 1.0600000387057662,
+      "peak_rss_mb": 0.0234375,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.9623999940231442,
+        "nav_ms": 0.00609993003308773,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.4198000533506274
+      },
+      "all_runs_ms": [
+        1.4028999721631408,
+        1.3686999445781112,
+        1.0600000387057662,
+        0.9654999012127519,
+        0.9216000325977802
+      ],
+      "rss_baseline_mb": 303.32421875,
+      "peak_rss_absolute_mb": 303.34765625,
+      "peak_rss_delta_mb": 0.0234375
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "AMD1501",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 1.0359999723732471,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5694000283256173,
+        "nav_ms": 0.004499917849898338,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.47179998364299536
+      },
+      "all_runs_ms": [
+        1.057000015862286,
+        1.0352000826969743,
+        1.0359999723732471,
+        1.4820999931544065,
+        1.0177999502047896
+      ],
+      "rss_baseline_mb": 303.390625,
+      "peak_rss_absolute_mb": 303.41015625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "AMD2101",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 1.0428999084979296,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6502999458462,
+        "nav_ms": 0.004900037311017513,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.40559994522482157
+      },
+      "all_runs_ms": [
+        1.0723999002948403,
+        1.3652000343427062,
+        1.0428999084979296,
+        0.9980000322684646,
+        1.0352999670431018
+      ],
+      "rss_baseline_mb": 303.39453125,
+      "peak_rss_absolute_mb": 303.4140625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "AMD2102",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 1.0568000143393874,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6270000012591481,
+        "nav_ms": 0.004800036549568176,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.4146000137552619
+      },
+      "all_runs_ms": [
+        1.0568000143393874,
+        1.0733000235632062,
+        1.0071999859064817,
+        0.9846000466495752,
+        1.7600998980924487
+      ],
+      "rss_baseline_mb": 303.39453125,
+      "peak_rss_absolute_mb": 303.4140625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "AMD2402",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 0.9822999127209187,
+      "peak_rss_mb": 0.02734375,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8047000737860799,
+        "nav_ms": 0.004699919372797012,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.4073000745847821
+      },
+      "all_runs_ms": [
+        1.2281000381335616,
+        1.1857000645250082,
+        0.9822999127209187,
+        0.9587999666109681,
+        0.9549000533297658
+      ],
+      "rss_baseline_mb": 303.40234375,
+      "peak_rss_absolute_mb": 303.4296875,
+      "peak_rss_delta_mb": 0.02734375
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "AMD2701",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 0.9489000076428056,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6126000080257654,
+        "nav_ms": 0.004600035026669502,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.3834000090137124
+      },
+      "all_runs_ms": [
+        1.011400017887354,
+        0.9774999925866723,
+        0.9348000166937709,
+        0.9489000076428056,
+        0.9484000038355589
+      ],
+      "rss_baseline_mb": 303.41015625,
+      "peak_rss_absolute_mb": 303.4296875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "AMD2902",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 0.9549999376758933,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5735999438911676,
+        "nav_ms": 0.004500034265220165,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.380899989977479
+      },
+      "all_runs_ms": [
+        0.9692999301478267,
+        1.0118000209331512,
+        0.9549999376758933,
+        0.9336000075563788,
+        0.9290000889450312
+      ],
+      "rss_baseline_mb": 303.4140625,
+      "peak_rss_absolute_mb": 303.43359375,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "AMD3202",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 0.9414000669494271,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5701999180018902,
+        "nav_ms": 0.004800036549568176,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.4062999505549669
+      },
+      "all_runs_ms": [
+        0.9913999820128083,
+        0.9850999340415001,
+        0.9414000669494271,
+        0.9361000265926123,
+        0.8978999685496092
+      ],
+      "rss_baseline_mb": 303.4140625,
+      "peak_rss_absolute_mb": 303.43359375,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "AMD3302",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 0.9457999840378761,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5523000145331025,
+        "nav_ms": 0.004400033503770828,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.37889997474849224
+      },
+      "all_runs_ms": [
+        0.9457999840378761,
+        0.9640000062063336,
+        1.0785000631585717,
+        0.9245999390259385,
+        0.9183000074699521
+      ],
+      "rss_baseline_mb": 303.4140625,
+      "peak_rss_absolute_mb": 303.43359375,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "AMD3303",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 0.9550000540912151,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6647000554949045,
+        "nav_ms": 0.005499925464391708,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.4061000654473901
+      },
+      "all_runs_ms": [
+        1.0865000076591969,
+        0.9803000139072537,
+        0.9531999239698052,
+        0.9004001040011644,
+        0.9550000540912151
+      ],
+      "rss_baseline_mb": 303.4140625,
+      "peak_rss_absolute_mb": 303.43359375,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "AMD3602",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 1.1569999624043703,
+      "peak_rss_mb": 0.08203125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8347999537363648,
+        "nav_ms": 0.007200054824352264,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.5038001108914614
+      },
+      "all_runs_ms": [
+        1.3598999939858913,
+        1.1752999853342772,
+        1.1199000291526318,
+        1.1223999317735434,
+        1.1569999624043703
+      ],
+      "rss_baseline_mb": 303.609375,
+      "peak_rss_absolute_mb": 303.69140625,
+      "peak_rss_delta_mb": 0.08203125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "AMD3702",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 1.1134999804198742,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5787999834865332,
+        "nav_ms": 0.00500003807246685,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.39329996798187494
+      },
+      "all_runs_ms": [
+        0.9883999591693282,
+        1.1625000042840838,
+        1.103400019928813,
+        1.1726000811904669,
+        1.1134999804198742
+      ],
+      "rss_baseline_mb": 303.671875,
+      "peak_rss_absolute_mb": 303.69140625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "DME0601",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 1.1357999173924327,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6799999391660094,
+        "nav_ms": 0.005400041118264198,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.44239999260753393
+      },
+      "all_runs_ms": [
+        1.1389999417588115,
+        1.1357999173924327,
+        1.1009000008925796,
+        1.1089000618085265,
+        1.1999999405816197
+      ],
+      "rss_baseline_mb": 303.6875,
+      "peak_rss_absolute_mb": 303.70703125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "DME0702",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 1.0337999556213617,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.704399892129004,
+        "nav_ms": 0.004900037311017513,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.3844000166282058
+      },
+      "all_runs_ms": [
+        1.1051999172195792,
+        1.0337999556213617,
+        1.041900017298758,
+        0.9987000375986099,
+        1.0240999981760979
+      ],
+      "rss_baseline_mb": 303.6875,
+      "peak_rss_absolute_mb": 303.70703125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "DME1001",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 1.2710998998954892,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7683000294491649,
+        "nav_ms": 0.006200047209858894,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.47339999582618475
+      },
+      "all_runs_ms": [
+        1.2617999454960227,
+        1.2469000648707151,
+        1.2710998998954892,
+        1.284099998883903,
+        1.27880007494241
+      ],
+      "rss_baseline_mb": 303.69140625,
+      "peak_rss_absolute_mb": 303.7109375,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "DME1401",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 1.2538000009953976,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7754999678581953,
+        "nav_ms": 0.005900044925510883,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.4597000079229474
+      },
+      "all_runs_ms": [
+        1.2550000101327896,
+        1.2777999509125948,
+        1.2538000009953976,
+        1.1356000322848558,
+        1.1067999294027686
+      ],
+      "rss_baseline_mb": 303.703125,
+      "peak_rss_absolute_mb": 303.72265625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "DME2501",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 1.131500001065433,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7073999149724841,
+        "nav_ms": 0.005600042641162872,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.4683999577537179
+      },
+      "all_runs_ms": [
+        1.1945998994633555,
+        1.168999937362969,
+        1.131500001065433,
+        1.1083000572398305,
+        1.1175998952239752
+      ],
+      "rss_baseline_mb": 303.703125,
+      "peak_rss_absolute_mb": 303.72265625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "full_volume",
+      "volume_id": "DME3201",
+      "total_scans": 512,
+      "visited_scans": 512,
+      "selected_scans": 512,
+      "inspection_ratio": 1.0,
+      "selection_ratio": 1.0,
+      "scan_reduction_percent": 0.0,
+      "total_inference_ms": 1.2878000270575285,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7785999914631248,
+        "nav_ms": 0.005900044925510883,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.48919999971985817
+      },
+      "all_runs_ms": [
+        1.2878000270575285,
+        1.2957999715581536,
+        1.512099988758564,
+        1.1931000044569373,
+        0.9926999919116497
+      ],
+      "rss_baseline_mb": 303.71484375,
+      "peak_rss_absolute_mb": 303.734375,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "AMD0803",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.9234999306499958,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6742000114172697,
+        "nav_ms": 0.08100003469735384,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15730003360658884
+      },
+      "all_runs_ms": [
+        0.9234999306499958,
+        0.9964000200852752,
+        0.9579999605193734,
+        0.9206000249832869,
+        0.8184000616893172
+      ],
+      "rss_baseline_mb": 303.76171875,
+      "peak_rss_absolute_mb": 303.78125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "AMD1501",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 1.0376999853178859,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6195000605657697,
+        "nav_ms": 0.0798999099060893,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15650002751499414
+      },
+      "all_runs_ms": [
+        0.8666000794619322,
+        1.1037999065592885,
+        1.0430000256747007,
+        1.0376999853178859,
+        1.0345999617129564
+      ],
+      "rss_baseline_mb": 303.80078125,
+      "peak_rss_absolute_mb": 303.8203125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "AMD2101",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8313000435009599,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5706000374630094,
+        "nav_ms": 0.07589999586343765,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.1737999264150858
+      },
+      "all_runs_ms": [
+        0.8313000435009599,
+        0.9634000016376376,
+        0.7894000736996531,
+        0.797300017438829,
+        0.8572000078856945
+      ],
+      "rss_baseline_mb": 303.80078125,
+      "peak_rss_absolute_mb": 303.8203125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "AMD2102",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.9044000180438161,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6573999999091029,
+        "nav_ms": 0.08270004764199257,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.16950001008808613
+      },
+      "all_runs_ms": [
+        0.9213000303134322,
+        0.9122000774368644,
+        0.9044000180438161,
+        0.888700014911592,
+        0.8882000111043453
+      ],
+      "rss_baseline_mb": 303.80078125,
+      "peak_rss_absolute_mb": 303.8203125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "AMD2402",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 0.8857999928295612,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6616000318899751,
+        "nav_ms": 0.08369993884116411,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.17040001694113016
+      },
+      "all_runs_ms": [
+        0.9270999580621719,
+        0.9198000188916922,
+        0.8843999821692705,
+        0.8857999928295612,
+        0.8783999364823103
+      ],
+      "rss_baseline_mb": 303.80078125,
+      "peak_rss_absolute_mb": 303.8203125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "AMD2701",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8149999193847179,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5677000153809786,
+        "nav_ms": 0.09089999366551638,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15710003208369017
+      },
+      "all_runs_ms": [
+        0.8261000039055943,
+        0.8149999193847179,
+        0.762099982239306,
+        0.7686000317335129,
+        0.8312000427395105
+      ],
+      "rss_baseline_mb": 303.80078125,
+      "peak_rss_absolute_mb": 303.8203125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "AMD2902",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8943999418988824,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5973000079393387,
+        "nav_ms": 0.076299998909235,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15259999781847
+      },
+      "all_runs_ms": [
+        0.8364999666810036,
+        0.965600018389523,
+        0.8943999418988824,
+        0.902900006622076,
+        0.8943999418988824
+      ],
+      "rss_baseline_mb": 303.8046875,
+      "peak_rss_absolute_mb": 303.82421875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "AMD3202",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.9677999187260866,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6800000555813313,
+        "nav_ms": 0.08199992589652538,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.19100005738437176
+      },
+      "all_runs_ms": [
+        0.9677999187260866,
+        1.017299946397543,
+        0.9919999865815043,
+        0.9583000792190433,
+        0.905799912288785
+      ],
+      "rss_baseline_mb": 303.8046875,
+      "peak_rss_absolute_mb": 303.82421875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "AMD3302",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 0.9332000045105815,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6972999544814229,
+        "nav_ms": 0.08759996853768826,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.17650006338953972
+      },
+      "all_runs_ms": [
+        0.9737999644130468,
+        0.9509999072179198,
+        0.9332000045105815,
+        0.9076000424101949,
+        0.8975999662652612
+      ],
+      "rss_baseline_mb": 303.8046875,
+      "peak_rss_absolute_mb": 303.82421875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "AMD3303",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 0.8859999943524599,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7287000771611929,
+        "nav_ms": 0.09129999671131372,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.1821999903768301
+      },
+      "all_runs_ms": [
+        1.0148000437766314,
+        1.0255000088363886,
+        0.8859999943524599,
+        0.8300000336021185,
+        0.7823999039828777
+      ],
+      "rss_baseline_mb": 303.8046875,
+      "peak_rss_absolute_mb": 303.82421875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "AMD3602",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8418000070378184,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8150000358000398,
+        "nav_ms": 0.09860005229711533,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.2006998984143138
+      },
+      "all_runs_ms": [
+        1.128199975937605,
+        0.8418000070378184,
+        0.8546999888494611,
+        0.7752999663352966,
+        0.7744999602437019
+      ],
+      "rss_baseline_mb": 303.8046875,
+      "peak_rss_absolute_mb": 303.82421875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "AMD3702",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8054000791162252,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6342000560835004,
+        "nav_ms": 0.07910002022981644,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.1601999392732978
+      },
+      "all_runs_ms": [
+        0.884300097823143,
+        0.837799976579845,
+        0.8054000791162252,
+        0.7915999740362167,
+        0.7795999990776181
+      ],
+      "rss_baseline_mb": 303.8046875,
+      "peak_rss_absolute_mb": 303.82421875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "DME0601",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8077999809756875,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5837999051436782,
+        "nav_ms": 0.08999998681247234,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15980005264282227
+      },
+      "all_runs_ms": [
+        0.8438000222668052,
+        0.8384999819099903,
+        0.8029999444261193,
+        0.8077999809756875,
+        0.7826000219210982
+      ],
+      "rss_baseline_mb": 303.8125,
+      "peak_rss_absolute_mb": 303.83203125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "DME0702",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8242999901995063,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6223999662324786,
+        "nav_ms": 0.09310001041740179,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.1602000556886196
+      },
+      "all_runs_ms": [
+        0.8862999966368079,
+        0.8696999866515398,
+        0.8154000388458371,
+        0.8242999901995063,
+        0.8066999725997448
+      ],
+      "rss_baseline_mb": 303.81640625,
+      "peak_rss_absolute_mb": 303.8359375,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "DME1001",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8570000063627958,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6131000118330121,
+        "nav_ms": 0.07830001413822174,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15850004274398088
+      },
+      "all_runs_ms": [
+        0.8608999196439981,
+        0.8570000063627958,
+        0.795499887317419,
+        0.9944000048562884,
+        0.8156000403687358
+      ],
+      "rss_baseline_mb": 303.82421875,
+      "peak_rss_absolute_mb": 303.84375,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "DME1401",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8384999819099903,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6256999913603067,
+        "nav_ms": 0.07960002403706312,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.16419996973127127
+      },
+      "all_runs_ms": [
+        0.8807000704109669,
+        0.8384999819099903,
+        0.8067999733611941,
+        0.8746000239625573,
+        0.8157999254763126
+      ],
+      "rss_baseline_mb": 303.828125,
+      "peak_rss_absolute_mb": 303.84765625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "DME2501",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8147000335156918,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5924999713897705,
+        "nav_ms": 0.07579999510198832,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15259999781847
+      },
+      "all_runs_ms": [
+        0.83099992480129,
+        0.8147000335156918,
+        0.8319000480696559,
+        0.7936999900266528,
+        0.8018999360501766
+      ],
+      "rss_baseline_mb": 303.83203125,
+      "peak_rss_absolute_mb": 303.8515625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "random_k",
+      "volume_id": "DME3201",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7971999002620578,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5789999850094318,
+        "nav_ms": 0.07479998748749495,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15159999020397663
+      },
+      "all_runs_ms": [
+        0.8156000403687358,
+        0.8060000836849213,
+        0.7971999002620578,
+        0.7886000676080585,
+        0.7643999997526407
+      ],
+      "rss_baseline_mb": 303.83203125,
+      "peak_rss_absolute_mb": 303.8515625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "AMD0803",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7798000006005168,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6301000248640776,
+        "nav_ms": 0.0521000474691391,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15580002218484879
+      },
+      "all_runs_ms": [
+        0.8485999424010515,
+        0.8045000722631812,
+        0.7798000006005168,
+        0.754999928176403,
+        0.7288000779226422
+      ],
+      "rss_baseline_mb": 303.84765625,
+      "peak_rss_absolute_mb": 303.8671875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "AMD1501",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 0.762699986808002,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5663000047206879,
+        "nav_ms": 0.04239997360855341,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.14690007083117962
+      },
+      "all_runs_ms": [
+        0.7653000066056848,
+        0.7820000173524022,
+        0.762699986808002,
+        0.7557000499218702,
+        0.7590999593958259
+      ],
+      "rss_baseline_mb": 303.84765625,
+      "peak_rss_absolute_mb": 303.8671875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "AMD2101",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7802000036463141,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.583200016990304,
+        "nav_ms": 0.04299997817724943,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15550001990050077
+      },
+      "all_runs_ms": [
+        0.798800028860569,
+        0.7920999778434634,
+        0.7802000036463141,
+        0.7476999890059233,
+        0.7499000057578087
+      ],
+      "rss_baseline_mb": 303.84765625,
+      "peak_rss_absolute_mb": 303.8671875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "AMD2102",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7832000264897943,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5824000108987093,
+        "nav_ms": 0.04950002767145634,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.16359996516257524
+      },
+      "all_runs_ms": [
+        0.8057999657467008,
+        0.8376999758183956,
+        0.7495000027120113,
+        0.7832000264897943,
+        0.7527999114245176
+      ],
+      "rss_baseline_mb": 303.84765625,
+      "peak_rss_absolute_mb": 303.8671875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "AMD2402",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 0.77629997394979,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6303000263869762,
+        "nav_ms": 0.04650000482797623,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15600002370774746
+      },
+      "all_runs_ms": [
+        0.8436000207439065,
+        0.8234999841079116,
+        0.77629997394979,
+        0.7671000203117728,
+        0.7472999859601259
+      ],
+      "rss_baseline_mb": 303.84765625,
+      "peak_rss_absolute_mb": 303.8671875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "AMD2701",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7597999647259712,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6392000941559672,
+        "nav_ms": 0.04520011134445667,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15810003969818354
+      },
+      "all_runs_ms": [
+        0.8541999850422144,
+        0.8064999710768461,
+        0.7565000560134649,
+        0.7597999647259712,
+        0.7312999805435538
+      ],
+      "rss_baseline_mb": 303.84765625,
+      "peak_rss_absolute_mb": 303.8671875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "AMD2902",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7505000103265047,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.569300027564168,
+        "nav_ms": 0.04239997360855341,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.14530005864799023
+      },
+      "all_runs_ms": [
+        0.7669000187888741,
+        0.7618000963702798,
+        0.7505000103265047,
+        0.7340000011026859,
+        0.7275000680238008
+      ],
+      "rss_baseline_mb": 303.84765625,
+      "peak_rss_absolute_mb": 303.8671875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "AMD3202",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7711000507697463,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5666000070050359,
+        "nav_ms": 0.04130008164793253,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.1455999445170164
+      },
+      "all_runs_ms": [
+        0.7633001077920198,
+        0.7711000507697463,
+        0.8208999643102288,
+        0.8432000176981091,
+        0.7695999229326844
+      ],
+      "rss_baseline_mb": 303.84765625,
+      "peak_rss_absolute_mb": 303.8671875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "AMD3302",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 0.8024999406188726,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7585000712424517,
+        "nav_ms": 0.05850009620189667,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.179799972102046
+      },
+      "all_runs_ms": [
+        1.0085999965667725,
+        0.8930000476539135,
+        0.7773999823257327,
+        0.749099999666214,
+        0.8024999406188726
+      ],
+      "rss_baseline_mb": 303.8515625,
+      "peak_rss_absolute_mb": 303.87109375,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "AMD3303",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 0.8384000975638628,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6415999960154295,
+        "nav_ms": 0.04569999873638153,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15660002827644348
+      },
+      "all_runs_ms": [
+        0.8549001067876816,
+        0.8384000975638628,
+        0.8132000220939517,
+        0.8068999741226435,
+        0.8580000139772892
+      ],
+      "rss_baseline_mb": 303.8515625,
+      "peak_rss_absolute_mb": 303.87109375,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "AMD3602",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8063999703153968,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6147000240162015,
+        "nav_ms": 0.042599975131452084,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.17269991803914309
+      },
+      "all_runs_ms": [
+        0.8409000001847744,
+        0.8063999703153968,
+        0.8178000571206212,
+        0.776599976234138,
+        0.7921999786049128
+      ],
+      "rss_baseline_mb": 303.85546875,
+      "peak_rss_absolute_mb": 303.875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "AMD3702",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7844999199733138,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6013000383973122,
+        "nav_ms": 0.04199997056275606,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.14819996431469917
+      },
+      "all_runs_ms": [
+        0.8015000494197011,
+        0.7844999199733138,
+        0.9325999999418855,
+        0.748799997381866,
+        0.7825000211596489
+      ],
+      "rss_baseline_mb": 303.859375,
+      "peak_rss_absolute_mb": 303.87890625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "DME0601",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8159999269992113,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.835500075481832,
+        "nav_ms": 0.04600000102072954,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15670002903789282
+      },
+      "all_runs_ms": [
+        1.0488000698387623,
+        0.8159999269992113,
+        0.8300000336021185,
+        0.7706000469624996,
+        0.7680999115109444
+      ],
+      "rss_baseline_mb": 303.86328125,
+      "peak_rss_absolute_mb": 303.8828125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "DME0702",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7917999755591154,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6053000688552856,
+        "nav_ms": 0.041599967516958714,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.14809996355324984
+      },
+      "all_runs_ms": [
+        0.8050000760704279,
+        0.8076999802142382,
+        0.7790999952703714,
+        0.7435999577865005,
+        0.7917999755591154
+      ],
+      "rss_baseline_mb": 303.86328125,
+      "peak_rss_absolute_mb": 303.8828125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "DME1001",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.9762000991031528,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7301000878214836,
+        "nav_ms": 0.0513000413775444,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.18279999494552612
+      },
+      "all_runs_ms": [
+        0.9762000991031528,
+        1.1353999143466353,
+        1.0557000059634447,
+        0.7784999907016754,
+        0.7845000363886356
+      ],
+      "rss_baseline_mb": 303.86328125,
+      "peak_rss_absolute_mb": 303.8828125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "DME1401",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7578999502584338,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.601499923504889,
+        "nav_ms": 0.042599975131452084,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.14830008149147034
+      },
+      "all_runs_ms": [
+        0.8020999375730753,
+        0.7933999877423048,
+        0.7578999502584338,
+        0.7275000680238008,
+        0.7517000194638968
+      ],
+      "rss_baseline_mb": 303.86328125,
+      "peak_rss_absolute_mb": 303.8828125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "DME2501",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.1295999865978956,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5868000444024801,
+        "nav_ms": 0.041199964471161366,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.18209998961538076
+      },
+      "all_runs_ms": [
+        0.8228999795392156,
+        1.1408000718802214,
+        1.1140001006424427,
+        1.1295999865978956,
+        1.302699907682836
+      ],
+      "rss_baseline_mb": 303.86328125,
+      "peak_rss_absolute_mb": 303.8828125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "uniform_k",
+      "volume_id": "DME3201",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.0785999475046992,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.94550009816885,
+        "nav_ms": 0.05389994475990534,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.19059993792325258
+      },
+      "all_runs_ms": [
+        1.2224999954923987,
+        1.0890000266954303,
+        1.0350999655202031,
+        1.0785999475046992,
+        0.9770001051947474
+      ],
+      "rss_baseline_mb": 303.86328125,
+      "peak_rss_absolute_mb": 303.8828125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "AMD0803",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8193000685423613,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6368999602273107,
+        "nav_ms": 0.009900075383484364,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.16149994917213917
+      },
+      "all_runs_ms": [
+        0.8193000685423613,
+        0.9033000096678734,
+        0.7519000209867954,
+        0.710400054231286,
+        0.9389999322593212
+      ],
+      "rss_baseline_mb": 303.8671875,
+      "peak_rss_absolute_mb": 303.88671875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "AMD1501",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 1.0085999965667725,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7940001087263227,
+        "nav_ms": 0.007500057108700275,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.20729994866997004
+      },
+      "all_runs_ms": [
+        1.0228999890387058,
+        1.0085999965667725,
+        1.0237999958917499,
+        0.965600018389523,
+        0.951400026679039
+      ],
+      "rss_baseline_mb": 303.8671875,
+      "peak_rss_absolute_mb": 303.88671875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "AMD2101",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8286000229418278,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.649399938993156,
+        "nav_ms": 0.006700051017105579,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.16149994917213917
+      },
+      "all_runs_ms": [
+        0.8286000229418278,
+        0.8364000823348761,
+        1.1600999860092998,
+        0.7844999199733138,
+        0.7419000612571836
+      ],
+      "rss_baseline_mb": 303.8671875,
+      "peak_rss_absolute_mb": 303.88671875,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "AMD2102",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7941999938338995,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5955999949947,
+        "nav_ms": 0.00800006091594696,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.16820000018924475
+      },
+      "all_runs_ms": [
+        0.7826000219210982,
+        0.7442999631166458,
+        0.7941999938338995,
+        0.9246000554412603,
+        1.0417000157758594
+      ],
+      "rss_baseline_mb": 303.87109375,
+      "peak_rss_absolute_mb": 303.890625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "AMD2402",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 0.897900084964931,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.632000039331615,
+        "nav_ms": 0.006299931555986404,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15680002979934216
+      },
+      "all_runs_ms": [
+        0.8055000798776746,
+        0.9104000637307763,
+        0.8638999424874783,
+        0.897900084964931,
+        0.9124999633058906
+      ],
+      "rss_baseline_mb": 303.87109375,
+      "peak_rss_absolute_mb": 303.890625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "AMD2701",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.047500059939921,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8321000495925546,
+        "nav_ms": 0.008400063961744308,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.22950000129640102
+      },
+      "all_runs_ms": [
+        1.0834999848157167,
+        1.3796999119222164,
+        1.047500059939921,
+        0.7814000127837062,
+        0.7876999443396926
+      ],
+      "rss_baseline_mb": 303.87109375,
+      "peak_rss_absolute_mb": 303.890625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "AMD2902",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.0159999364987016,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7437999593093991,
+        "nav_ms": 0.00800006091594696,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.20919996313750744
+      },
+      "all_runs_ms": [
+        0.9737999644130468,
+        1.041000010445714,
+        0.9559000609442592,
+        1.0504000820219517,
+        1.0159999364987016
+      ],
+      "rss_baseline_mb": 303.87109375,
+      "peak_rss_absolute_mb": 303.890625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "AMD3202",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.0201999684795737,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.660100020468235,
+        "nav_ms": 0.0067999353632330894,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.16229995526373386
+      },
+      "all_runs_ms": [
+        0.839899992570281,
+        1.2110999086871743,
+        1.1813000310212374,
+        1.0201999684795737,
+        0.7941999938338995
+      ],
+      "rss_baseline_mb": 303.87109375,
+      "peak_rss_absolute_mb": 303.890625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "AMD3302",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 0.7898000767454505,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6020000437274575,
+        "nav_ms": 0.006400048732757568,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.19349996000528336
+      },
+      "all_runs_ms": [
+        0.8128000190481544,
+        0.7642999989911914,
+        0.7536000339314342,
+        0.8026999421417713,
+        0.7898000767454505
+      ],
+      "rss_baseline_mb": 303.87109375,
+      "peak_rss_absolute_mb": 303.890625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "AMD3303",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 0.8144000312313437,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7152999751269817,
+        "nav_ms": 0.008400063961744308,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.20110001787543297
+      },
+      "all_runs_ms": [
+        0.938100041821599,
+        0.8717000018805265,
+        0.8144000312313437,
+        0.7575999479740858,
+        0.7449000841006637
+      ],
+      "rss_baseline_mb": 303.875,
+      "peak_rss_absolute_mb": 303.89453125,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "AMD3602",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.018799957819283,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.6771000809967518,
+        "nav_ms": 0.0072999391704797745,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.16910000704228878
+      },
+      "all_runs_ms": [
+        1.8645001109689474,
+        1.2793999630957842,
+        1.018799957819283,
+        0.8657000726088881,
+        0.7643999997526407
+      ],
+      "rss_baseline_mb": 303.8828125,
+      "peak_rss_absolute_mb": 303.90234375,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "AMD3702",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8184999460354447,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.5614000838249922,
+        "nav_ms": 0.006399932317435741,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15300000086426735
+      },
+      "all_runs_ms": [
+        0.7306000916287303,
+        0.8481000550091267,
+        0.7350000087171793,
+        0.824799994006753,
+        0.8184999460354447
+      ],
+      "rss_baseline_mb": 303.88671875,
+      "peak_rss_absolute_mb": 303.90625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "DME0601",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.0150999296456575,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8567000040784478,
+        "nav_ms": 0.007600057870149612,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.19459996838122606
+      },
+      "all_runs_ms": [
+        1.0719000129029155,
+        1.0677000973373652,
+        0.9929999941959977,
+        0.9622999932616949,
+        1.0150999296456575
+      ],
+      "rss_baseline_mb": 303.88671875,
+      "peak_rss_absolute_mb": 303.90625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "DME0702",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.8457000367343426,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6380000850185752,
+        "nav_ms": 0.014499993994832039,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.18230010755360126
+      },
+      "all_runs_ms": [
+        0.8457000367343426,
+        1.0264000156894326,
+        1.0158000513911247,
+        0.8017999352887273,
+        0.7537000346928835
+      ],
+      "rss_baseline_mb": 303.88671875,
+      "peak_rss_absolute_mb": 303.90625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "DME1001",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.785800046287477,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.6146000232547522,
+        "nav_ms": 0.006500049494206905,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15490001533180475
+      },
+      "all_runs_ms": [
+        0.785800046287477,
+        0.7834999123588204,
+        0.758900074288249,
+        1.0093000018969178,
+        0.9773001074790955
+      ],
+      "rss_baseline_mb": 303.890625,
+      "peak_rss_absolute_mb": 303.91015625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "DME1401",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7450999692082405,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7033000001683831,
+        "nav_ms": 0.008500064723193645,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.16469997353851795
+      },
+      "all_runs_ms": [
+        0.8876000065356493,
+        0.878899940289557,
+        0.6483000470325351,
+        0.6331999320536852,
+        0.7450999692082405
+      ],
+      "rss_baseline_mb": 303.890625,
+      "peak_rss_absolute_mb": 303.91015625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "DME2501",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.7563999388366938,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.676299910992384,
+        "nav_ms": 0.006400048732757568,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15919993165880442
+      },
+      "all_runs_ms": [
+        0.853499979712069,
+        0.7825000211596489,
+        0.7563999388366938,
+        0.6719999946653843,
+        0.6792000494897366
+      ],
+      "rss_baseline_mb": 303.890625,
+      "peak_rss_absolute_mb": 303.91015625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "central_k",
+      "volume_id": "DME3201",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 0.6452000234276056,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.47850003466010094,
+        "nav_ms": 0.005300040356814861,
+        "q_forward_ms": 0.0,
+        "clf_ms": 0.15269999857991934
+      },
+      "all_runs_ms": [
+        0.6452000234276056,
+        0.7283999584615231,
+        0.6571999983862042,
+        0.6030999356880784,
+        0.5619000876322389
+      ],
+      "rss_baseline_mb": 303.890625,
+      "peak_rss_absolute_mb": 303.91015625,
+      "peak_rss_delta_mb": 0.01953125
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "AMD0803",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.6747999470680952,
+      "peak_rss_mb": 0.08203125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.9344000136479735,
+        "nav_ms": 0.759800081141293,
+        "q_forward_ms": 0.34330005291849375,
+        "clf_ms": 0.10159995872527361
+      },
+      "all_runs_ms": [
+        1.8045000033453107,
+        1.6747999470680952,
+        1.728900009766221,
+        1.670900033786893,
+        1.561800017952919
+      ],
+      "rss_baseline_mb": 304.4296875,
+      "peak_rss_absolute_mb": 304.51171875,
+      "peak_rss_delta_mb": 0.08203125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "AMD1501",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 2,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.00390625,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 5.652699968777597,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.9237999329343438,
+        "nav_ms": 4.920999985188246,
+        "q_forward_ms": 2.760999952442944,
+        "clf_ms": 0.09870005305856466
+      },
+      "all_runs_ms": [
+        5.9510000282898545,
+        5.784000037238002,
+        5.652699968777597,
+        5.398000008426607,
+        5.583000020124018
+      ],
+      "rss_baseline_mb": 304.51171875,
+      "peak_rss_absolute_mb": 304.53125,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 17
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "AMD2101",
+      "total_scans": 512,
+      "visited_scans": 3,
+      "selected_scans": 1,
+      "inspection_ratio": 0.005859375,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.4140625,
+      "total_inference_ms": 2.571800025179982,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7751999655738473,
+        "nav_ms": 1.2070999946445227,
+        "q_forward_ms": 0.5884998245164752,
+        "clf_ms": 0.09570003021508455
+      },
+      "all_runs_ms": [
+        2.0841999212279916,
+        2.8606000123545527,
+        2.739100018516183,
+        2.571800025179982,
+        2.3080999962985516
+      ],
+      "rss_baseline_mb": 304.515625,
+      "peak_rss_absolute_mb": 304.53515625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 3
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "AMD2102",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.6268999315798283,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7537000346928835,
+        "nav_ms": 0.685799983330071,
+        "q_forward_ms": 0.3000999568030238,
+        "clf_ms": 0.09700004011392593
+      },
+      "all_runs_ms": [
+        1.5425999881699681,
+        1.5972999390214682,
+        1.7060000682249665,
+        1.6268999315798283,
+        1.7266999930143356
+      ],
+      "rss_baseline_mb": 304.515625,
+      "peak_rss_absolute_mb": 304.53515625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "AMD2402",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.576300011947751,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7689999183639884,
+        "nav_ms": 0.7627001032233238,
+        "q_forward_ms": 0.33110007643699646,
+        "clf_ms": 0.10280008427798748
+      },
+      "all_runs_ms": [
+        1.6405999194830656,
+        1.7237999709323049,
+        1.576300011947751,
+        1.5157000161707401,
+        1.4875000342726707
+      ],
+      "rss_baseline_mb": 304.5234375,
+      "peak_rss_absolute_mb": 304.54296875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "AMD2701",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 2.0883999532088637,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7569999434053898,
+        "nav_ms": 0.7525000255554914,
+        "q_forward_ms": 0.30890002381056547,
+        "clf_ms": 0.1417000312358141
+      },
+      "all_runs_ms": [
+        1.658499939367175,
+        2.0883999532088637,
+        1.9346000626683235,
+        2.358199912123382,
+        2.987800049595535
+      ],
+      "rss_baseline_mb": 304.5234375,
+      "peak_rss_absolute_mb": 304.54296875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "AMD2902",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 3.3030000049620867,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.2625000672414899,
+        "nav_ms": 1.9863001070916653,
+        "q_forward_ms": 1.023300108499825,
+        "clf_ms": 0.3434000536799431
+      },
+      "all_runs_ms": [
+        3.604799974709749,
+        3.3030000049620867,
+        3.3786999993026257,
+        3.068899968639016,
+        3.194799995981157
+      ],
+      "rss_baseline_mb": 304.5234375,
+      "peak_rss_absolute_mb": 304.54296875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "AMD3202",
+      "total_scans": 512,
+      "visited_scans": 3,
+      "selected_scans": 1,
+      "inspection_ratio": 0.005859375,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.4140625,
+      "total_inference_ms": 2.8768000192940235,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 3.4194999607279897,
+        "nav_ms": 2.880800049751997,
+        "q_forward_ms": 1.4869999140501022,
+        "clf_ms": 0.143699930049479
+      },
+      "all_runs_ms": [
+        6.4588000532239676,
+        3.8126999279484153,
+        2.8768000192940235,
+        2.7608999516814947,
+        2.4935000110417604
+      ],
+      "rss_baseline_mb": 304.5234375,
+      "peak_rss_absolute_mb": 304.54296875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 3
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "AMD3302",
+      "total_scans": 512,
+      "visited_scans": 6,
+      "selected_scans": 1,
+      "inspection_ratio": 0.01171875,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 98.828125,
+      "total_inference_ms": 3.254599985666573,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.861800042912364,
+        "nav_ms": 2.2550999419763684,
+        "q_forward_ms": 1.180300023406744,
+        "clf_ms": 0.12999994214624166
+      },
+      "all_runs_ms": [
+        3.254599985666573,
+        3.026599995791912,
+        3.3697999315336347,
+        3.711000084877014,
+        3.1019001035019755
+      ],
+      "rss_baseline_mb": 304.5234375,
+      "peak_rss_absolute_mb": 304.54296875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 6
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "AMD3303",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.791000016964972,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.0201999684795737,
+        "nav_ms": 1.0187000734731555,
+        "q_forward_ms": 0.480600050650537,
+        "clf_ms": 0.12989994138479233
+      },
+      "all_runs_ms": [
+        2.176400041207671,
+        1.791000016964972,
+        1.8514000112190843,
+        1.5933000249788165,
+        1.5152000123634934
+      ],
+      "rss_baseline_mb": 304.53125,
+      "peak_rss_absolute_mb": 304.55078125,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "AMD3602",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.596400048583746,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7823000196367502,
+        "nav_ms": 0.7246999302878976,
+        "q_forward_ms": 0.31539995688945055,
+        "clf_ms": 0.0969000393524766
+      },
+      "all_runs_ms": [
+        1.609700033441186,
+        1.596400048583746,
+        1.5340999234467745,
+        1.6161000821739435,
+        1.5606998931616545
+      ],
+      "rss_baseline_mb": 304.53125,
+      "peak_rss_absolute_mb": 304.55078125,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "AMD3702",
+      "total_scans": 512,
+      "visited_scans": 5,
+      "selected_scans": 0,
+      "inspection_ratio": 0.009765625,
+      "selection_ratio": 0.0,
+      "scan_reduction_percent": 99.0234375,
+      "total_inference_ms": 19.825699971988797,
+      "peak_rss_mb": 0.03515625,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.1425999691709876,
+        "nav_ms": 16.364800045266747,
+        "q_forward_ms": 9.500300395302474,
+        "clf_ms": 0.0
+      },
+      "all_runs_ms": [
+        17.514700070023537,
+        25.076700025238097,
+        33.2549000158906,
+        19.673299975693226,
+        19.825699971988797
+      ],
+      "rss_baseline_mb": 304.5703125,
+      "peak_rss_absolute_mb": 304.60546875,
+      "peak_rss_delta_mb": 0.03515625,
+      "termination_type": "truncated",
+      "n_decisions": 64
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "DME0601",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.7694999696686864,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.9571999544277787,
+        "nav_ms": 0.7035000016912818,
+        "q_forward_ms": 0.30319986399263144,
+        "clf_ms": 0.12770004104822874
+      },
+      "all_runs_ms": [
+        1.7975999508053064,
+        1.6712999204173684,
+        1.7319000326097012,
+        1.7745000077411532,
+        1.7694999696686864
+      ],
+      "rss_baseline_mb": 304.5859375,
+      "peak_rss_absolute_mb": 304.60546875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "DME0702",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.84449995867908,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7827999070286751,
+        "nav_ms": 0.977699994109571,
+        "q_forward_ms": 0.38159999530762434,
+        "clf_ms": 0.13450009282678366
+      },
+      "all_runs_ms": [
+        1.9022999331355095,
+        2.0195000106468797,
+        1.84449995867908,
+        1.5922000166028738,
+        1.539899967610836
+      ],
+      "rss_baseline_mb": 304.5859375,
+      "peak_rss_absolute_mb": 304.60546875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "DME1001",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 1,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 1.9574000034481287,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8480999385938048,
+        "nav_ms": 0.9775999933481216,
+        "q_forward_ms": 0.47390011604875326,
+        "clf_ms": 0.12440001592040062
+      },
+      "all_runs_ms": [
+        1.9574000034481287,
+        2.449000021442771,
+        2.505799988284707,
+        1.9444000208750367,
+        1.9336999393999577
+      ],
+      "rss_baseline_mb": 304.5859375,
+      "peak_rss_absolute_mb": 304.60546875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 2
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "DME1401",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.5874000964686275,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7740999571979046,
+        "nav_ms": 0.708000035956502,
+        "q_forward_ms": 0.30660012271255255,
+        "clf_ms": 0.09649991989135742
+      },
+      "all_runs_ms": [
+        1.5844999579712749,
+        1.6129000578075647,
+        1.6601999523118138,
+        1.550799934193492,
+        1.5874000964686275
+      ],
+      "rss_baseline_mb": 304.5859375,
+      "peak_rss_absolute_mb": 304.60546875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "DME2501",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.5779000241309404,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.835200073197484,
+        "nav_ms": 0.9410999482497573,
+        "q_forward_ms": 0.4039999330416322,
+        "clf_ms": 0.1362999901175499
+      },
+      "all_runs_ms": [
+        1.9198000663891435,
+        1.6841000178828835,
+        1.5505999326705933,
+        1.5171000268310308,
+        1.5779000241309404
+      ],
+      "rss_baseline_mb": 304.59375,
+      "peak_rss_absolute_mb": 304.61328125,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S1",
+      "volume_id": "DME3201",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.637800014577806,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8770000422373414,
+        "nav_ms": 0.9861999424174428,
+        "q_forward_ms": 0.43189991265535355,
+        "clf_ms": 0.12640003114938736
+      },
+      "all_runs_ms": [
+        1.9970000721514225,
+        1.637800014577806,
+        1.5487000346183777,
+        1.636600005440414,
+        1.9974999595433474
+      ],
+      "rss_baseline_mb": 304.59765625,
+      "peak_rss_absolute_mb": 304.6171875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "AMD0803",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.5943000325933099,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7748000789433718,
+        "nav_ms": 0.7700999267399311,
+        "q_forward_ms": 0.35639991983771324,
+        "clf_ms": 0.09890005458146334
+      },
+      "all_runs_ms": [
+        1.6496001044288278,
+        1.5681000659242272,
+        1.5799999237060547,
+        1.5943000325933099,
+        1.7464000266045332
+      ],
+      "rss_baseline_mb": 304.59765625,
+      "peak_rss_absolute_mb": 304.6171875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "AMD1501",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.6160000814124942,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.762399984523654,
+        "nav_ms": 0.7496000034734607,
+        "q_forward_ms": 0.35310001112520695,
+        "clf_ms": 0.09780004620552063
+      },
+      "all_runs_ms": [
+        1.6160000814124942,
+        2.01489997562021,
+        1.805200008675456,
+        1.6148999566212296,
+        1.5632000286132097
+      ],
+      "rss_baseline_mb": 304.6015625,
+      "peak_rss_absolute_mb": 304.62109375,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "AMD2101",
+      "total_scans": 512,
+      "visited_scans": 4,
+      "selected_scans": 1,
+      "inspection_ratio": 0.0078125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.21875,
+      "total_inference_ms": 3.3654000144451857,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.9315999923273921,
+        "nav_ms": 2.276599989272654,
+        "q_forward_ms": 1.1475002393126488,
+        "clf_ms": 0.14919997192919254
+      },
+      "all_runs_ms": [
+        3.3654000144451857,
+        3.495400073006749,
+        3.685500007122755,
+        2.7178000891581178,
+        2.4921000003814697
+      ],
+      "rss_baseline_mb": 304.6015625,
+      "peak_rss_absolute_mb": 304.62109375,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 5
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "AMD2102",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.9510999554768205,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8271000115200877,
+        "nav_ms": 0.9857000550255179,
+        "q_forward_ms": 0.43560005724430084,
+        "clf_ms": 0.1308999489992857
+      },
+      "all_runs_ms": [
+        1.9510999554768205,
+        1.8409000476822257,
+        1.8520999001339078,
+        2.1179000614210963,
+        2.283599926158786
+      ],
+      "rss_baseline_mb": 304.6015625,
+      "peak_rss_absolute_mb": 304.62109375,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "AMD2402",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 2.1381000988185406,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.9525999194011092,
+        "nav_ms": 0.8604000322520733,
+        "q_forward_ms": 0.38350012619048357,
+        "clf_ms": 0.1148000592365861
+      },
+      "all_runs_ms": [
+        1.9351999508216977,
+        1.6892999410629272,
+        2.1381000988185406,
+        2.163900062441826,
+        2.1748000290244818
+      ],
+      "rss_baseline_mb": 304.6015625,
+      "peak_rss_absolute_mb": 304.62109375,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "AMD2701",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 1,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 2.5645000860095024,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.965000013820827,
+        "nav_ms": 1.217900076881051,
+        "q_forward_ms": 0.5818000063300133,
+        "clf_ms": 0.12839992996305227
+      },
+      "all_runs_ms": [
+        2.3181000724434853,
+        2.6194999227300286,
+        2.5645000860095024,
+        2.4773000041022897,
+        2.6329999091103673
+      ],
+      "rss_baseline_mb": 304.6015625,
+      "peak_rss_absolute_mb": 304.62109375,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 2
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "AMD2902",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 2.304700086824596,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.7097999807447195,
+        "nav_ms": 1.7998999683186412,
+        "q_forward_ms": 0.5261999322101474,
+        "clf_ms": 0.15029998030513525
+      },
+      "all_runs_ms": [
+        3.6687999963760376,
+        2.190199913457036,
+        2.4160000029951334,
+        2.304700086824596,
+        2.075199969112873
+      ],
+      "rss_baseline_mb": 304.6015625,
+      "peak_rss_absolute_mb": 304.62109375,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "AMD3202",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.6691000200808048,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8355999598279595,
+        "nav_ms": 0.7287999615073204,
+        "q_forward_ms": 0.32400002237409353,
+        "clf_ms": 0.0980000477284193
+      },
+      "all_runs_ms": [
+        1.6691000200808048,
+        1.9527999684214592,
+        1.8353000050410628,
+        1.6301999567076564,
+        1.5289000002667308
+      ],
+      "rss_baseline_mb": 304.6015625,
+      "peak_rss_absolute_mb": 304.62109375,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "AMD3302",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.7381999641656876,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.784600037150085,
+        "nav_ms": 0.9056000271812081,
+        "q_forward_ms": 0.4120999947190285,
+        "clf_ms": 0.13379997108131647
+      },
+      "all_runs_ms": [
+        1.8315999768674374,
+        1.7381999641656876,
+        1.6952999867498875,
+        1.6992000164464116,
+        1.7540999688208103
+      ],
+      "rss_baseline_mb": 304.60546875,
+      "peak_rss_absolute_mb": 304.625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "AMD3303",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.802199985831976,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8938000537455082,
+        "nav_ms": 0.8096999954432249,
+        "q_forward_ms": 0.3801001003012061,
+        "clf_ms": 0.1039999770000577
+      },
+      "all_runs_ms": [
+        1.8139999592676759,
+        1.802199985831976,
+        1.7055000644177198,
+        2.012199955061078,
+        1.7230999656021595
+      ],
+      "rss_baseline_mb": 304.60546875,
+      "peak_rss_absolute_mb": 304.625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "AMD3602",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.6626999713480473,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.9600999765098095,
+        "nav_ms": 0.9694000473245978,
+        "q_forward_ms": 0.4124999977648258,
+        "clf_ms": 0.12399989645928144
+      },
+      "all_runs_ms": [
+        2.060999977402389,
+        2.158300019800663,
+        1.6020999755710363,
+        1.6626999713480473,
+        1.658800058066845
+      ],
+      "rss_baseline_mb": 304.609375,
+      "peak_rss_absolute_mb": 304.62890625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "AMD3702",
+      "total_scans": 512,
+      "visited_scans": 3,
+      "selected_scans": 0,
+      "inspection_ratio": 0.005859375,
+      "selection_ratio": 0.0,
+      "scan_reduction_percent": 99.4140625,
+      "total_inference_ms": 19.442199962213635,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.2436999240890145,
+        "nav_ms": 17.85050006583333,
+        "q_forward_ms": 10.32580016180873,
+        "clf_ms": 0.0
+      },
+      "all_runs_ms": [
+        19.102799938991666,
+        17.079000012017787,
+        19.442199962213635,
+        21.116500021889806,
+        25.303800008259714
+      ],
+      "rss_baseline_mb": 304.63671875,
+      "peak_rss_absolute_mb": 304.65625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "truncated",
+      "n_decisions": 64
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "DME0601",
+      "total_scans": 512,
+      "visited_scans": 6,
+      "selected_scans": 1,
+      "inspection_ratio": 0.01171875,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 98.828125,
+      "total_inference_ms": 5.6169000454247,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.7968000611290336,
+        "nav_ms": 3.6458999384194613,
+        "q_forward_ms": 1.84449995867908,
+        "clf_ms": 0.16169995069503784
+      },
+      "all_runs_ms": [
+        5.6169000454247,
+        5.347499973140657,
+        5.273099988698959,
+        6.169300060719252,
+        6.189699983224273
+      ],
+      "rss_baseline_mb": 304.63671875,
+      "peak_rss_absolute_mb": 304.65625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 6
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "DME0702",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.7742000054568052,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.3584999833256006,
+        "nav_ms": 1.0856000008061528,
+        "q_forward_ms": 0.46010001096874475,
+        "clf_ms": 0.18229999113827944
+      },
+      "all_runs_ms": [
+        2.637299941852689,
+        1.7583000008016825,
+        1.7742000054568052,
+        1.7315999139100313,
+        2.6103000855073333
+      ],
+      "rss_baseline_mb": 304.63671875,
+      "peak_rss_absolute_mb": 304.65625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "DME1001",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 1,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 3.234099945984781,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.4329999685287476,
+        "nav_ms": 2.023400040343404,
+        "q_forward_ms": 0.9184000082314014,
+        "clf_ms": 0.21249998826533556
+      },
+      "all_runs_ms": [
+        3.679299959912896,
+        3.2749000238254666,
+        2.7791999746114016,
+        2.810999983921647,
+        3.234099945984781
+      ],
+      "rss_baseline_mb": 304.63671875,
+      "peak_rss_absolute_mb": 304.65625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 2
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "DME1401",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.5557999722659588,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.9153999853879213,
+        "nav_ms": 0.8272000122815371,
+        "q_forward_ms": 0.36429997999221087,
+        "clf_ms": 0.09750004392117262
+      },
+      "all_runs_ms": [
+        1.846299972385168,
+        1.6035999869927764,
+        1.5474000247195363,
+        1.5557999722659588,
+        1.5535000711679459
+      ],
+      "rss_baseline_mb": 304.63671875,
+      "peak_rss_absolute_mb": 304.65625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "DME2501",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.7733999993652105,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.181699917651713,
+        "nav_ms": 1.0800000745803118,
+        "q_forward_ms": 0.46849995851516724,
+        "clf_ms": 0.09849993512034416
+      },
+      "all_runs_ms": [
+        2.367099979892373,
+        1.7733999993652105,
+        1.8481999868527055,
+        1.740999985486269,
+        1.6250000335276127
+      ],
+      "rss_baseline_mb": 304.640625,
+      "peak_rss_absolute_mb": 304.66015625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S2",
+      "volume_id": "DME3201",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.896300003863871,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.74970000423491,
+        "nav_ms": 0.7337999995797873,
+        "q_forward_ms": 0.3380000125616789,
+        "clf_ms": 0.11789996642619371
+      },
+      "all_runs_ms": [
+        1.6074000159278512,
+        2.007800037972629,
+        2.0545999286696315,
+        1.6540000215172768,
+        1.896300003863871
+      ],
+      "rss_baseline_mb": 304.640625,
+      "peak_rss_absolute_mb": 304.66015625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "AMD0803",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.6010000836104155,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7742999587208033,
+        "nav_ms": 0.7566000567749143,
+        "q_forward_ms": 0.33000006806105375,
+        "clf_ms": 0.09899993892759085
+      },
+      "all_runs_ms": [
+        1.636300003156066,
+        1.6010000836104155,
+        1.5665999380871654,
+        1.5185000374913216,
+        1.706999959424138
+      ],
+      "rss_baseline_mb": 304.64453125,
+      "peak_rss_absolute_mb": 304.6640625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "AMD1501",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.6337999841198325,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7840999169275165,
+        "nav_ms": 0.7604000857099891,
+        "q_forward_ms": 0.313500058837235,
+        "clf_ms": 0.09749992750585079
+      },
+      "all_runs_ms": [
+        1.6478999750688672,
+        1.5644000377506018,
+        1.855500042438507,
+        1.6337999841198325,
+        1.5075999544933438
+      ],
+      "rss_baseline_mb": 304.6484375,
+      "peak_rss_absolute_mb": 304.66796875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "AMD2101",
+      "total_scans": 512,
+      "visited_scans": 3,
+      "selected_scans": 0,
+      "inspection_ratio": 0.005859375,
+      "selection_ratio": 0.0,
+      "scan_reduction_percent": 99.4140625,
+      "total_inference_ms": 18.330799997784197,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.3964999234303832,
+        "nav_ms": 29.03830003924668,
+        "q_forward_ms": 16.67189970612526,
+        "clf_ms": 0.0
+      },
+      "all_runs_ms": [
+        30.447999946773052,
+        22.120699984952807,
+        18.330799997784197,
+        17.637900076806545,
+        17.48109993059188
+      ],
+      "rss_baseline_mb": 304.671875,
+      "peak_rss_absolute_mb": 304.69140625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "truncated",
+      "n_decisions": 64
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "AMD2102",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.564200036227703,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8384999819099903,
+        "nav_ms": 0.7027999963611364,
+        "q_forward_ms": 0.29939995147287846,
+        "clf_ms": 0.09649991989135742
+      },
+      "all_runs_ms": [
+        1.643699943087995,
+        1.564200036227703,
+        1.5279999934136868,
+        1.5048999339342117,
+        1.7504000570625067
+      ],
+      "rss_baseline_mb": 304.671875,
+      "peak_rss_absolute_mb": 304.69140625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "AMD2402",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.6200001118704677,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.773100065998733,
+        "nav_ms": 0.7557999342679977,
+        "q_forward_ms": 0.3074000123888254,
+        "clf_ms": 0.10960001964122057
+      },
+      "all_runs_ms": [
+        1.6444999491795897,
+        1.7319000326097012,
+        1.6200001118704677,
+        1.599100069142878,
+        1.5568999806419015
+      ],
+      "rss_baseline_mb": 304.671875,
+      "peak_rss_absolute_mb": 304.69140625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "AMD2701",
+      "total_scans": 512,
+      "visited_scans": 2,
+      "selected_scans": 1,
+      "inspection_ratio": 0.00390625,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.609375,
+      "total_inference_ms": 1.9802000606432557,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8086999878287315,
+        "nav_ms": 1.0105000110343099,
+        "q_forward_ms": 0.4621000261977315,
+        "clf_ms": 0.1537000061944127
+      },
+      "all_runs_ms": [
+        1.9804000621661544,
+        1.9802000606432557,
+        1.8462000880390406,
+        1.8995999125763774,
+        2.0182000007480383
+      ],
+      "rss_baseline_mb": 304.671875,
+      "peak_rss_absolute_mb": 304.69140625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 2
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "AMD2902",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.5589999966323376,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8180999429896474,
+        "nav_ms": 0.6955000571906567,
+        "q_forward_ms": 0.2976000541821122,
+        "clf_ms": 0.1094000181183219
+      },
+      "all_runs_ms": [
+        1.629199949093163,
+        1.5589999966323376,
+        1.5537000726908445,
+        1.4801999786868691,
+        1.8062000162899494
+      ],
+      "rss_baseline_mb": 304.671875,
+      "peak_rss_absolute_mb": 304.69140625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "AMD3202",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 2.123700105585158,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.0302000446245074,
+        "nav_ms": 1.0504999663680792,
+        "q_forward_ms": 0.44249999336898327,
+        "clf_ms": 0.14220003504306078
+      },
+      "all_runs_ms": [
+        2.231099992059171,
+        2.2054000291973352,
+        2.123700105585158,
+        2.0132000790908933,
+        1.73479993827641
+      ],
+      "rss_baseline_mb": 304.67578125,
+      "peak_rss_absolute_mb": 304.6953125,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "AMD3302",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.8269000574946404,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.8832999737933278,
+        "nav_ms": 0.8527000900357962,
+        "q_forward_ms": 0.41470013093203306,
+        "clf_ms": 0.0977999297901988
+      },
+      "all_runs_ms": [
+        1.840100041590631,
+        1.7613000236451626,
+        1.661999966017902,
+        1.8269000574946404,
+        1.8918000860139728
+      ],
+      "rss_baseline_mb": 304.6796875,
+      "peak_rss_absolute_mb": 304.69921875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "AMD3303",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.6879000468179584,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7648000027984381,
+        "nav_ms": 0.741399941034615,
+        "q_forward_ms": 0.30949991196393967,
+        "clf_ms": 0.09730004239827394
+      },
+      "all_runs_ms": [
+        1.6096000326797366,
+        1.6879000468179584,
+        2.16149992775172,
+        1.89070007763803,
+        1.6181999817490578
+      ],
+      "rss_baseline_mb": 304.68359375,
+      "peak_rss_absolute_mb": 304.703125,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "AMD3602",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.769999973475933,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7483999943360686,
+        "nav_ms": 1.0926000541076064,
+        "q_forward_ms": 0.4955000476911664,
+        "clf_ms": 0.14699995517730713
+      },
+      "all_runs_ms": [
+        2.0058000227436423,
+        2.1452000364661217,
+        1.6285000601783395,
+        1.769999973475933,
+        1.6787999775260687
+      ],
+      "rss_baseline_mb": 304.68359375,
+      "peak_rss_absolute_mb": 304.703125,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "AMD3702",
+      "total_scans": 512,
+      "visited_scans": 4,
+      "selected_scans": 0,
+      "inspection_ratio": 0.0078125,
+      "selection_ratio": 0.0,
+      "scan_reduction_percent": 99.21875,
+      "total_inference_ms": 18.279800075106323,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.4539000112563372,
+        "nav_ms": 18.849399988539517,
+        "q_forward_ms": 10.820099269039929,
+        "clf_ms": 0.0
+      },
+      "all_runs_ms": [
+        20.313400076702237,
+        18.111900077201426,
+        19.15860001463443,
+        18.279800075106323,
+        16.374200000427663
+      ],
+      "rss_baseline_mb": 304.703125,
+      "peak_rss_absolute_mb": 304.72265625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "truncated",
+      "n_decisions": 64
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "DME0601",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.6952999867498875,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.9880999568849802,
+        "nav_ms": 1.0010000551119447,
+        "q_forward_ms": 0.4314999096095562,
+        "clf_ms": 0.13109995052218437
+      },
+      "all_runs_ms": [
+        2.1294000325724483,
+        1.7766000237315893,
+        1.5697999624535441,
+        1.6952999867498875,
+        1.626300043426454
+      ],
+      "rss_baseline_mb": 304.70703125,
+      "peak_rss_absolute_mb": 304.7265625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "DME0702",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.560600008815527,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7411000551655889,
+        "nav_ms": 0.718100112862885,
+        "q_forward_ms": 0.3310000756755471,
+        "clf_ms": 0.09570003021508455
+      },
+      "all_runs_ms": [
+        1.560600008815527,
+        1.6211000038310885,
+        1.5101999742910266,
+        1.5261999797075987,
+        1.728600007481873
+      ],
+      "rss_baseline_mb": 304.70703125,
+      "peak_rss_absolute_mb": 304.7265625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "DME1001",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 2.79880000744015,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 0.7500998908653855,
+        "nav_ms": 0.7061000214889646,
+        "q_forward_ms": 0.3155000740662217,
+        "clf_ms": 0.09570003021508455
+      },
+      "all_runs_ms": [
+        1.5577999874949455,
+        1.6435000579804182,
+        2.809199970215559,
+        3.270199988037348,
+        2.79880000744015
+      ],
+      "rss_baseline_mb": 304.70703125,
+      "peak_rss_absolute_mb": 304.7265625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "DME1401",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 2.9624999733641744,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.4686000067740679,
+        "nav_ms": 1.5232000732794404,
+        "q_forward_ms": 0.6035000551491976,
+        "clf_ms": 0.20679994486272335
+      },
+      "all_runs_ms": [
+        3.209100104868412,
+        3.030700027011335,
+        2.876900020055473,
+        2.9624999733641744,
+        2.583499997854233
+      ],
+      "rss_baseline_mb": 304.70703125,
+      "peak_rss_absolute_mb": 304.7265625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "DME2501",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 3.0252999858930707,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.5573999844491482,
+        "nav_ms": 1.567699946463108,
+        "q_forward_ms": 0.6155000301077962,
+        "clf_ms": 0.2297000028192997
+      },
+      "all_runs_ms": [
+        3.367300028912723,
+        3.0252999858930707,
+        2.971299923956394,
+        2.9497999930754304,
+        3.2102999975904822
+      ],
+      "rss_baseline_mb": 304.70703125,
+      "peak_rss_absolute_mb": 304.7265625,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    },
+    {
+      "method": "drl_C4-S3",
+      "volume_id": "DME3201",
+      "total_scans": 512,
+      "visited_scans": 1,
+      "selected_scans": 1,
+      "inspection_ratio": 0.001953125,
+      "selection_ratio": 0.001953125,
+      "scan_reduction_percent": 99.8046875,
+      "total_inference_ms": 1.907799975015223,
+      "peak_rss_mb": 0.01953125,
+      "peak_gpu_mb": null,
+      "segments": {
+        "load_ms": 1.092999940738082,
+        "nav_ms": 0.798800028860569,
+        "q_forward_ms": 0.3738000523298979,
+        "clf_ms": 0.09829993359744549
+      },
+      "all_runs_ms": [
+        1.9989999709650874,
+        1.7822999507188797,
+        1.9699999829754233,
+        1.907799975015223,
+        1.8982000183314085
+      ],
+      "rss_baseline_mb": 304.7109375,
+      "peak_rss_absolute_mb": 304.73046875,
+      "peak_rss_delta_mb": 0.01953125,
+      "termination_type": "stop",
+      "n_decisions": 1
+    }
+  ],
+  "notes": [
+    "visited_scans: unique visited B-scans (=N for full_volume, =K for the index baselines); selected_scans: unique SELECTed B-scans. For index baselines the inspected set IS the evidence set, so visited == selected.",
+    "DRL episodes are deterministic: fixed reset seed 4502 and start_pos = N//2 for every run of every volume (the \u00a714A controlled middle stratum), so repeats only stabilize timing.",
+    "A DRL episode truncating with zero selections contributes no classifier cost (the empty pooled vector is never classified); affected representative runs: 4.",
+    "All DRL runs share one long-lived environment instance; the one-time env construction (val.csv read) is process-level cost and excluded from every per-volume pass (latency_eval.py attributes it per run instead \u2014 the totals differ by that constant)."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "purpose": "sealed protocol section 7 timing pilot; pilot policy DISCARDED, never evaluated for quality",
+  "config": "M2_mask_state",
+  "config_path": "configs\\m2_mask_state.json",
+  "fold": 0,
+  "seed": 0,
+  "git_head": "8930d82306c2de8dc1a295471dfa70d74487b698",
+  "started_utc": "2026-10-27T03:05:55.039379+00:00",
+  "train": {
+    "n_episodes": 200,
+    "total_wall_sec": 8.79889709991403,
+    "mean_sec_per_episode": 0.04399448549957015,
+    "p95_sec_per_episode": 0.11165698505938051,
+    "std_sec_per_episode": 0.03352712593847027,
+    "min_sec_per_episode": 0.006419700104743242,
+    "max_sec_per_episode": 0.16380660003051162,
+    "episodes_per_hour": 81828.43733983829,
+    "phase_wall_sec_incl_overhead": 8.80507929995656
+  },
+  "eval_rollout": {
+    "n_episodes": 100,
+    "total_wall_sec": 4.600813500117511,
+    "mean_sec_per_episode": 0.04600813500117511,
+    "p95_sec_per_episode": 0.06447521505178884,
+    "std_sec_per_episode": 0.014243538566512786,
+    "min_sec_per_episode": 0.00856189988553524,
+    "max_sec_per_episode": 0.1334794000722468,
+    "episodes_per_hour": 78247.03174575651,
+    "split": "fold0_val (held-out)",
+    "n_volumes": 16,
+    "mode": "greedy eps=0, no learning, deterministic volume cycle"
+  },
+  "peak_rss_bytes": 349057024,
+  "peak_rss_gib": 0.3250846862792969,
+  "machine": {
+    "logical_cpus": 16,
+    "physical_cpus": 8,
+    "total_ram_gib": 63.116119384765625
+  }
+}

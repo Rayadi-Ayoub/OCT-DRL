@@ -1,0 +1,78 @@
+{
+  "checkpoint": "checkpoints\\v2\\classifier.pt",
+  "checkpoint_md5": "9fd5392341f14204cb4a7b10e7047af9",
+  "seed": 20261024,
+  "git_head": "c80cbe729bb13366b513aa4331ace3d79dae30a2",
+  "config": {
+    "data": "data\\processed",
+    "splits": "data\\splits\\v2",
+    "epochs": "5",
+    "lr": "0.0001",
+    "batch": "2",
+    "device": "cpu",
+    "checkpoint": "checkpoints\\v2\\classifier.pt",
+    "max_slices": "64",
+    "seed": "20261024"
+  },
+  "best_val_acc": 0.6666666666666666,
+  "best_val_auc": 0.9330357142857143,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.4439108958611122,
+      "train_acc": 0.46923076923076923,
+      "val_acc": 0.5333333333333333,
+      "val_auc": 0.8169642857142857
+    },
+    {
+      "epoch": 2,
+      "loss": 1.335474899181953,
+      "train_acc": 0.5538461538461539,
+      "val_acc": 0.5333333333333333,
+      "val_auc": 0.8392857142857143
+    },
+    {
+      "epoch": 3,
+      "loss": 1.201830485004645,
+      "train_acc": 0.6461538461538462,
+      "val_acc": 0.6666666666666666,
+      "val_auc": 0.8794642857142857
+    },
+    {
+      "epoch": 4,
+      "loss": 1.0182152121331176,
+      "train_acc": 0.7384615384615385,
+      "val_acc": 0.5333333333333333,
+      "val_auc": 0.8035714285714286
+    },
+    {
+      "epoch": 5,
+      "loss": 0.7269454230885737,
+      "train_acc": 0.8846153846153846,
+      "val_acc": 0.6666666666666666,
+      "val_auc": 0.9330357142857143
+    }
+  ],
+  "v1_leaky_reference": {
+    "val_acc": 0.9655,
+    "val_auc": 1.0,
+    "note": "V1 patient-leaky split; NOT comparable as evidence, shown for context only"
+  },
+  "embeddings": {
+    "dir": "data\\embeddings_v2",
+    "counts": {
+      "train": 65,
+      "val": 18,
+      "test": 21
+    },
+    "total_files": 104,
+    "determinism_spot_check": {
+      "volume": "AMD0201",
+      "max_abs_diff": 0.0,
+      "threshold": 0.0001
+    }
+  },
+  "problems": [],
+  "status": "PASS",
+  "note": "No metric computed on V2 test volumes; test embeddings are features for the sealed final evaluation only."
+}

@@ -1,0 +1,105 @@
+{
+  "criterion": "pre-registration section 5 (gate-aware): (i) discard kappa points with mean screen-fold validation truncation > 0.25; (ii) among the rest, highest mean held-out validation reward; (iii) ties -> lower premature-STOP rate -> smaller kappa. If none passes (i): screen-failed, no final matrix, fallback to M1 (section 7).",
+  "trunc_gate": 0.25,
+  "table": [
+    {
+      "kappa": 0.1,
+      "token": "m4_kappa_k0.1",
+      "mean_val_reward": 10.097348382856836,
+      "mean_trunc_rate": 0.71875,
+      "mean_premature_stop_rate": 0.0,
+      "folds": [
+        0,
+        1
+      ],
+      "per_fold": [
+        {
+          "fold": 0,
+          "best_val_reward": 11.737926706207585,
+          "best_val_episode": 3000,
+          "trunc_rate": 0.4375,
+          "premature_stop_rate": 0.0
+        },
+        {
+          "fold": 1,
+          "best_val_reward": 8.456770059506088,
+          "best_val_episode": 1800,
+          "trunc_rate": 1.0,
+          "premature_stop_rate": 0.0
+        }
+      ]
+    },
+    {
+      "kappa": 0.3,
+      "token": "m4_kappa_k0.3",
+      "mean_val_reward": 2.1191573131613723,
+      "mean_trunc_rate": 1.0,
+      "mean_premature_stop_rate": 0.0,
+      "folds": [
+        0,
+        1
+      ],
+      "per_fold": [
+        {
+          "fold": 0,
+          "best_val_reward": 4.8269903322327306,
+          "best_val_episode": 200,
+          "trunc_rate": 1.0,
+          "premature_stop_rate": 0.0
+        },
+        {
+          "fold": 1,
+          "best_val_reward": -0.5886757059099862,
+          "best_val_episode": 2200,
+          "trunc_rate": 1.0,
+          "premature_stop_rate": 0.0
+        }
+      ]
+    },
+    {
+      "kappa": 1.0,
+      "token": "m4_kappa_k1",
+      "mean_val_reward": -8.908189153320507,
+      "mean_trunc_rate": 0.6875,
+      "mean_premature_stop_rate": 0.1875,
+      "folds": [
+        0,
+        1
+      ],
+      "per_fold": [
+        {
+          "fold": 0,
+          "best_val_reward": -7.478541929437126,
+          "best_val_episode": 3000,
+          "trunc_rate": 0.375,
+          "premature_stop_rate": 0.375
+        },
+        {
+          "fold": 1,
+          "best_val_reward": -10.337836377203887,
+          "best_val_episode": 300,
+          "trunc_rate": 1.0,
+          "premature_stop_rate": 0.0
+        }
+      ]
+    }
+  ],
+  "discarded_by_gate_i": [
+    {
+      "kappa": 0.1,
+      "mean_trunc_rate": 0.71875
+    },
+    {
+      "kappa": 0.3,
+      "mean_trunc_rate": 1.0
+    },
+    {
+      "kappa": 1.0,
+      "mean_trunc_rate": 0.6875
+    }
+  ],
+  "selected_utc": "2026-10-29T01:22:48.591810+00:00",
+  "status": "screen_failed",
+  "selected": null,
+  "fallback": "M1 (only Phase-1 arm passing all five gates), per pre-registration section 7"
+}

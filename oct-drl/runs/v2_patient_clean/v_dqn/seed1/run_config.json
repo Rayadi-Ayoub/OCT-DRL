@@ -1,0 +1,67 @@
+{
+  "reward_version": "v3",
+  "config_name": "v_dqn",
+  "config_source": "experiments\\v2_patient_clean\\configs\\v_dqn.json",
+  "config": {
+    "env": {
+      "w_clinical": 1.0,
+      "w_lesion": 5.0,
+      "beta": 0.05,
+      "step_cost": 0.01,
+      "revisit_pen": 0.05,
+      "w_term_q": 1.0,
+      "kappa": 0.03,
+      "trunc_pen": 2.0,
+      "invalid_pen": 0.05
+    },
+    "agent": {
+      "gamma": 0.99,
+      "double": false,
+      "dueling": false
+    },
+    "max_steps": 64,
+    "evidence_noise": 0.0
+  },
+  "reward_coefficients": {
+    "w_clinical": 1.0,
+    "w_lesion": 5.0,
+    "beta": 0.05,
+    "step_cost": 0.01,
+    "revisit_pen": 0.05,
+    "w_term_q": 1.0,
+    "kappa": 0.03,
+    "trunc_pen": 2.0,
+    "invalid_pen": 0.05
+  },
+  "episodes": 5000,
+  "eval_cadence": 250,
+  "mode": "full",
+  "seed": 1,
+  "val_seed": 0,
+  "val_restarts": 3,
+  "validate": true,
+  "train_split": "data\\splits\\v2\\train.csv",
+  "val_split": "data\\splits\\v2\\val.csv",
+  "emb_dir": "data\\embeddings_v2",
+  "classifier": "checkpoints\\v2\\classifier.pt",
+  "classifier_md5": "9fd5392341f14204cb4a7b10e7047af9",
+  "device": "cpu",
+  "run_dir": "C:\\Users\\you\\Desktop\\Drlkimi\\workspace\\workspace\\oct-drl\\runs\\v2_patient_clean\\v_dqn\\seed1",
+  "dqn": {
+    "lr": 0.0001,
+    "batch": 64,
+    "buffer": 50000,
+    "target_sync": 500,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay": 0.9995,
+    "gamma": 0.99
+  },
+  "action_masking": {
+    "epsilon_greedy": true,
+    "greedy": true,
+    "double_dqn_target_online_argmax": true
+  },
+  "replay_done_semantics": "terminated_only",
+  "git_hash": "c80cbe729bb13366b513aa4331ace3d79dae30a2"
+}

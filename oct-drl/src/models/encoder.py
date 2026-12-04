@@ -1,0 +1,47 @@
+"""ResNet18 B-scan encoder. Each B-scan -> 512-d embedding.
+
+Weights: ImageNet pretrained. Set freeze=True before RL so the visual
+system stays fixed while the agent learns (spec section 16).
+"""
+
+import torch
+import torch.nn as nn
+from torchvision import models
+
+
+class BScanEncoder(nn.Module):
+    def __init__(self, pretrained: bool = True, freeze: bool = False):
+        super().__init__()
+        weights = models.ResNet18_Weights.IMAGENET1K_V1 if pretrained else None
+        net = models.resnet18(weights=weights)
+        # average ImageNet RGB conv1 weights into a single OCT channel
+        w = net.conv1.weight.data.clone().mean(dim=1, keepdim=True)
+        net.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3, bias=False)
+        with torch.no_grad():
+            net.conv1.weight.copy_(w)
+        self.features = nn.Sequential(*list(net.children())[:-1])  # -> (B,512,1,1)
+        self.out_dim = 512
+        if freeze:
+            for p in self.features.parameters():
+                p.requires_grad_(False)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """x: (B,1,H,W) -> (B,512)"""
+        return self.features(x).flatten(1)
+
+
+def encode_volume(encoder: nn.Module, imgs: torch.Tensor,
+                  batch_size: int = 64, device: str = "cpu",
+                  grad: bool = False) -> torch.Tensor:
+    """imgs: (512,1,H,W) -> embeddings (512,512), done in batches.
+
+    grad=False: inference (no_grad). grad=True: gradients flow (training).
+    """
+    encoder.eval()  # ALWAYS eval mode: BN uses running stats so training
+    # embeddings match inference embeddings; grads still flow to weights.
+    ctx = torch.enable_grad() if grad else torch.no_grad()
+    outs = []
+    with ctx:
+        for i in range(0, len(imgs), batch_size):
+            outs.append(encoder(imgs[i:i + batch_size].to(device)).cpu())
+    return torch.cat(outs)

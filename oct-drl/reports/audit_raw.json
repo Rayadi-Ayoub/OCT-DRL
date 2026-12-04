@@ -1,0 +1,9221 @@
+{
+  "case_01_reset_STOP": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: STOP",
+      "reward": -1.0,
+      "t": 0,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -1.0
+    },
+    {
+      "event": "termination",
+      "reason": "STOP (terminated)"
+    }
+  ],
+  "case_02_reset_SELECT_STOP": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: SELECT",
+      "reward": -0.5431,
+      "t": 1,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [
+        256
+      ],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "classifier logits": [
+        0.095,
+        -0.2318
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.581,
+        0.419
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.5431
+    },
+    {
+      "event": "step 2: STOP",
+      "reward": 0.9844,
+      "t": 1,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [
+        256
+      ],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "classifier logits": [
+        0.095,
+        -0.2318
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.581,
+        0.419
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": 0.4413
+    },
+    {
+      "event": "termination",
+      "reason": "STOP (terminated)"
+    }
+  ],
+  "case_03_reset_MOVE_STOP": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: MOVE 1",
+      "reward": -0.01,
+      "t": 1,
+      "pos": 257,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257
+      ],
+      "visited unique": [
+        256,
+        257
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.01
+    },
+    {
+      "event": "step 2: STOP",
+      "reward": -1.0,
+      "t": 1,
+      "pos": 257,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257
+      ],
+      "visited unique": [
+        256,
+        257
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -1.01
+    },
+    {
+      "event": "termination",
+      "reason": "STOP (terminated)"
+    }
+  ],
+  "case_04_reset_MOVE_SELECT_STOP": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: MOVE 1",
+      "reward": -0.01,
+      "t": 1,
+      "pos": 257,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257
+      ],
+      "visited unique": [
+        256,
+        257
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.01
+    },
+    {
+      "event": "step 2: SELECT",
+      "reward": -0.6423,
+      "t": 2,
+      "pos": 257,
+      "n_slices": 512,
+      "selected": [
+        257
+      ],
+      "visited_positions (chronological)": [
+        256,
+        257
+      ],
+      "visited unique": [
+        256,
+        257
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.214483261108398,
+        "min": 0.0,
+        "max": 3.7371110916137695,
+        "n_nonzero": 448
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.214483261108398,
+        "min": 0.0,
+        "max": 3.7371110916137695,
+        "n_nonzero": 448
+      },
+      "classifier logits": [
+        0.0165,
+        -0.088
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.5261,
+        0.4739
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.6523
+    },
+    {
+      "event": "step 3: STOP",
+      "reward": 0.9844,
+      "t": 2,
+      "pos": 257,
+      "n_slices": 512,
+      "selected": [
+        257
+      ],
+      "visited_positions (chronological)": [
+        256,
+        257
+      ],
+      "visited unique": [
+        256,
+        257
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.214483261108398,
+        "min": 0.0,
+        "max": 3.7371110916137695,
+        "n_nonzero": 448
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.214483261108398,
+        "min": 0.0,
+        "max": 3.7371110916137695,
+        "n_nonzero": 448
+      },
+      "classifier logits": [
+        0.0165,
+        -0.088
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.5261,
+        0.4739
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": 0.3321
+    },
+    {
+      "event": "termination",
+      "reason": "STOP (terminated)"
+    }
+  ],
+  "case_05_reset_SELECT_SELECT_STOP": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: SELECT",
+      "reward": -0.5431,
+      "t": 1,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [
+        256
+      ],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "classifier logits": [
+        0.095,
+        -0.2318
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.581,
+        0.419
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.5431
+    },
+    {
+      "event": "step 2: SELECT",
+      "reward": -0.05,
+      "t": 2,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [
+        256
+      ],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "classifier logits": [
+        0.095,
+        -0.2318
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.581,
+        0.419
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.5931
+    },
+    {
+      "event": "step 3: STOP",
+      "reward": 0.9844,
+      "t": 2,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [
+        256
+      ],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "classifier logits": [
+        0.095,
+        -0.2318
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.581,
+        0.419
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": 0.3913
+    },
+    {
+      "event": "termination",
+      "reason": "STOP (terminated)"
+    }
+  ],
+  "case_06_repeated_SELECT_same_slice": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: SELECT",
+      "reward": -0.5431,
+      "t": 1,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [
+        256
+      ],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "classifier logits": [
+        0.095,
+        -0.2318
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.581,
+        0.419
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.5431
+    },
+    {
+      "event": "step 2: SELECT",
+      "reward": -0.05,
+      "t": 2,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [
+        256
+      ],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "classifier logits": [
+        0.095,
+        -0.2318
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.581,
+        0.419
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.5931
+    },
+    {
+      "event": "step 3: SELECT",
+      "reward": -0.05,
+      "t": 3,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [
+        256
+      ],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "classifier logits": [
+        0.095,
+        -0.2318
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.581,
+        0.419
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.6431
+    },
+    {
+      "event": "termination",
+      "reason": "script ended without termination"
+    }
+  ],
+  "case_07_left_boundary": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 5,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: MOVE -32",
+      "reward": -0.01,
+      "t": 1,
+      "pos": 0,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        0
+      ],
+      "visited unique": [
+        0,
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.01
+    },
+    {
+      "event": "step 2: MOVE -1",
+      "reward": -0.06,
+      "t": 2,
+      "pos": 0,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        0,
+        0
+      ],
+      "visited unique": [
+        0,
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.07
+    },
+    {
+      "event": "step 3: MOVE -1",
+      "reward": -0.06,
+      "t": 3,
+      "pos": 0,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        0,
+        0,
+        0
+      ],
+      "visited unique": [
+        0,
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.13
+    },
+    {
+      "event": "termination",
+      "reason": "script ended without termination"
+    }
+  ],
+  "case_08_right_boundary": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 507,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: MOVE 32",
+      "reward": -0.01,
+      "t": 1,
+      "pos": 511,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        511
+      ],
+      "visited unique": [
+        256,
+        511
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.01
+    },
+    {
+      "event": "step 2: MOVE 1",
+      "reward": -0.06,
+      "t": 2,
+      "pos": 511,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        511,
+        511
+      ],
+      "visited unique": [
+        256,
+        511
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.07
+    },
+    {
+      "event": "step 3: MOVE 1",
+      "reward": -0.06,
+      "t": 3,
+      "pos": 511,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        511,
+        511,
+        511
+      ],
+      "visited unique": [
+        256,
+        511
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.13
+    },
+    {
+      "event": "termination",
+      "reason": "script ended without termination"
+    }
+  ],
+  "case_09_max_episode": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: MOVE 1",
+      "reward": -0.01,
+      "t": 1,
+      "pos": 257,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257
+      ],
+      "visited unique": [
+        256,
+        257
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.01
+    },
+    {
+      "event": "step 2: MOVE 1",
+      "reward": -0.01,
+      "t": 2,
+      "pos": 258,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258
+      ],
+      "visited unique": [
+        256,
+        257,
+        258
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.02
+    },
+    {
+      "event": "step 3: MOVE 1",
+      "reward": -0.01,
+      "t": 3,
+      "pos": 259,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.03
+    },
+    {
+      "event": "step 4: MOVE 1",
+      "reward": -0.01,
+      "t": 4,
+      "pos": 260,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.04
+    },
+    {
+      "event": "step 5: MOVE 1",
+      "reward": -0.01,
+      "t": 5,
+      "pos": 261,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.05
+    },
+    {
+      "event": "step 6: MOVE 1",
+      "reward": -0.01,
+      "t": 6,
+      "pos": 262,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.06
+    },
+    {
+      "event": "step 7: MOVE 1",
+      "reward": -0.01,
+      "t": 7,
+      "pos": 263,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.07
+    },
+    {
+      "event": "step 8: MOVE 1",
+      "reward": -0.01,
+      "t": 8,
+      "pos": 264,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.08
+    },
+    {
+      "event": "step 9: MOVE 1",
+      "reward": -0.01,
+      "t": 9,
+      "pos": 265,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.09
+    },
+    {
+      "event": "step 10: MOVE 1",
+      "reward": -0.01,
+      "t": 10,
+      "pos": 266,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.1
+    },
+    {
+      "event": "step 11: MOVE 1",
+      "reward": -0.01,
+      "t": 11,
+      "pos": 267,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.11
+    },
+    {
+      "event": "step 12: MOVE 1",
+      "reward": -0.01,
+      "t": 12,
+      "pos": 268,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.12
+    },
+    {
+      "event": "step 13: MOVE 1",
+      "reward": -0.01,
+      "t": 13,
+      "pos": 269,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.13
+    },
+    {
+      "event": "step 14: MOVE 1",
+      "reward": -0.01,
+      "t": 14,
+      "pos": 270,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.14
+    },
+    {
+      "event": "step 15: MOVE 1",
+      "reward": -0.01,
+      "t": 15,
+      "pos": 271,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.15
+    },
+    {
+      "event": "step 16: MOVE 1",
+      "reward": -0.01,
+      "t": 16,
+      "pos": 272,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.16
+    },
+    {
+      "event": "step 17: MOVE 1",
+      "reward": -0.01,
+      "t": 17,
+      "pos": 273,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.17
+    },
+    {
+      "event": "step 18: MOVE 1",
+      "reward": -0.01,
+      "t": 18,
+      "pos": 274,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.18
+    },
+    {
+      "event": "step 19: MOVE 1",
+      "reward": -0.01,
+      "t": 19,
+      "pos": 275,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.19
+    },
+    {
+      "event": "step 20: MOVE 1",
+      "reward": -0.01,
+      "t": 20,
+      "pos": 276,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.2
+    },
+    {
+      "event": "step 21: MOVE 1",
+      "reward": -0.01,
+      "t": 21,
+      "pos": 277,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.21
+    },
+    {
+      "event": "step 22: MOVE 1",
+      "reward": -0.01,
+      "t": 22,
+      "pos": 278,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.22
+    },
+    {
+      "event": "step 23: MOVE 1",
+      "reward": -0.01,
+      "t": 23,
+      "pos": 279,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.23
+    },
+    {
+      "event": "step 24: MOVE 1",
+      "reward": -0.01,
+      "t": 24,
+      "pos": 280,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.24
+    },
+    {
+      "event": "step 25: MOVE 1",
+      "reward": -0.01,
+      "t": 25,
+      "pos": 281,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.25
+    },
+    {
+      "event": "step 26: MOVE 1",
+      "reward": -0.01,
+      "t": 26,
+      "pos": 282,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.26
+    },
+    {
+      "event": "step 27: MOVE 1",
+      "reward": -0.01,
+      "t": 27,
+      "pos": 283,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.27
+    },
+    {
+      "event": "step 28: MOVE 1",
+      "reward": -0.01,
+      "t": 28,
+      "pos": 284,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.28
+    },
+    {
+      "event": "step 29: MOVE 1",
+      "reward": -0.01,
+      "t": 29,
+      "pos": 285,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.29
+    },
+    {
+      "event": "step 30: MOVE 1",
+      "reward": -0.01,
+      "t": 30,
+      "pos": 286,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.3
+    },
+    {
+      "event": "step 31: MOVE 1",
+      "reward": -0.01,
+      "t": 31,
+      "pos": 287,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.31
+    },
+    {
+      "event": "step 32: MOVE 1",
+      "reward": -0.01,
+      "t": 32,
+      "pos": 288,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.32
+    },
+    {
+      "event": "step 33: MOVE 1",
+      "reward": -0.01,
+      "t": 33,
+      "pos": 289,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.33
+    },
+    {
+      "event": "step 34: MOVE 1",
+      "reward": -0.01,
+      "t": 34,
+      "pos": 290,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.34
+    },
+    {
+      "event": "step 35: MOVE 1",
+      "reward": -0.01,
+      "t": 35,
+      "pos": 291,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.35
+    },
+    {
+      "event": "step 36: MOVE 1",
+      "reward": -0.01,
+      "t": 36,
+      "pos": 292,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.36
+    },
+    {
+      "event": "step 37: MOVE 1",
+      "reward": -0.01,
+      "t": 37,
+      "pos": 293,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.37
+    },
+    {
+      "event": "step 38: MOVE 1",
+      "reward": -0.01,
+      "t": 38,
+      "pos": 294,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.38
+    },
+    {
+      "event": "step 39: MOVE 1",
+      "reward": -0.01,
+      "t": 39,
+      "pos": 295,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.39
+    },
+    {
+      "event": "step 40: MOVE 1",
+      "reward": -0.01,
+      "t": 40,
+      "pos": 296,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.4
+    },
+    {
+      "event": "step 41: MOVE 1",
+      "reward": -0.01,
+      "t": 41,
+      "pos": 297,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.41
+    },
+    {
+      "event": "step 42: MOVE 1",
+      "reward": -0.01,
+      "t": 42,
+      "pos": 298,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.42
+    },
+    {
+      "event": "step 43: MOVE 1",
+      "reward": -0.01,
+      "t": 43,
+      "pos": 299,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.43
+    },
+    {
+      "event": "step 44: MOVE 1",
+      "reward": -0.01,
+      "t": 44,
+      "pos": 300,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.44
+    },
+    {
+      "event": "step 45: MOVE 1",
+      "reward": -0.01,
+      "t": 45,
+      "pos": 301,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.45
+    },
+    {
+      "event": "step 46: MOVE 1",
+      "reward": -0.01,
+      "t": 46,
+      "pos": 302,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.46
+    },
+    {
+      "event": "step 47: MOVE 1",
+      "reward": -0.01,
+      "t": 47,
+      "pos": 303,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.47
+    },
+    {
+      "event": "step 48: MOVE 1",
+      "reward": -0.01,
+      "t": 48,
+      "pos": 304,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.48
+    },
+    {
+      "event": "step 49: MOVE 1",
+      "reward": -0.01,
+      "t": 49,
+      "pos": 305,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.49
+    },
+    {
+      "event": "step 50: MOVE 1",
+      "reward": -0.01,
+      "t": 50,
+      "pos": 306,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.5
+    },
+    {
+      "event": "step 51: MOVE 1",
+      "reward": -0.01,
+      "t": 51,
+      "pos": 307,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.51
+    },
+    {
+      "event": "step 52: MOVE 1",
+      "reward": -0.01,
+      "t": 52,
+      "pos": 308,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.52
+    },
+    {
+      "event": "step 53: MOVE 1",
+      "reward": -0.01,
+      "t": 53,
+      "pos": 309,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.53
+    },
+    {
+      "event": "step 54: MOVE 1",
+      "reward": -0.01,
+      "t": 54,
+      "pos": 310,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.54
+    },
+    {
+      "event": "step 55: MOVE 1",
+      "reward": -0.01,
+      "t": 55,
+      "pos": 311,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.55
+    },
+    {
+      "event": "step 56: MOVE 1",
+      "reward": -0.01,
+      "t": 56,
+      "pos": 312,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.56
+    },
+    {
+      "event": "step 57: MOVE 1",
+      "reward": -0.01,
+      "t": 57,
+      "pos": 313,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.57
+    },
+    {
+      "event": "step 58: MOVE 1",
+      "reward": -0.01,
+      "t": 58,
+      "pos": 314,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.58
+    },
+    {
+      "event": "step 59: MOVE 1",
+      "reward": -0.01,
+      "t": 59,
+      "pos": 315,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.59
+    },
+    {
+      "event": "step 60: MOVE 1",
+      "reward": -0.01,
+      "t": 60,
+      "pos": 316,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.6
+    },
+    {
+      "event": "step 61: MOVE 1",
+      "reward": -0.01,
+      "t": 61,
+      "pos": 317,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.61
+    },
+    {
+      "event": "step 62: MOVE 1",
+      "reward": -0.01,
+      "t": 62,
+      "pos": 318,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.62
+    },
+    {
+      "event": "step 63: MOVE 1",
+      "reward": -0.01,
+      "t": 63,
+      "pos": 319,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.63
+    },
+    {
+      "event": "step 64: MOVE 1",
+      "reward": -0.01,
+      "t": 64,
+      "pos": 320,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320
+      ],
+      "visited unique": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.64
+    },
+    {
+      "event": "termination",
+      "reason": "max_steps (truncated)"
+    }
+  ],
+  "case_10_STOP_empty_selection": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: STOP",
+      "reward": -1.0,
+      "t": 0,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -1.0
+    },
+    {
+      "event": "termination",
+      "reason": "STOP (terminated)"
+    }
+  ],
+  "case_11_STOP_after_one": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: SELECT",
+      "reward": -0.5431,
+      "t": 1,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [
+        256
+      ],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "classifier logits": [
+        0.095,
+        -0.2318
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.581,
+        0.419
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.5431
+    },
+    {
+      "event": "step 2: STOP",
+      "reward": 0.9844,
+      "t": 1,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [
+        256
+      ],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 10.072052001953125,
+        "min": 0.0,
+        "max": 3.8317341804504395,
+        "n_nonzero": 457
+      },
+      "classifier logits": [
+        0.095,
+        -0.2318
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.581,
+        0.419
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": 0.4413
+    },
+    {
+      "event": "termination",
+      "reason": "STOP (terminated)"
+    }
+  ],
+  "case_12_STOP_after_many": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 256,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256
+      ],
+      "visited unique": [
+        256
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: MOVE 1",
+      "reward": -0.01,
+      "t": 1,
+      "pos": 257,
+      "n_slices": 512,
+      "selected": [],
+      "visited_positions (chronological)": [
+        256,
+        257
+      ],
+      "visited unique": [
+        256,
+        257
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 0,
+      "prediction correct": false,
+      "episode_reward": -0.01
+    },
+    {
+      "event": "step 2: SELECT",
+      "reward": -0.6423,
+      "t": 2,
+      "pos": 257,
+      "n_slices": 512,
+      "selected": [
+        257
+      ],
+      "visited_positions (chronological)": [
+        256,
+        257
+      ],
+      "visited unique": [
+        256,
+        257
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.214483261108398,
+        "min": 0.0,
+        "max": 3.7371110916137695,
+        "n_nonzero": 448
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.214483261108398,
+        "min": 0.0,
+        "max": 3.7371110916137695,
+        "n_nonzero": 448
+      },
+      "classifier logits": [
+        0.0165,
+        -0.088
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.5261,
+        0.4739
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.6523
+    },
+    {
+      "event": "step 3: MOVE 8",
+      "reward": -0.01,
+      "t": 3,
+      "pos": 265,
+      "n_slices": 512,
+      "selected": [
+        257
+      ],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        265
+      ],
+      "visited unique": [
+        256,
+        257,
+        265
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.214483261108398,
+        "min": 0.0,
+        "max": 3.7371110916137695,
+        "n_nonzero": 448
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.214483261108398,
+        "min": 0.0,
+        "max": 3.7371110916137695,
+        "n_nonzero": 448
+      },
+      "classifier logits": [
+        0.0165,
+        -0.088
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.5261,
+        0.4739
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.6623
+    },
+    {
+      "event": "step 4: SELECT",
+      "reward": 0.0286,
+      "t": 4,
+      "pos": 265,
+      "n_slices": 512,
+      "selected": [
+        257,
+        265
+      ],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        265
+      ],
+      "visited unique": [
+        256,
+        257,
+        265
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.552658081054688,
+        "min": 0.0,
+        "max": 3.8053503036499023,
+        "n_nonzero": 462
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.552658081054688,
+        "min": 0.0,
+        "max": 3.8053503036499023,
+        "n_nonzero": 462
+      },
+      "classifier logits": [
+        0.0373,
+        -0.1286
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.5414,
+        0.4586
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.6336
+    },
+    {
+      "event": "step 5: MOVE -1",
+      "reward": -0.01,
+      "t": 5,
+      "pos": 264,
+      "n_slices": 512,
+      "selected": [
+        257,
+        265
+      ],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        265,
+        264
+      ],
+      "visited unique": [
+        256,
+        257,
+        264,
+        265
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.552658081054688,
+        "min": 0.0,
+        "max": 3.8053503036499023,
+        "n_nonzero": 462
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.552658081054688,
+        "min": 0.0,
+        "max": 3.8053503036499023,
+        "n_nonzero": 462
+      },
+      "classifier logits": [
+        0.0373,
+        -0.1286
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.5414,
+        0.4586
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.6436
+    },
+    {
+      "event": "step 6: SELECT",
+      "reward": 0.0246,
+      "t": 6,
+      "pos": 264,
+      "n_slices": 512,
+      "selected": [
+        257,
+        265,
+        264
+      ],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        265,
+        264
+      ],
+      "visited unique": [
+        256,
+        257,
+        264,
+        265
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.791325569152832,
+        "min": 0.0,
+        "max": 3.8308441638946533,
+        "n_nonzero": 463
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.791325569152832,
+        "min": 0.0,
+        "max": 3.8308441638946533,
+        "n_nonzero": 463
+      },
+      "classifier logits": [
+        0.0594,
+        -0.1609
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.5549,
+        0.4451
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": -0.619
+    },
+    {
+      "event": "step 7: STOP",
+      "reward": 0.9531,
+      "t": 6,
+      "pos": 264,
+      "n_slices": 512,
+      "selected": [
+        257,
+        265,
+        264
+      ],
+      "visited_positions (chronological)": [
+        256,
+        257,
+        265,
+        264
+      ],
+      "visited unique": [
+        256,
+        257,
+        264,
+        265
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.791325569152832,
+        "min": 0.0,
+        "max": 3.8308441638946533,
+        "n_nonzero": 463
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 9.791325569152832,
+        "min": 0.0,
+        "max": 3.8308441638946533,
+        "n_nonzero": 463
+      },
+      "classifier logits": [
+        0.0594,
+        -0.1609
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.5549,
+        0.4451
+      ],
+      "predicted class": 0,
+      "true label": 0,
+      "prediction correct": true,
+      "episode_reward": 0.3341
+    },
+    {
+      "event": "termination",
+      "reason": "STOP (terminated)"
+    }
+  ],
+  "case_01b_reset_STOP_DME_volume": [
+    {
+      "event": "reset",
+      "t": 0,
+      "pos": 175,
+      "n_slices": 350,
+      "selected": [],
+      "visited_positions (chronological)": [
+        175
+      ],
+      "visited unique": [
+        175
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 1,
+      "prediction correct": true,
+      "episode_reward": 0.0
+    },
+    {
+      "event": "step 1: STOP",
+      "reward": 1.0,
+      "t": 0,
+      "pos": 175,
+      "n_slices": 350,
+      "selected": [],
+      "visited_positions (chronological)": [
+        175
+      ],
+      "visited unique": [
+        175
+      ],
+      "g (pooled selected)": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "probe_feats": {
+        "shape": [
+          512
+        ],
+        "l2_norm": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_nonzero": 0
+      },
+      "classifier logits": [
+        -0.0619,
+        0.0854
+      ],
+      "classifier P(AMD),P(DME)": [
+        0.4632,
+        0.5368
+      ],
+      "predicted class": 1,
+      "true label": 1,
+      "prediction correct": true,
+      "episode_reward": 1.0
+    },
+    {
+      "event": "termination",
+      "reason": "STOP (terminated)"
+    }
+  ],
+  "zero_vector_analysis": {
+    "zero_vector_prediction_per_volume": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "labels": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "n_volumes": 65,
+    "zero_pred_accuracy": 0.4,
+    "zero_pred_class_counts": {
+      "1": 65
+    }
+  },
+  "single_random_slice_accuracy": 0.6923076923076923
+}

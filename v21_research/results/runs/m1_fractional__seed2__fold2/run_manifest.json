@@ -1,0 +1,80 @@
+{
+  "run_id": "m1_fractional__seed2__fold2",
+  "config": "m1_fractional",
+  "phase": "main",
+  "seed": 2,
+  "fold": 2,
+  "episodes_planned": 5000,
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-10-27T12:29:17.437771+00:00",
+  "config_path": "configs\\m1_fractional.json",
+  "config_sha256": "941189317ff5c4210f0d84fecf6f79403cebc8ffce6efe2bd19cc9e6e7e7c9bb",
+  "resolved_config": {
+    "name": "M1_fractional",
+    "description": "F1 ACTIONS only: fractional action space {+-1/16, +-1/64, +-1 scan, SELECT, STOP} on the V2 baseline (reversal-only advisory masking, 1042-dim state, R12 reward, legacy penalties reachable). Isolates the action-space factor.",
+    "env": {
+      "fractional": true,
+      "full_mask": false,
+      "state_sel": false,
+      "legacy_penalties": true,
+      "phi_terminal_zero": false,
+      "w_clinical": 1.0,
+      "w_lesion": 5.0,
+      "beta": 0.05,
+      "step_cost": 0.01,
+      "revisit_pen": 0.05,
+      "w_term_q": 1.0,
+      "kappa": 0.03,
+      "trunc_pen": 2.0,
+      "invalid_pen": 0.05,
+      "gamma": 0.99
+    },
+    "agent": {
+      "state_dim": 1042,
+      "gamma": 0.99,
+      "double": true,
+      "dueling": true,
+      "lr": 0.0001,
+      "batch": 64,
+      "buffer": 50000,
+      "target_sync": 500,
+      "eps_start": 1.0,
+      "eps_end": 0.05,
+      "eps_decay": 0.9995
+    },
+    "max_steps": 64,
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "git_head": "9ace6c3a707f03e4df90894c29658c082f793696",
+  "git_dirty": true,
+  "probe_path": "data\\probes\\fold2\\classifier.pt",
+  "probe_md5": "e30e38d2960be66a32653f5522421c02",
+  "embeddings_dir": "data\\embeddings_folds\\fold2",
+  "embeddings_count": 160,
+  "val_every": 100,
+  "val_protocol": "greedy masked rollouts over all held-out-fold volumes, fixed order, env.reset(seed=i, options={volume_idx: i}); selection = best mean validation reward, ties -> earlier episode",
+  "torch_threads": 2,
+  "torch_version": "2.14.1+cpu",
+  "python": "3.12.10",
+  "episodes_completed": 5000,
+  "finished_utc": "2026-10-27T12:53:03.365565+00:00",
+  "wall_time_sec": 1425.9633325999603,
+  "final_epsilon": 0.05,
+  "n_updates": 243938,
+  "buffer_size": 50000,
+  "best_val": {
+    "episode": 4500,
+    "mean_reward": 0.2905924290913364,
+    "trunc_rate": 0.29411764705882354
+  },
+  "checkpoints": {
+    "best": "ckpt_best.pt",
+    "last": "ckpt_last.pt"
+  },
+  "checkpoint_check": "both load; finite Q on a sample state"
+}

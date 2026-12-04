@@ -1,0 +1,728 @@
+{
+  "provenance": {
+    "script": "experiments\\v2_patient_clean\\analysis\\navigation_quality_v2.py",
+    "model": "V2 FINAL: Dueling Double DQN, Reward-V3 R12 (w_clinical=1.0, w_lesion=5.0, beta=0.05, step_cost=0.01, revisit_pen=0.05, w_term_q=1.0, kappa=0.03, trunc_pen=2.0, invalid_pen=0.05, gamma=0.99, max_steps=64), three equal seeds",
+    "reads": [
+      "runs\\v2_patient_clean\\R12_lesion5_ptrunc2_gamma099/seed{0,1,2}/val_traces_ep5000.jsonl",
+      "data\\embeddings_v2/<VOLUME>.emb.pt (burden only, post-hoc)"
+    ],
+    "test_access": "none (test.csv refused by name)",
+    "rng": "none (fully deterministic)",
+    "reconstruction_validation": "per-step positions reconstructed from start_pos + action_sequence under env transition rules; validated against logged visited_indices, n_unique_visited, selected_indices, n_steps and final-STOP action on all 162 traces; recomputed burden-mass coverage verified against logged lesion_coverage (|diff| <= 1e-6)"
+  },
+  "definitions": {
+    "InspectionRatio": "unique_visited / volume_depth",
+    "SelectionRatio": "selected / volume_depth",
+    "revisit_rate": "n_revisits / n_steps",
+    "stop_step_norm": "stop_step / 64 (stopped episodes only)",
+    "stop_pos_norm": "stop position / (depth-1) (stopped only)",
+    "Precision@K": "fraction of the K selected scans with burden>0; null when K=0",
+    "Recall@K": "fraction of burden-positive (burden>0) scans selected; null when no burden-positive scans",
+    "burden_mass_coverage": "sum(burden[selected])/sum(burden), capped at 1 (== env lesion_coverage)",
+    "premature_stop": "valid STOP with n_selected<2 (V1 failure-mode definition, security_safety_audit.md 4b)",
+    "oscillation": "immediate A->B->A reversal in per-step positions",
+    "accuracy_restarts": "per-RESTART terminal correctness (the headline 12/16/13-of-18 numbers are per-VOLUME restart-averaged; not recomputed here)"
+  },
+  "per_seed": {
+    "seed0": {
+      "n_episodes": 54,
+      "n_stopped": 24,
+      "stop_rate": 0.4444444444444444,
+      "truncation_rate": 0.5555555555555556,
+      "unique_visited": {
+        "mean": 26.296296296296298,
+        "std": 12.289154552527696,
+        "median": 25.0,
+        "min": 7.0,
+        "max": 56.0
+      },
+      "inspection_ratio": {
+        "mean": 0.051359953703703706,
+        "std": 0.024002254985405657,
+        "median": 0.048828125,
+        "min": 0.013671875,
+        "max": 0.109375
+      },
+      "selected": {
+        "mean": 3.4444444444444446,
+        "std": 2.1998877636914815,
+        "median": 3.0,
+        "min": 0.0,
+        "max": 9.0
+      },
+      "selection_ratio": {
+        "mean": 0.006727430555555556,
+        "std": 0.004296655788459925,
+        "median": 0.005859375,
+        "min": 0.0,
+        "max": 0.017578125
+      },
+      "k0_episodes": 3,
+      "select_actions_total": 1139,
+      "duplicate_select_total": 953,
+      "duplicate_select_share_of_select_actions": 0.8366988586479368,
+      "revisits_total": 495,
+      "revisits": {
+        "mean": 9.166666666666666,
+        "std": 11.038233218798768,
+        "median": 4.5,
+        "min": 0.0,
+        "max": 47.0
+      },
+      "revisit_rate": {
+        "mean": 0.15941308605607638,
+        "std": 0.19101881256436862,
+        "median": 0.078125,
+        "min": 0.0,
+        "max": 0.734375
+      },
+      "episode_length": {
+        "mean": 59.75925925925926,
+        "std": 6.341909938932071,
+        "median": 64.0,
+        "min": 41.0,
+        "max": 64.0
+      },
+      "stop_step_norm": {
+        "mean": 0.8509114583333334,
+        "std": 0.09871603766696134,
+        "median": 0.8515625,
+        "min": 0.640625,
+        "max": 0.984375
+      },
+      "stop_pos_norm": {
+        "mean": 0.32085779517286367,
+        "std": 0.25456645816370854,
+        "median": 0.25538160469667315,
+        "min": 0.0,
+        "max": 0.8649706457925636
+      },
+      "invalid_stop_total": 185,
+      "invalid_stop_rate": {
+        "mean": 0.05757841843769315,
+        "std": 0.1641209129175424,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.796875
+      },
+      "lesion_coverage": {
+        "mean": 0.01014956131594383,
+        "std": 0.012741529468161606,
+        "median": 0.004861897429397567,
+        "min": 0.0,
+        "max": 0.048629889071049884
+      },
+      "precision_at_k": {
+        "mean": 0.42399626517273575,
+        "std": 0.36056579211013684,
+        "median": 0.5,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "precision_at_k_n_defined": 51,
+      "recall_at_k": {
+        "mean": 0.010009427208836496,
+        "std": 0.010646414217533127,
+        "median": 0.00755338482507951,
+        "min": 0.0,
+        "max": 0.04411764705882353
+      },
+      "recall_at_k_n_defined": 54,
+      "premature_stop_count": 6,
+      "premature_stop_share_of_stops": 0.25,
+      "premature_stop_share_of_episodes": 0.1111111111111111,
+      "accuracy_restarts": 0.6296296296296297,
+      "oscillation_episodes": 0,
+      "oscillations_total": 0,
+      "action_distribution": {
+        "-32": {
+          "count": 413,
+          "share": 0.1270378345124577
+        },
+        "-8": {
+          "count": 352,
+          "share": 0.10827437711473392
+        },
+        "-1": {
+          "count": 539,
+          "share": 0.16579513995693632
+        },
+        "+1": {
+          "count": 141,
+          "share": 0.04337127037834512
+        },
+        "+8": {
+          "count": 229,
+          "share": 0.0704398646570286
+        },
+        "+32": {
+          "count": 229,
+          "share": 0.0704398646570286
+        },
+        "SELECT": {
+          "count": 1139,
+          "share": 0.3503537373115964
+        },
+        "STOP": {
+          "count": 209,
+          "share": 0.06428791141187327
+        }
+      },
+      "mask_blocked_total": 1876,
+      "total_budget_steps": 3227,
+      "first_select_vs_max_burden_spearman": {
+        "rho": -0.06162747130562755,
+        "p_value": 0.6674821739709961,
+        "n": 51
+      }
+    },
+    "seed1": {
+      "n_episodes": 54,
+      "n_stopped": 40,
+      "stop_rate": 0.7407407407407407,
+      "truncation_rate": 0.25925925925925924,
+      "unique_visited": {
+        "mean": 19.833333333333332,
+        "std": 10.086202530262888,
+        "median": 19.5,
+        "min": 2.0,
+        "max": 45.0
+      },
+      "inspection_ratio": {
+        "mean": 0.038736979166666664,
+        "std": 0.019699614316919703,
+        "median": 0.0380859375,
+        "min": 0.00390625,
+        "max": 0.087890625
+      },
+      "selected": {
+        "mean": 3.8703703703703702,
+        "std": 1.9818275917865635,
+        "median": 4.0,
+        "min": 0.0,
+        "max": 8.0
+      },
+      "selection_ratio": {
+        "mean": 0.007559317129629629,
+        "std": 0.003870757015208132,
+        "median": 0.0078125,
+        "min": 0.0,
+        "max": 0.015625
+      },
+      "k0_episodes": 3,
+      "select_actions_total": 1704,
+      "duplicate_select_total": 1495,
+      "duplicate_select_share_of_select_actions": 0.8773474178403756,
+      "revisits_total": 271,
+      "revisits": {
+        "mean": 5.018518518518518,
+        "std": 6.5049574848177665,
+        "median": 2.0,
+        "min": 0.0,
+        "max": 32.0
+      },
+      "revisit_rate": {
+        "mean": 0.08657123224530043,
+        "std": 0.1092872016622628,
+        "median": 0.03617992177314211,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "episode_length": {
+        "mean": 57.166666666666664,
+        "std": 6.635343079131461,
+        "median": 58.0,
+        "min": 36.0,
+        "max": 64.0
+      },
+      "stop_step_norm": {
+        "mean": 0.855859375,
+        "std": 0.09552278927818417,
+        "median": 0.8671875,
+        "min": 0.5625,
+        "max": 0.984375
+      },
+      "stop_pos_norm": {
+        "mean": 0.5361545988258317,
+        "std": 0.3269731619255707,
+        "median": 0.6105675146771037,
+        "min": 0.0019569471624266144,
+        "max": 1.0
+      },
+      "invalid_stop_total": 59,
+      "invalid_stop_rate": {
+        "mean": 0.017767255892255893,
+        "std": 0.10499646282733349,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.765625
+      },
+      "lesion_coverage": {
+        "mean": 0.012035104321994294,
+        "std": 0.018147231570072586,
+        "median": 0.004217453244617448,
+        "min": 0.0,
+        "max": 0.09024062746435346
+      },
+      "precision_at_k": {
+        "mean": 0.45588235294117646,
+        "std": 0.3351940041819787,
+        "median": 0.5,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "precision_at_k_n_defined": 51,
+      "recall_at_k": {
+        "mean": 0.012452537389352376,
+        "std": 0.013181204114264461,
+        "median": 0.0099975068561456,
+        "min": 0.0,
+        "max": 0.0625
+      },
+      "recall_at_k_n_defined": 54,
+      "premature_stop_count": 1,
+      "premature_stop_share_of_stops": 0.025,
+      "premature_stop_share_of_episodes": 0.018518518518518517,
+      "accuracy_restarts": 0.8148148148148148,
+      "oscillation_episodes": 0,
+      "oscillations_total": 0,
+      "action_distribution": {
+        "-32": {
+          "count": 362,
+          "share": 0.11576590981771666
+        },
+        "-8": {
+          "count": 180,
+          "share": 0.057563159577870164
+        },
+        "-1": {
+          "count": 98,
+          "share": 0.03133994243684042
+        },
+        "+1": {
+          "count": 151,
+          "share": 0.048289094979213305
+        },
+        "+8": {
+          "count": 194,
+          "share": 0.06204029421170451
+        },
+        "+32": {
+          "count": 339,
+          "share": 0.1084106172049888
+        },
+        "SELECT": {
+          "count": 1704,
+          "share": 0.5449312440038375
+        },
+        "STOP": {
+          "count": 99,
+          "share": 0.03165973776782859
+        }
+      },
+      "mask_blocked_total": 1323,
+      "total_budget_steps": 3087,
+      "first_select_vs_max_burden_spearman": {
+        "rho": -0.09480742822224801,
+        "p_value": 0.5081196478786743,
+        "n": 51
+      }
+    },
+    "seed2": {
+      "n_episodes": 54,
+      "n_stopped": 47,
+      "stop_rate": 0.8703703703703703,
+      "truncation_rate": 0.12962962962962962,
+      "unique_visited": {
+        "mean": 21.574074074074073,
+        "std": 14.74926470465041,
+        "median": 16.5,
+        "min": 5.0,
+        "max": 62.0
+      },
+      "inspection_ratio": {
+        "mean": 0.04213686342592592,
+        "std": 0.02880715762627033,
+        "median": 0.0322265625,
+        "min": 0.009765625,
+        "max": 0.12109375
+      },
+      "selected": {
+        "mean": 3.814814814814815,
+        "std": 1.9727220719386331,
+        "median": 3.0,
+        "min": 1.0,
+        "max": 9.0
+      },
+      "selection_ratio": {
+        "mean": 0.007450810185185185,
+        "std": 0.003852972796755143,
+        "median": 0.005859375,
+        "min": 0.001953125,
+        "max": 0.017578125
+      },
+      "k0_episodes": 0,
+      "select_actions_total": 1460,
+      "duplicate_select_total": 1254,
+      "duplicate_select_share_of_select_actions": 0.8589041095890411,
+      "revisits_total": 272,
+      "revisits": {
+        "mean": 5.037037037037037,
+        "std": 7.736309204636237,
+        "median": 1.0,
+        "min": 0.0,
+        "max": 36.0
+      },
+      "revisit_rate": {
+        "mean": 0.09395845694081399,
+        "std": 0.13927604066885843,
+        "median": 0.017862838915470493,
+        "min": 0.0,
+        "max": 0.5625
+      },
+      "episode_length": {
+        "mean": 53.68518518518518,
+        "std": 7.231167300046515,
+        "median": 54.0,
+        "min": 37.0,
+        "max": 64.0
+      },
+      "stop_step_norm": {
+        "mean": 0.8148271276595744,
+        "std": 0.10110647021798927,
+        "median": 0.8125,
+        "min": 0.578125,
+        "max": 0.984375
+      },
+      "stop_pos_norm": {
+        "mean": 0.4857392680184869,
+        "std": 0.23199943230549944,
+        "median": 0.4637964774951076,
+        "min": 0.0,
+        "max": 0.9686888454011742
+      },
+      "invalid_stop_total": 16,
+      "invalid_stop_rate": {
+        "mean": 0.004857316332726169,
+        "std": 0.03536179666924357,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.26229508196721313
+      },
+      "lesion_coverage": {
+        "mean": 0.012256252418792865,
+        "std": 0.013665267058690025,
+        "median": 0.007788239413865,
+        "min": 0.0,
+        "max": 0.05150365523561883
+      },
+      "precision_at_k": {
+        "mean": 0.4864491475602587,
+        "std": 0.34458968794384853,
+        "median": 0.5,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "precision_at_k_n_defined": 54,
+      "recall_at_k": {
+        "mean": 0.012686293167445406,
+        "std": 0.0124338265116006,
+        "median": 0.009708737864077669,
+        "min": 0.0,
+        "max": 0.0625
+      },
+      "recall_at_k_n_defined": 54,
+      "premature_stop_count": 4,
+      "premature_stop_share_of_stops": 0.0851063829787234,
+      "premature_stop_share_of_episodes": 0.07407407407407407,
+      "accuracy_restarts": 0.7037037037037037,
+      "oscillation_episodes": 0,
+      "oscillations_total": 0,
+      "action_distribution": {
+        "-32": {
+          "count": 301,
+          "share": 0.1021724372029871
+        },
+        "-8": {
+          "count": 112,
+          "share": 0.03801765105227427
+        },
+        "-1": {
+          "count": 258,
+          "share": 0.08757637474541752
+        },
+        "+1": {
+          "count": 327,
+          "share": 0.1109979633401222
+        },
+        "+8": {
+          "count": 152,
+          "share": 0.051595383570943655
+        },
+        "+32": {
+          "count": 273,
+          "share": 0.09266802443991853
+        },
+        "SELECT": {
+          "count": 1460,
+          "share": 0.4955872369314325
+        },
+        "STOP": {
+          "count": 63,
+          "share": 0.021384928716904276
+        }
+      },
+      "mask_blocked_total": 1375,
+      "total_budget_steps": 2899,
+      "first_select_vs_max_burden_spearman": {
+        "rho": -0.17311798109260618,
+        "p_value": 0.21061991644021297,
+        "n": 54
+      }
+    }
+  },
+  "pooled": {
+    "n_episodes": 162,
+    "n_stopped": 111,
+    "stop_rate": 0.6851851851851852,
+    "truncation_rate": 0.3148148148148148,
+    "unique_visited": {
+      "mean": 22.567901234567902,
+      "std": 12.814862389597458,
+      "median": 20.5,
+      "min": 2.0,
+      "max": 62.0
+    },
+    "inspection_ratio": {
+      "mean": 0.044077932098765434,
+      "std": 0.025029028104682535,
+      "median": 0.0400390625,
+      "min": 0.00390625,
+      "max": 0.12109375
+    },
+    "selected": {
+      "mean": 3.7098765432098766,
+      "std": 2.0628462261302114,
+      "median": 3.5,
+      "min": 0.0,
+      "max": 9.0
+    },
+    "selection_ratio": {
+      "mean": 0.00724585262345679,
+      "std": 0.004028996535410569,
+      "median": 0.0068359375,
+      "min": 0.0,
+      "max": 0.017578125
+    },
+    "k0_episodes": 6,
+    "select_actions_total": 4303,
+    "duplicate_select_total": 3702,
+    "duplicate_select_share_of_select_actions": 0.8603300023239601,
+    "revisits_total": 1038,
+    "revisits": {
+      "mean": 6.407407407407407,
+      "std": 8.8586677617479,
+      "median": 2.0,
+      "min": 0.0,
+      "max": 47.0
+    },
+    "revisit_rate": {
+      "mean": 0.1133142584140636,
+      "std": 0.1538880904146105,
+      "median": 0.039230769230769236,
+      "min": 0.0,
+      "max": 0.734375
+    },
+    "episode_length": {
+      "mean": 56.870370370370374,
+      "std": 7.190647980630418,
+      "median": 59.0,
+      "min": 36.0,
+      "max": 64.0
+    },
+    "stop_step_norm": {
+      "mean": 0.8374155405405406,
+      "std": 0.10050675675675676,
+      "median": 0.84375,
+      "min": 0.5625,
+      "max": 0.984375
+    },
+    "stop_pos_norm": {
+      "mean": 0.46825690661307096,
+      "std": 0.286036539122679,
+      "median": 0.47162426614481406,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "invalid_stop_total": 260,
+    "invalid_stop_rate": {
+      "mean": 0.02673433022089174,
+      "std": 0.1165057335690969,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.796875
+    },
+    "lesion_coverage": {
+      "mean": 0.01148030601891033,
+      "std": 0.015067502403829878,
+      "median": 0.005917204875796842,
+      "min": 0.0,
+      "max": 0.09024062746435346
+    },
+    "precision_at_k": {
+      "mean": 0.4560388685388686,
+      "std": 0.3478401481520547,
+      "median": 0.5,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "precision_at_k_n_defined": 156,
+    "recall_at_k": {
+      "mean": 0.011716085921878094,
+      "std": 0.012194078701564855,
+      "median": 0.009638610182088444,
+      "min": 0.0,
+      "max": 0.0625
+    },
+    "recall_at_k_n_defined": 162,
+    "premature_stop_count": 11,
+    "premature_stop_share_of_stops": 0.0990990990990991,
+    "premature_stop_share_of_episodes": 0.06790123456790123,
+    "accuracy_restarts": 0.7160493827160493,
+    "oscillation_episodes": 0,
+    "oscillations_total": 0,
+    "action_distribution": {
+      "-32": {
+        "count": 1076,
+        "share": 0.1154011154011154
+      },
+      "-8": {
+        "count": 644,
+        "share": 0.06906906906906907
+      },
+      "-1": {
+        "count": 895,
+        "share": 0.095988845988846
+      },
+      "+1": {
+        "count": 619,
+        "share": 0.06638781638781639
+      },
+      "+8": {
+        "count": 575,
+        "share": 0.06166881166881167
+      },
+      "+32": {
+        "count": 841,
+        "share": 0.0901973401973402
+      },
+      "SELECT": {
+        "count": 4303,
+        "share": 0.4614972114972115
+      },
+      "STOP": {
+        "count": 371,
+        "share": 0.03978978978978979
+      }
+    },
+    "mask_blocked_total": 4574,
+    "total_budget_steps": 9213,
+    "first_select_vs_max_burden_spearman": {
+      "rho": -0.10653634730714884,
+      "p_value": 0.18560024174469586,
+      "n": 156
+    }
+  },
+  "figure_manifest": [
+    {
+      "kind": "amd_success",
+      "file": "figures/traj_amd_success_AMD0401_seed0r0.png",
+      "selection_criteria": "correct valid-STOP AMD episode; max burden-mass coverage, tie-break shortest episode, then (seed, volume, restart)",
+      "volume_id": "AMD0401",
+      "seed": 0,
+      "restart_id": 0,
+      "disease": "AMD",
+      "termination_type": "stop",
+      "correct": true,
+      "n_selected": 5,
+      "n_unique_visited": 30,
+      "n_revisits": 0,
+      "episode_length": 54,
+      "stop_step": 54,
+      "lesion_coverage": 0.048629889071049884,
+      "oscillations": 0
+    },
+    {
+      "kind": "dme_success",
+      "file": "figures/traj_dme_success_DME1301_seed2r1.png",
+      "selection_criteria": "correct valid-STOP DME episode; max burden-mass coverage, tie-break shortest episode, then (seed, volume, restart)",
+      "volume_id": "DME1301",
+      "seed": 2,
+      "restart_id": 1,
+      "disease": "DME",
+      "termination_type": "stop",
+      "correct": true,
+      "n_selected": 3,
+      "n_unique_visited": 18,
+      "n_revisits": 10,
+      "episode_length": 61,
+      "stop_step": 61,
+      "lesion_coverage": 0.010621285533570423,
+      "oscillations": 0
+    },
+    {
+      "kind": "failure",
+      "file": "figures/traj_failure_DME1601_seed1r0.png",
+      "selection_criteria": "wrong terminal prediction; prefer valid-STOP episodes, then highest confidence in the wrong prediction (prob_pred), then (seed, volume, restart)",
+      "volume_id": "DME1601",
+      "seed": 1,
+      "restart_id": 0,
+      "disease": "DME",
+      "termination_type": "stop",
+      "correct": false,
+      "n_selected": 6,
+      "n_unique_visited": 16,
+      "n_revisits": 6,
+      "episode_length": 45,
+      "stop_step": 45,
+      "lesion_coverage": 0.05465494969343013,
+      "oscillations": 0
+    },
+    {
+      "kind": "oscillation_fallback_highest_revisit",
+      "file": "figures/traj_highest_revisit_AMD3002_seed0r1.png",
+      "selection_criteria": "NO episode contains an immediate A->B->A reversal (Amendment-7 reversal masking blocked them at action selection); showing the highest-revisit episode instead, tie-break (seed, volume, restart)",
+      "volume_id": "AMD3002",
+      "seed": 0,
+      "restart_id": 1,
+      "disease": "AMD",
+      "termination_type": "truncated",
+      "correct": true,
+      "n_selected": 2,
+      "n_unique_visited": 16,
+      "n_revisits": 47,
+      "episode_length": 64,
+      "stop_step": null,
+      "lesion_coverage": 0.010380085525215604,
+      "oscillations": 0
+    },
+    {
+      "kind": "early_stop",
+      "file": "figures/traj_early_stop_AMD3002_seed1r1.png",
+      "selection_criteria": "valid-STOP episode with the smallest stop_step, tie-break fewest selections, then (seed, volume, restart)",
+      "volume_id": "AMD3002",
+      "seed": 1,
+      "restart_id": 1,
+      "disease": "AMD",
+      "termination_type": "stop",
+      "correct": true,
+      "n_selected": 4,
+      "n_unique_visited": 32,
+      "n_revisits": 1,
+      "episode_length": 36,
+      "stop_step": 36,
+      "lesion_coverage": 0.021142406650899448,
+      "oscillations": 0
+    }
+  ]
+}

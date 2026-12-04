@@ -1,0 +1,1002 @@
+{
+  "baseline_seed": 42,
+  "random_policy_seed": 43,
+  "n_draws": 1000,
+  "source_traces": "val_traces_ep2750.jsonl",
+  "split": "val.csv",
+  "classifier": {
+    "path": "C:\\Users\\you\\Desktop\\Drlkimi\\workspace\\workspace\\oct-drl\\checkpoints\\classifier.pt",
+    "md5": "76b468f6c7690f2669bb39de64f77fcd"
+  },
+  "per_restart": [
+    {
+      "volume_idx": 0,
+      "volume_id": "AMD0803",
+      "restart_id": 0,
+      "K_vr": 1,
+      "M_vr": 1,
+      "random_k_coverage_mean": 0.0018519593080906387,
+      "inspection_coverage_mean": 0.001822835946968306,
+      "inspection_matched_probs_mean": [
+        0.6835111803710461,
+        0.3164888224644801
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 0,
+      "volume_id": "AMD0803",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 3,
+      "random_k_coverage_mean": 0.0017112637261742995,
+      "inspection_coverage_mean": 0.005504976312020272,
+      "inspection_matched_probs_mean": [
+        0.8094930880069733,
+        0.19050691216721952
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 0,
+      "volume_id": "AMD0803",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 11,
+      "random_k_coverage_mean": 0.0017988174372911233,
+      "inspection_coverage_mean": 0.02252653420984979,
+      "inspection_matched_probs_mean": [
+        0.8951710551977158,
+        0.10482894392980961
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 1,
+      "volume_id": "AMD1501",
+      "restart_id": 0,
+      "K_vr": 2,
+      "M_vr": 7,
+      "random_k_coverage_mean": 0.003689659151668083,
+      "inspection_coverage_mean": 0.013331924190961231,
+      "inspection_matched_probs_mean": [
+        0.7953838312625885,
+        0.20461617111464148
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 1,
+      "volume_id": "AMD1501",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 5,
+      "random_k_coverage_mean": 0.0020490827752539724,
+      "inspection_coverage_mean": 0.009718093311125556,
+      "inspection_matched_probs_mean": [
+        0.7757607199251652,
+        0.22423928143719968
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 1,
+      "volume_id": "AMD1501",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 13,
+      "random_k_coverage_mean": 0.002040393277660029,
+      "inspection_coverage_mean": 0.025263181379318305,
+      "inspection_matched_probs_mean": [
+        0.8372836392521859,
+        0.16271636170218698
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 2,
+      "volume_id": "AMD2101",
+      "restart_id": 0,
+      "K_vr": 1,
+      "M_vr": 2,
+      "random_k_coverage_mean": 0.001917498100785009,
+      "inspection_coverage_mean": 0.003651451000253229,
+      "inspection_matched_probs_mean": [
+        0.5395912894010544,
+        0.46040870910483184
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 2,
+      "volume_id": "AMD2101",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 5,
+      "random_k_coverage_mean": 0.0018768245125348189,
+      "inspection_coverage_mean": 0.00940321093947835,
+      "inspection_matched_probs_mean": [
+        0.6361309466362,
+        0.3638690536661888
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 2,
+      "volume_id": "AMD2101",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 1,
+      "random_k_coverage_mean": 0.002104563180552039,
+      "inspection_coverage_mean": 0.002106538364142821,
+      "inspection_matched_probs_mean": [
+        0.5195595503114164,
+        0.4804404479153536
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 3,
+      "volume_id": "AMD2102",
+      "restart_id": 0,
+      "K_vr": 2,
+      "M_vr": 22,
+      "random_k_coverage_mean": 0.003374862690903937,
+      "inspection_coverage_mean": 0.0417087275433188,
+      "inspection_matched_probs_mean": [
+        0.7578552966415882,
+        0.2421447045104578
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 3,
+      "volume_id": "AMD2102",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 10,
+      "random_k_coverage_mean": 0.0018402253640905709,
+      "inspection_coverage_mean": 0.02007547570957797,
+      "inspection_matched_probs_mean": [
+        0.721131631731987,
+        0.27886837017640936
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 3,
+      "volume_id": "AMD2102",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 5,
+      "random_k_coverage_mean": 0.002002763899223982,
+      "inspection_coverage_mean": 0.010342617199957478,
+      "inspection_matched_probs_mean": [
+        0.6527764075994491,
+        0.34722359374110784
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 4,
+      "volume_id": "AMD2402",
+      "restart_id": 0,
+      "K_vr": 1,
+      "M_vr": 6,
+      "random_k_coverage_mean": 0.0019340530235857421,
+      "inspection_coverage_mean": 0.01232953537861323,
+      "inspection_matched_probs_mean": [
+        0.6022407062351703,
+        0.39775929491134593
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 4,
+      "volume_id": "AMD2402",
+      "restart_id": 1,
+      "K_vr": 2,
+      "M_vr": 8,
+      "random_k_coverage_mean": 0.003915543536087959,
+      "inspection_coverage_mean": 0.01529426760063841,
+      "inspection_matched_probs_mean": [
+        0.604724777072668,
+        0.3952752231657505
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 4,
+      "volume_id": "AMD2402",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 3,
+      "random_k_coverage_mean": 0.0016572530590530236,
+      "inspection_coverage_mean": 0.005767002128036886,
+      "inspection_matched_probs_mean": [
+        0.5366613868772984,
+        0.46333861489838457
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 5,
+      "volume_id": "AMD2701",
+      "restart_id": 0,
+      "K_vr": 1,
+      "M_vr": 9,
+      "random_k_coverage_mean": 0.0019021366264824072,
+      "inspection_coverage_mean": 0.017366125424159825,
+      "inspection_matched_probs_mean": [
+        0.9182833669185638,
+        0.08171663275640458
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 5,
+      "volume_id": "AMD2701",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 1,
+      "random_k_coverage_mean": 0.0018603936375363897,
+      "inspection_coverage_mean": 0.0019873535142022353,
+      "inspection_matched_probs_mean": [
+        0.6961264248684748,
+        0.3038735755441034
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 5,
+      "volume_id": "AMD2701",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 1,
+      "random_k_coverage_mean": 0.001965386604628739,
+      "inspection_coverage_mean": 0.001959730643610385,
+      "inspection_matched_probs_mean": [
+        0.6818067590806167,
+        0.3181932401967713
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 6,
+      "volume_id": "AMD2902",
+      "restart_id": 0,
+      "K_vr": 1,
+      "M_vr": 4,
+      "random_k_coverage_mean": 0.0020137714285714285,
+      "inspection_coverage_mean": 0.008583485714285714,
+      "inspection_matched_probs_mean": [
+        0.6014732214808464,
+        0.3985267803762108
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 6,
+      "volume_id": "AMD2902",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 2,
+      "random_k_coverage_mean": 0.0018884000000000001,
+      "inspection_coverage_mean": 0.003931028571428571,
+      "inspection_matched_probs_mean": [
+        0.5805326106250286,
+        0.41946738881547935
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 6,
+      "volume_id": "AMD2902",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 9,
+      "random_k_coverage_mean": 0.0019856,
+      "inspection_coverage_mean": 0.017140457142857144,
+      "inspection_matched_probs_mean": [
+        0.6033671734333038,
+        0.3966328245848417
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 7,
+      "volume_id": "AMD3202",
+      "restart_id": 0,
+      "K_vr": 2,
+      "M_vr": 8,
+      "random_k_coverage_mean": 0.0037630609949997674,
+      "inspection_coverage_mean": 0.016280145327685513,
+      "inspection_matched_probs_mean": [
+        0.9200540196299553,
+        0.07994598006670123
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 7,
+      "volume_id": "AMD3202",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 1,
+      "random_k_coverage_mean": 0.002298428883265022,
+      "inspection_coverage_mean": 0.0019292568737888341,
+      "inspection_matched_probs_mean": [
+        0.5742679333686829,
+        0.4257320689843102
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 7,
+      "volume_id": "AMD3202",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 1,
+      "random_k_coverage_mean": 0.0017669048779830516,
+      "inspection_coverage_mean": 0.001669903792680208,
+      "inspection_matched_probs_mean": [
+        0.5635898554623127,
+        0.4364101475863034
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 8,
+      "volume_id": "AMD3302",
+      "restart_id": 0,
+      "K_vr": 1,
+      "M_vr": 1,
+      "random_k_coverage_mean": 0.0018741439504686558,
+      "inspection_coverage_mean": 0.0017984813827500218,
+      "inspection_matched_probs_mean": [
+        0.5928827773034573,
+        0.4071172213439073
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 8,
+      "volume_id": "AMD3302",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 7,
+      "random_k_coverage_mean": 0.0021417198383351962,
+      "inspection_coverage_mean": 0.013237454639263908,
+      "inspection_matched_probs_mean": [
+        0.8826448466181755,
+        0.11735515270545796
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 8,
+      "volume_id": "AMD3302",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 10,
+      "random_k_coverage_mean": 0.0019770986327285237,
+      "inspection_coverage_mean": 0.019584445782096484,
+      "inspection_matched_probs_mean": [
+        0.9313106535673141,
+        0.06868934626985572
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 9,
+      "volume_id": "AMD3303",
+      "restart_id": 0,
+      "K_vr": 1,
+      "M_vr": 15,
+      "random_k_coverage_mean": 0.001911999406971689,
+      "inspection_coverage_mean": 0.029072143096128683,
+      "inspection_matched_probs_mean": [
+        0.9182158168256283,
+        0.0817841816002001
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 9,
+      "volume_id": "AMD3303",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 8,
+      "random_k_coverage_mean": 0.0019281594284489304,
+      "inspection_coverage_mean": 0.01544931511240491,
+      "inspection_matched_probs_mean": [
+        0.8574326888024807,
+        0.14256731185880017
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 9,
+      "volume_id": "AMD3303",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 9,
+      "random_k_coverage_mean": 0.0019309302330240636,
+      "inspection_coverage_mean": 0.017085987101634233,
+      "inspection_matched_probs_mean": [
+        0.8613310570418835,
+        0.1386689417234505
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 10,
+      "volume_id": "AMD3602",
+      "restart_id": 0,
+      "K_vr": 1,
+      "M_vr": 2,
+      "random_k_coverage_mean": 0.0018368056683355529,
+      "inspection_coverage_mean": 0.004014593087191956,
+      "inspection_matched_probs_mean": [
+        0.6265475428849459,
+        0.3734524556678825
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 10,
+      "volume_id": "AMD3602",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 4,
+      "random_k_coverage_mean": 0.0020873891598186655,
+      "inspection_coverage_mean": 0.008058843318036498,
+      "inspection_matched_probs_mean": [
+        0.7396409800127148,
+        0.26035901890334184
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 10,
+      "volume_id": "AMD3602",
+      "restart_id": 2,
+      "K_vr": 4,
+      "M_vr": 16,
+      "random_k_coverage_mean": 0.007758009957635967,
+      "inspection_coverage_mean": 0.030304707836650225,
+      "inspection_matched_probs_mean": [
+        0.9231564784348011,
+        0.0768435244071461
+      ],
+      "inspection_matched_pred": 0
+    },
+    {
+      "volume_idx": 11,
+      "volume_id": "AMD3702",
+      "restart_id": 0,
+      "K_vr": 2,
+      "M_vr": 44,
+      "random_k_coverage_mean": 0.0036405549741029978,
+      "inspection_coverage_mean": 0.08520095000402544,
+      "inspection_matched_probs_mean": [
+        0.4283023134469986,
+        0.5716976866424084
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 11,
+      "volume_id": "AMD3702",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 17,
+      "random_k_coverage_mean": 0.0018346885650645413,
+      "inspection_coverage_mean": 0.03296897726967769,
+      "inspection_matched_probs_mean": [
+        0.4286053763329983,
+        0.5713946225941181
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 11,
+      "volume_id": "AMD3702",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 32,
+      "random_k_coverage_mean": 0.0018778681265598585,
+      "inspection_coverage_mean": 0.06247135227974129,
+      "inspection_matched_probs_mean": [
+        0.4328516491651535,
+        0.5671483518183231
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 12,
+      "volume_id": "DME0601",
+      "restart_id": 0,
+      "K_vr": 3,
+      "M_vr": 18,
+      "random_k_coverage_mean": 0.005523054303015707,
+      "inspection_coverage_mean": 0.03545737702840158,
+      "inspection_matched_probs_mean": [
+        0.02442669514537556,
+        0.9755733047127724
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 12,
+      "volume_id": "DME0601",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 4,
+      "random_k_coverage_mean": 0.0021038925030340866,
+      "inspection_coverage_mean": 0.007726084586841413,
+      "inspection_matched_probs_mean": [
+        0.0684524096931491,
+        0.9315475905537606
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 12,
+      "volume_id": "DME0601",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 6,
+      "random_k_coverage_mean": 0.0017943412309359562,
+      "inspection_coverage_mean": 0.011511513684283908,
+      "inspection_matched_probs_mean": [
+        0.0541902318845132,
+        0.9458097677826881
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 13,
+      "volume_id": "DME0702",
+      "restart_id": 0,
+      "K_vr": 2,
+      "M_vr": 6,
+      "random_k_coverage_mean": 0.003742197673896448,
+      "inspection_coverage_mean": 0.012270757555345997,
+      "inspection_matched_probs_mean": [
+        0.11192260736707249,
+        0.8880773922801017
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 13,
+      "volume_id": "DME0702",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 1,
+      "random_k_coverage_mean": 0.0019688805065337465,
+      "inspection_coverage_mean": 0.0018954993488706274,
+      "inspection_matched_probs_mean": [
+        0.25917452335292546,
+        0.7408254738748073
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 13,
+      "volume_id": "DME0702",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 11,
+      "random_k_coverage_mean": 0.0018255759127037586,
+      "inspection_coverage_mean": 0.021931732453186043,
+      "inspection_matched_probs_mean": [
+        0.09137643712223507,
+        0.9086235636472701
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 14,
+      "volume_id": "DME1001",
+      "restart_id": 0,
+      "K_vr": 1,
+      "M_vr": 1,
+      "random_k_coverage_mean": 0.002068522186316411,
+      "inspection_coverage_mean": 0.0020265818826227457,
+      "inspection_matched_probs_mean": [
+        0.2405193342184648,
+        0.7594806642532349
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 14,
+      "volume_id": "DME1001",
+      "restart_id": 1,
+      "K_vr": 2,
+      "M_vr": 3,
+      "random_k_coverage_mean": 0.004013812154696133,
+      "inspection_coverage_mean": 0.006146843184266305,
+      "inspection_matched_probs_mean": [
+        0.21023166467063129,
+        0.7897683345675468
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 14,
+      "volume_id": "DME1001",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 1,
+      "random_k_coverage_mean": 0.0020882587998193127,
+      "inspection_coverage_mean": 0.0018199034017860245,
+      "inspection_matched_probs_mean": [
+        0.24392939288681373,
+        0.7560706067085267
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 15,
+      "volume_id": "DME1401",
+      "restart_id": 0,
+      "K_vr": 1,
+      "M_vr": 20,
+      "random_k_coverage_mean": 0.0020614392494906946,
+      "inspection_coverage_mean": 0.03910449457345233,
+      "inspection_matched_probs_mean": [
+        0.0696418488570489,
+        0.930358152270317
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 15,
+      "volume_id": "DME1401",
+      "restart_id": 1,
+      "K_vr": 2,
+      "M_vr": 29,
+      "random_k_coverage_mean": 0.0037528111474411496,
+      "inspection_coverage_mean": 0.056699837964809006,
+      "inspection_matched_probs_mean": [
+        0.06252118442766369,
+        0.9374788146018982
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 15,
+      "volume_id": "DME1401",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 5,
+      "random_k_coverage_mean": 0.001985491144251194,
+      "inspection_coverage_mean": 0.009868419812517673,
+      "inspection_matched_probs_mean": [
+        0.11895773430594273,
+        0.881042264342308
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 16,
+      "volume_id": "DME2501",
+      "restart_id": 0,
+      "K_vr": 1,
+      "M_vr": 1,
+      "random_k_coverage_mean": 0.001989580252453655,
+      "inspection_coverage_mean": 0.0019611358714682497,
+      "inspection_matched_probs_mean": [
+        0.1251006184949684,
+        0.8748993806242943
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 16,
+      "volume_id": "DME2501",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 3,
+      "random_k_coverage_mean": 0.001980826304678178,
+      "inspection_coverage_mean": 0.006028848932358331,
+      "inspection_matched_probs_mean": [
+        0.058853283086294596,
+        0.9411467180848122
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 16,
+      "volume_id": "DME2501",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 1,
+      "random_k_coverage_mean": 0.0017904933826953999,
+      "inspection_coverage_mean": 0.0019169003885732936,
+      "inspection_matched_probs_mean": [
+        0.12831256143320072,
+        0.8716874413490295
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 17,
+      "volume_id": "DME3201",
+      "restart_id": 0,
+      "K_vr": 2,
+      "M_vr": 5,
+      "random_k_coverage_mean": 0.004220788074772211,
+      "inspection_coverage_mean": 0.009602655168919231,
+      "inspection_matched_probs_mean": [
+        0.08148930181525066,
+        0.9185106980204583
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 17,
+      "volume_id": "DME3201",
+      "restart_id": 1,
+      "K_vr": 1,
+      "M_vr": 8,
+      "random_k_coverage_mean": 0.002042186046083119,
+      "inspection_coverage_mean": 0.015961655749334367,
+      "inspection_matched_probs_mean": [
+        0.06940473413746805,
+        0.9305952647924424
+      ],
+      "inspection_matched_pred": 1
+    },
+    {
+      "volume_idx": 17,
+      "volume_id": "DME3201",
+      "restart_id": 2,
+      "K_vr": 1,
+      "M_vr": 3,
+      "random_k_coverage_mean": 0.00196541462830399,
+      "inspection_coverage_mean": 0.005851588771270372,
+      "inspection_matched_probs_mean": [
+        0.10040535602374438,
+        0.8995946424603463
+      ],
+      "inspection_matched_pred": 1
+    }
+  ],
+  "per_volume": [
+    {
+      "volume_idx": 0,
+      "volume_id": "AMD0803",
+      "true_label": 0,
+      "random_k_coverage_mean": 0.0017873468238520207,
+      "inspection_coverage_mean": 0.009951448822946123,
+      "inspection_matched_volume_probs": [
+        0.7960584411919117,
+        0.20394155952050308
+      ],
+      "inspection_matched_volume_pred": 0
+    },
+    {
+      "volume_idx": 1,
+      "volume_id": "AMD1501",
+      "true_label": 0,
+      "random_k_coverage_mean": 0.0025930450681940277,
+      "inspection_coverage_mean": 0.01610439962713503,
+      "inspection_matched_volume_probs": [
+        0.8028093968133131,
+        0.19719060475134273
+      ],
+      "inspection_matched_volume_pred": 0
+    },
+    {
+      "volume_idx": 2,
+      "volume_id": "AMD2101",
+      "true_label": 0,
+      "random_k_coverage_mean": 0.001966295264623956,
+      "inspection_coverage_mean": 0.0050537334346248,
+      "inspection_matched_volume_probs": [
+        0.5650939287828902,
+        0.43490607022879146
+      ],
+      "inspection_matched_volume_pred": 0
+    },
+    {
+      "volume_idx": 3,
+      "volume_id": "AMD2102",
+      "true_label": 0,
+      "random_k_coverage_mean": 0.0024059506514061634,
+      "inspection_coverage_mean": 0.02404227348428475,
+      "inspection_matched_volume_probs": [
+        0.7105877786576748,
+        0.289412222809325
+      ],
+      "inspection_matched_volume_pred": 0
+    },
+    {
+      "volume_idx": 4,
+      "volume_id": "AMD2402",
+      "true_label": 0,
+      "random_k_coverage_mean": 0.0025022832062422417,
+      "inspection_coverage_mean": 0.011130268369096176,
+      "inspection_matched_volume_probs": [
+        0.5812089567283789,
+        0.4187910443251603
+      ],
+      "inspection_matched_volume_pred": 0
+    },
+    {
+      "volume_idx": 5,
+      "volume_id": "AMD2701",
+      "true_label": 0,
+      "random_k_coverage_mean": 0.0019093056228825119,
+      "inspection_coverage_mean": 0.007104403193990815,
+      "inspection_matched_volume_probs": [
+        0.7654055169558851,
+        0.23459448283242643
+      ],
+      "inspection_matched_volume_pred": 0
+    },
+    {
+      "volume_idx": 6,
+      "volume_id": "AMD2902",
+      "true_label": 0,
+      "random_k_coverage_mean": 0.001962590476190476,
+      "inspection_coverage_mean": 0.009884990476190477,
+      "inspection_matched_volume_probs": [
+        0.5951243351797263,
+        0.4048756645921772
+      ],
+      "inspection_matched_volume_pred": 0
+    },
+    {
+      "volume_idx": 7,
+      "volume_id": "AMD3202",
+      "true_label": 0,
+      "random_k_coverage_mean": 0.0026094649187492804,
+      "inspection_coverage_mean": 0.006626435331384851,
+      "inspection_matched_volume_probs": [
+        0.6859706028203169,
+        0.31402939887910497
+      ],
+      "inspection_matched_volume_pred": 0
+    },
+    {
+      "volume_idx": 8,
+      "volume_id": "AMD3302",
+      "true_label": 0,
+      "random_k_coverage_mean": 0.001997654140510792,
+      "inspection_coverage_mean": 0.011540127268036805,
+      "inspection_matched_volume_probs": [
+        0.802279425829649,
+        0.19772057343974034
+      ],
+      "inspection_matched_volume_pred": 0
+    },
+    {
+      "volume_idx": 9,
+      "volume_id": "AMD3303",
+      "true_label": 0,
+      "random_k_coverage_mean": 0.0019236963561482278,
+      "inspection_coverage_mean": 0.020535815103389275,
+      "inspection_matched_volume_probs": [
+        0.8789931875566642,
+        0.12100681172748358
+      ],
+      "inspection_matched_volume_pred": 0
+    },
+    {
+      "volume_idx": 10,
+      "volume_id": "AMD3602",
+      "true_label": 0,
+      "random_k_coverage_mean": 0.0038940682619300615,
+      "inspection_coverage_mean": 0.014126048080626225,
+      "inspection_matched_volume_probs": [
+        0.7631150004441539,
+        0.23688499965945684
+      ],
+      "inspection_matched_volume_pred": 0
+    },
+    {
+      "volume_idx": 11,
+      "volume_id": "AMD3702",
+      "true_label": 0,
+      "random_k_coverage_mean": 0.0024510372219091327,
+      "inspection_coverage_mean": 0.06021375985114815,
+      "inspection_matched_volume_probs": [
+        0.4299197796483834,
+        0.5700802203516165
+      ],
+      "inspection_matched_volume_pred": 1
+    },
+    {
+      "volume_idx": 12,
+      "volume_id": "DME0601",
+      "true_label": 1,
+      "random_k_coverage_mean": 0.0031404293456619163,
+      "inspection_coverage_mean": 0.018231658433175632,
+      "inspection_matched_volume_probs": [
+        0.04902311224101261,
+        0.9509768876830736
+      ],
+      "inspection_matched_volume_pred": 1
+    },
+    {
+      "volume_idx": 13,
+      "volume_id": "DME0702",
+      "true_label": 1,
+      "random_k_coverage_mean": 0.002512218031044651,
+      "inspection_coverage_mean": 0.012032663119134222,
+      "inspection_matched_volume_probs": [
+        0.15415785594741102,
+        0.8458421432673932
+      ],
+      "inspection_matched_volume_pred": 1
+    },
+    {
+      "volume_idx": 14,
+      "volume_id": "DME1001",
+      "true_label": 1,
+      "random_k_coverage_mean": 0.002723531046943952,
+      "inspection_coverage_mean": 0.0033311094895583583,
+      "inspection_matched_volume_probs": [
+        0.23156013059196992,
+        0.7684398685097694
+      ],
+      "inspection_matched_volume_pred": 1
+    },
+    {
+      "volume_idx": 15,
+      "volume_id": "DME1401",
+      "true_label": 1,
+      "random_k_coverage_mean": 0.0025999138470610126,
+      "inspection_coverage_mean": 0.035224250783593,
+      "inspection_matched_volume_probs": [
+        0.08370692253021843,
+        0.9162930770715078
+      ],
+      "inspection_matched_volume_pred": 1
+    },
+    {
+      "volume_idx": 16,
+      "volume_id": "DME2501",
+      "true_label": 1,
+      "random_k_coverage_mean": 0.0019202999799424112,
+      "inspection_coverage_mean": 0.0033022950641332914,
+      "inspection_matched_volume_probs": [
+        0.10408882100482124,
+        0.8959111800193788
+      ],
+      "inspection_matched_volume_pred": 1
+    },
+    {
+      "volume_idx": 17,
+      "volume_id": "DME3201",
+      "true_label": 1,
+      "random_k_coverage_mean": 0.0027427962497197735,
+      "inspection_coverage_mean": 0.010471966563174657,
+      "inspection_matched_volume_probs": [
+        0.08376646399215437,
+        0.9162335350910823
+      ],
+      "inspection_matched_volume_pred": 1
+    }
+  ],
+  "cohort": {
+    "random_k_coverage_bar": 0.002424551472945145,
+    "inspection_matched_accuracy": 0.9444444444444444,
+    "inspection_coverage_mean": 0.015494869249756814,
+    "n_volumes": 18,
+    "n_coverage_defined": 18,
+    "inspection_matched_amd_recall": 0.9166666666666666,
+    "inspection_matched_dme_recall": 1.0
+  },
+  "random_action_reference": {
+    "revisit_rate": 0.1768617021276596,
+    "n_revisits_total": 133,
+    "n_steps_total": 752,
+    "inspection_ratio_mean": 0.017939814814814815
+  }
+}

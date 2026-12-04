@@ -1,0 +1,908 @@
+{
+  "purpose": "NEH native-depth embeddings re-encoded with the FINAL V2.1 full-pool probe encoder (representation-consistent with the final M1 policy; replaces the frozen-V2-encoder cache for this evaluation)",
+  "encoder_source": "data\\probes\\final\\classifier.pt",
+  "encoder_checkpoint_sha256": "f9bb35b1f3eda1573ab87b8b6066fcbb97a8ddb0df467bad308a76ae99ca6498",
+  "npz_dir": "C:\\Users\\you\\Desktop\\Drlkimi\\neh_external_validation\\data\\processed_neh\\native",
+  "npz_read_only": true,
+  "out_dir": "data\\embeddings_neh_final",
+  "schema": [
+    "emb",
+    "burden",
+    "label",
+    "name"
+  ],
+  "burden": "zeros(N) \u2014 NEH has no lesion masks (neh convention)",
+  "label_convention": "AMD=0, DME=1, Normal=0 (inert placeholder, OOD forced-choice only \u2014 never accuracy)",
+  "files": {
+    "NEH_AMD01": {
+      "n": 24,
+      "label": 0,
+      "sha256": "762f808ede6b2e20234c233aad7be06a8481fd5d9d1328c511fe2fbc690bf7dc",
+      "native_depth_npz": 24
+    },
+    "NEH_AMD02": {
+      "n": 24,
+      "label": 0,
+      "sha256": "04ec77b2a09e9d11506d2015841cbc5ef70e58a11ff07e4ebef18bdc4061a185",
+      "native_depth_npz": 24
+    },
+    "NEH_AMD03": {
+      "n": 49,
+      "label": 0,
+      "sha256": "1b005b44ddf76d641060159f1e46bcbccf2e7451cdf1181fcded974d7698ba46",
+      "native_depth_npz": 49
+    },
+    "NEH_AMD04": {
+      "n": 30,
+      "label": 0,
+      "sha256": "ef63d24ec9b50b0d763be071661d9ca013d04be07ad41d9895deb4afc9d8ca18",
+      "native_depth_npz": 30
+    },
+    "NEH_AMD05": {
+      "n": 49,
+      "label": 0,
+      "sha256": "34c13b04da6d7d8239b062690beed13898a30675daadeab98a82cd864fa42f75",
+      "native_depth_npz": 49
+    },
+    "NEH_AMD06": {
+      "n": 37,
+      "label": 0,
+      "sha256": "f04fb30f154260355d91d33817b1fa89a49fe6ce224df789adb35bb4a8c43f67",
+      "native_depth_npz": 37
+    },
+    "NEH_AMD07": {
+      "n": 37,
+      "label": 0,
+      "sha256": "b04a9f64fd2b163065631edf920ebf3492bcb26b456d2e5ff060d690ae7770fb",
+      "native_depth_npz": 37
+    },
+    "NEH_AMD08": {
+      "n": 37,
+      "label": 0,
+      "sha256": "4ac8f4f98ed99c6870d25bf55070228e3f110b9972a057b3d1a5829fa2bc8cde",
+      "native_depth_npz": 37
+    },
+    "NEH_AMD09": {
+      "n": 18,
+      "label": 0,
+      "sha256": "1dabf62f42a85f1d7382d8f58a2ccf574542b7b6d9c3de378457721267c91148",
+      "native_depth_npz": 18
+    },
+    "NEH_AMD10": {
+      "n": 37,
+      "label": 0,
+      "sha256": "556e0cd8a658c27d03e359812d372e9e1ab1d045d3017946044e1806e63c74d1",
+      "native_depth_npz": 37
+    },
+    "NEH_AMD11": {
+      "n": 37,
+      "label": 0,
+      "sha256": "d7619ecb45a4480dc42314a012d32d9e769c9637d074424ebed4472fe7411e34",
+      "native_depth_npz": 37
+    },
+    "NEH_AMD12": {
+      "n": 24,
+      "label": 0,
+      "sha256": "1351c9883485ac97e52bae8757bf0bd68143f50b8cd0a16cef132315a5d84adb",
+      "native_depth_npz": 24
+    },
+    "NEH_AMD13": {
+      "n": 73,
+      "label": 0,
+      "sha256": "4c97840e292296ba3e9af4c6c268d19f4e624fd86365ed79aceba6d4fc4abeb3",
+      "native_depth_npz": 73
+    },
+    "NEH_AMD14": {
+      "n": 73,
+      "label": 0,
+      "sha256": "6030376bfbca940f2b12c71ee49a068716099099fd824b1359ac5636f29e54f3",
+      "native_depth_npz": 73
+    },
+    "NEH_AMD15": {
+      "n": 18,
+      "label": 0,
+      "sha256": "887c8e7746e1dc2f9fbab900291c6eae988f96ec29c46e149858ebe11b57b852",
+      "native_depth_npz": 18
+    },
+    "NEH_AMD16": {
+      "n": 30,
+      "label": 0,
+      "sha256": "d3e0c4fe5d0f61900c40f61e9e988c5c1c8facc28ad4cc18349b4a8867d8b348",
+      "native_depth_npz": 30
+    },
+    "NEH_AMD17": {
+      "n": 30,
+      "label": 0,
+      "sha256": "66379a4a9d1cfccb1a57a22e75d03dd06a2786911f5097d20e83b5b12acff554",
+      "native_depth_npz": 30
+    },
+    "NEH_AMD18": {
+      "n": 37,
+      "label": 0,
+      "sha256": "d118b5b099e000d9679ae8e4a7406a22b0ee2f797b05dea6e5f00bb4f570b98a",
+      "native_depth_npz": 37
+    },
+    "NEH_AMD19": {
+      "n": 37,
+      "label": 0,
+      "sha256": "e1d23e9cff90ec208a7eedc33b20cb6a724b072a31173abe871c94bb478e5d34",
+      "native_depth_npz": 37
+    },
+    "NEH_AMD20": {
+      "n": 30,
+      "label": 0,
+      "sha256": "82c1191a5e68ead06e174251de462123fd83d3558ba770efb2681c5c4048d18c",
+      "native_depth_npz": 30
+    },
+    "NEH_AMD21": {
+      "n": 73,
+      "label": 0,
+      "sha256": "1d35383b428205634de717441a4015dcff5907f42aff5155289464e30da56b06",
+      "native_depth_npz": 73
+    },
+    "NEH_AMD22": {
+      "n": 18,
+      "label": 0,
+      "sha256": "4c00d8783fbe5174bffa235075f54f6626cb7e7042f60647446d9214df629adc",
+      "native_depth_npz": 18
+    },
+    "NEH_AMD23": {
+      "n": 17,
+      "label": 0,
+      "sha256": "14274ac4b03713361968cffde16658125985b48e6653c1a4df7362e238c5f2b9",
+      "native_depth_npz": 17
+    },
+    "NEH_AMD24": {
+      "n": 18,
+      "label": 0,
+      "sha256": "ad69e7d5154eebf6fe1a151e1984fc0a6d1c2c00386959d16fc8a787b247b12a",
+      "native_depth_npz": 18
+    },
+    "NEH_AMD25": {
+      "n": 18,
+      "label": 0,
+      "sha256": "fff03f5bcb549e58e3dc1f5f26daae7afb768ba4dc33edcfa8213f417305eb59",
+      "native_depth_npz": 18
+    },
+    "NEH_AMD26": {
+      "n": 37,
+      "label": 0,
+      "sha256": "9fe960b300192e574a7fe78a72aa87882a66d6a62df6c046f9e2a982cfdfb921",
+      "native_depth_npz": 37
+    },
+    "NEH_AMD27": {
+      "n": 19,
+      "label": 0,
+      "sha256": "ef6a2f10d4b17a5260f6e33ea1cf3142b7ce81a761ef3ed6823d59ee9e189f76",
+      "native_depth_npz": 19
+    },
+    "NEH_AMD28": {
+      "n": 19,
+      "label": 0,
+      "sha256": "a717e4b53bbbfd059cc9c4e8ee49569786d5330999ba0e8d9080d2fdc8212e3d",
+      "native_depth_npz": 19
+    },
+    "NEH_AMD29": {
+      "n": 73,
+      "label": 0,
+      "sha256": "f86c1b2f1c82607b53f6a02fad6ddcf47d2f6f1dc4a4c725779eaa1333c8754e",
+      "native_depth_npz": 73
+    },
+    "NEH_AMD30": {
+      "n": 37,
+      "label": 0,
+      "sha256": "fec455a707a82369a4a8744ed632eca64a3ea20f128a2638376cb43bbb41bc6e",
+      "native_depth_npz": 37
+    },
+    "NEH_AMD31": {
+      "n": 61,
+      "label": 0,
+      "sha256": "000695f355fc134d75223719cda913866cbc2d4b87bb3367d9c428e151665387",
+      "native_depth_npz": 61
+    },
+    "NEH_AMD32": {
+      "n": 61,
+      "label": 0,
+      "sha256": "f4e70fae4a971f525ccc62bc0df86fb1fe1e291aa60e51824d49b0fd1dfcbf70",
+      "native_depth_npz": 61
+    },
+    "NEH_AMD33": {
+      "n": 30,
+      "label": 0,
+      "sha256": "c281add7a2d1f33a4490d44da2ddb2db7bc7a3e56540a7a8b8b684c176545849",
+      "native_depth_npz": 30
+    },
+    "NEH_AMD34": {
+      "n": 60,
+      "label": 0,
+      "sha256": "4c7d0eb9357e1bb36fca60ff24405d0f01a3eab84069b9a333fdf2a2dd33ae6e",
+      "native_depth_npz": 60
+    },
+    "NEH_AMD35": {
+      "n": 24,
+      "label": 0,
+      "sha256": "bc04175fa4a621b857d61c50e61d75a8ab722c13e0737dee231e8b3757e73f2f",
+      "native_depth_npz": 24
+    },
+    "NEH_AMD36": {
+      "n": 19,
+      "label": 0,
+      "sha256": "dd9f78b4724c1d4ddb3b380f48d4cff0f5f5761a667d9ab7643ebd619b49396c",
+      "native_depth_npz": 19
+    },
+    "NEH_AMD37": {
+      "n": 18,
+      "label": 0,
+      "sha256": "b17d29efecf3bc12688a728b37837e18772149e7af0883fb00028a43cc2a8314",
+      "native_depth_npz": 18
+    },
+    "NEH_AMD38": {
+      "n": 30,
+      "label": 0,
+      "sha256": "803ce115d8502997664d64eed28c679a72411b25360718df005d57e6cd47e9e9",
+      "native_depth_npz": 30
+    },
+    "NEH_AMD39": {
+      "n": 19,
+      "label": 0,
+      "sha256": "97a037bf293892ea6870ce1b405fdbe863097ec4a977d55ee2fd181514f32e4d",
+      "native_depth_npz": 19
+    },
+    "NEH_AMD40": {
+      "n": 19,
+      "label": 0,
+      "sha256": "d4d314a5a363b29963e4cb01f7968aa714f521f301930e566af1e072bb4b7686",
+      "native_depth_npz": 19
+    },
+    "NEH_AMD41": {
+      "n": 30,
+      "label": 0,
+      "sha256": "26511cffb1cc6af493c154aeff315f599fca48876847c3dde81440689c092579",
+      "native_depth_npz": 30
+    },
+    "NEH_AMD42": {
+      "n": 31,
+      "label": 0,
+      "sha256": "cc45a1d129db50d5b57ee8a4ab201a5898e556670a1b0cbf0dc09c131302d311",
+      "native_depth_npz": 31
+    },
+    "NEH_AMD43": {
+      "n": 31,
+      "label": 0,
+      "sha256": "1f49e4744afb82452e5794d311378fc35b4ca292f10385454e27e379adf20f30",
+      "native_depth_npz": 31
+    },
+    "NEH_AMD44": {
+      "n": 60,
+      "label": 0,
+      "sha256": "49d6e4d4e60f82ceb9e224cba06675de7a7e7249836f6de38e8be24bc0d583e9",
+      "native_depth_npz": 60
+    },
+    "NEH_AMD45": {
+      "n": 18,
+      "label": 0,
+      "sha256": "f432220d578b76dd36b1e8d00bd3923855596482ecdc011ffdd7ada5bec4cedd",
+      "native_depth_npz": 18
+    },
+    "NEH_AMD46": {
+      "n": 24,
+      "label": 0,
+      "sha256": "59d6bec7d919fa0ec2620dda2fe6ec747e93a5ce6a70ee4a20e0d6dafe9f9645",
+      "native_depth_npz": 24
+    },
+    "NEH_AMD47": {
+      "n": 23,
+      "label": 0,
+      "sha256": "81de52c3c7e3de914cc3312542ca38208b2f9615e513025b7bcb142c210c9184",
+      "native_depth_npz": 23
+    },
+    "NEH_AMD48": {
+      "n": 19,
+      "label": 0,
+      "sha256": "6f2d9164b4e0b5ee3ec19b70d2af1c12342a10122634ed4c3abcf440151e62ce",
+      "native_depth_npz": 19
+    },
+    "NEH_DME01": {
+      "n": 19,
+      "label": 1,
+      "sha256": "4b39d40cd8fa76246bb008b9e688f68a2eedeb5281625c589c738270c5fde960",
+      "native_depth_npz": 19
+    },
+    "NEH_DME02": {
+      "n": 19,
+      "label": 1,
+      "sha256": "bda937130aadadce1d3f4e124fd986485b2057e569367e3dbbb7e4d326b949ca",
+      "native_depth_npz": 19
+    },
+    "NEH_DME03": {
+      "n": 19,
+      "label": 1,
+      "sha256": "e418575aca107be22563d249b13dfc991ee85caabc96e1e2a1fb8e52d72f917b",
+      "native_depth_npz": 19
+    },
+    "NEH_DME04": {
+      "n": 18,
+      "label": 1,
+      "sha256": "45a0c6b8f2888ff94fae6792559a5d3d92db7d6817a9fb2a450aa1190f00ae38",
+      "native_depth_npz": 18
+    },
+    "NEH_DME05": {
+      "n": 19,
+      "label": 1,
+      "sha256": "e7db3018d8cbf22d8cfa62b984cb356323e98e47a590285051a96769264dd848",
+      "native_depth_npz": 19
+    },
+    "NEH_DME06": {
+      "n": 18,
+      "label": 1,
+      "sha256": "940df5d07b3f8d9d498b95368ce95b6eafd086ddd19b452bcb9af28de081f4ee",
+      "native_depth_npz": 18
+    },
+    "NEH_DME07": {
+      "n": 18,
+      "label": 1,
+      "sha256": "1a97f6e2a75e2fa1f74ae8d1035529d51cb99c37eafc38322a368011321a84a8",
+      "native_depth_npz": 18
+    },
+    "NEH_DME08": {
+      "n": 18,
+      "label": 1,
+      "sha256": "903efa42a948307319494184648e9b37c3ab3168f1e8d4d32799e653a26dc627",
+      "native_depth_npz": 18
+    },
+    "NEH_DME09": {
+      "n": 60,
+      "label": 1,
+      "sha256": "0b1124a8a74dc1b7cb0cd38768414f7367a68310f25daaa19430059e27a2956e",
+      "native_depth_npz": 60
+    },
+    "NEH_DME10": {
+      "n": 58,
+      "label": 1,
+      "sha256": "f7675248d4dd43d90462998c2dcbd198d0a690c275b070a2ec78bf7952588b94",
+      "native_depth_npz": 58
+    },
+    "NEH_DME11": {
+      "n": 19,
+      "label": 1,
+      "sha256": "bb6b64337b0372328f86290f61eb7eae9c6660ff11117751536f316c468a1c39",
+      "native_depth_npz": 19
+    },
+    "NEH_DME12": {
+      "n": 24,
+      "label": 1,
+      "sha256": "14ec02700b7278c4bf376b3c811848ff645d6038bc3e6a73b6b61289189255c9",
+      "native_depth_npz": 24
+    },
+    "NEH_DME13": {
+      "n": 18,
+      "label": 1,
+      "sha256": "273a2ca28a4024e6d5b5b5b36e86b571f65ad5536bf8b6a49ddb4aee13f3b69c",
+      "native_depth_npz": 18
+    },
+    "NEH_DME14": {
+      "n": 18,
+      "label": 1,
+      "sha256": "6856b1e845484f4c94a7d98015a7f33170c280096b1dc291b48ab8f0923c2a51",
+      "native_depth_npz": 18
+    },
+    "NEH_DME15": {
+      "n": 18,
+      "label": 1,
+      "sha256": "4810aff69d5243dbe1a2dfbeef717fa4fdd0dfaf54ca980bb341376c7d45cffc",
+      "native_depth_npz": 18
+    },
+    "NEH_DME16": {
+      "n": 25,
+      "label": 1,
+      "sha256": "dbc925f8e8d857b74abf0ade1420107432f17eee128ca68973d06473546bffd1",
+      "native_depth_npz": 25
+    },
+    "NEH_DME17": {
+      "n": 18,
+      "label": 1,
+      "sha256": "24f82f5675eea0c40e638f1dff94248ad89d795c8a4d5f2524596f398fe9e097",
+      "native_depth_npz": 18
+    },
+    "NEH_DME18": {
+      "n": 25,
+      "label": 1,
+      "sha256": "de71a0aaf116c5770058a7c1af8f70d349604caf243bbe2054a164ccf90c2edb",
+      "native_depth_npz": 25
+    },
+    "NEH_DME19": {
+      "n": 19,
+      "label": 1,
+      "sha256": "57b7247db816b2a523e3875ba36fe6ee53aead850f05ab13b59935064da1e9fb",
+      "native_depth_npz": 19
+    },
+    "NEH_DME20": {
+      "n": 19,
+      "label": 1,
+      "sha256": "6a003735b220f72b0e2d37c66e1bdf2002bc22557a41a3b771411c30c30c7665",
+      "native_depth_npz": 19
+    },
+    "NEH_DME21": {
+      "n": 18,
+      "label": 1,
+      "sha256": "13a7084dba8bce7367d84438fd1251767cd160c473e1e1ab614f6ee4021b3ea2",
+      "native_depth_npz": 18
+    },
+    "NEH_DME22": {
+      "n": 18,
+      "label": 1,
+      "sha256": "db160e6e227e0807b14ac194a895512dba6c296029f7b8b9f8d9225ce4fc8c52",
+      "native_depth_npz": 18
+    },
+    "NEH_DME23": {
+      "n": 18,
+      "label": 1,
+      "sha256": "18d4f01d7dd8e6184969b97aafe218cd3ecef23977066eb8136b37320fbbf2a4",
+      "native_depth_npz": 18
+    },
+    "NEH_DME24": {
+      "n": 18,
+      "label": 1,
+      "sha256": "08fd90287555105051eacf2ca899241b915c590192c1ba24d750d53ecd668323",
+      "native_depth_npz": 18
+    },
+    "NEH_DME25": {
+      "n": 19,
+      "label": 1,
+      "sha256": "1618fd2d5837a83b23133bf6b34e64aa22a63c336dfb040f572606b0b835bd64",
+      "native_depth_npz": 19
+    },
+    "NEH_DME26": {
+      "n": 18,
+      "label": 1,
+      "sha256": "41af1a49d809527177cbef7ebb1b2108bc57ff49eb79264f79635d3a76096467",
+      "native_depth_npz": 18
+    },
+    "NEH_DME27": {
+      "n": 19,
+      "label": 1,
+      "sha256": "2d52ad79050c1a07482e5db2e64038a41df37d9a3588c247a51b15aaf0c32c73",
+      "native_depth_npz": 19
+    },
+    "NEH_DME28": {
+      "n": 18,
+      "label": 1,
+      "sha256": "0f377ec9c732b75efaf9ebdcd5552b6746816d27f16624b5cea7d98ae01af151",
+      "native_depth_npz": 18
+    },
+    "NEH_DME29": {
+      "n": 18,
+      "label": 1,
+      "sha256": "af01976c45dbd3cd9aed1d44e242bd9290baf776b5660185c372e1dd569fb0ca",
+      "native_depth_npz": 18
+    },
+    "NEH_DME30": {
+      "n": 19,
+      "label": 1,
+      "sha256": "89e49239522642c21195521ddc86a1590390ccc97d3a9660fbc2700b383c59d7",
+      "native_depth_npz": 19
+    },
+    "NEH_DME31": {
+      "n": 19,
+      "label": 1,
+      "sha256": "a339fa8864707249963643bffddc9135c7997fc1b1bc16f49f27ba758b4886e7",
+      "native_depth_npz": 19
+    },
+    "NEH_DME32": {
+      "n": 30,
+      "label": 1,
+      "sha256": "47c542fc0d9df653dcf2b61335b67252f2e7b88b38ac2dbc453e5e4449b42efb",
+      "native_depth_npz": 30
+    },
+    "NEH_DME33": {
+      "n": 19,
+      "label": 1,
+      "sha256": "3189894260f3db2688b5e0a7f6ce7a2fc07fe5994fdb7a50985bdfce30faefc5",
+      "native_depth_npz": 19
+    },
+    "NEH_DME34": {
+      "n": 31,
+      "label": 1,
+      "sha256": "13cd12771b9b481207b613be6490c4bb50e16e64ea57ebd4ca3e997c42f2fc0e",
+      "native_depth_npz": 31
+    },
+    "NEH_DME35": {
+      "n": 19,
+      "label": 1,
+      "sha256": "4bc1400fd1d7021ec9f64d0bedd884381c4292776e64188a7816c1d36afb3923",
+      "native_depth_npz": 19
+    },
+    "NEH_DME36": {
+      "n": 24,
+      "label": 1,
+      "sha256": "c03f528ab3a77b03bc18f5fd1399cb618daeeb6155436b8b1c5c0b1e868b5c48",
+      "native_depth_npz": 24
+    },
+    "NEH_DME37": {
+      "n": 18,
+      "label": 1,
+      "sha256": "040abcae81e11075890024000a44ca769731e8252627ac9a184afa4c83c25f96",
+      "native_depth_npz": 18
+    },
+    "NEH_DME38": {
+      "n": 19,
+      "label": 1,
+      "sha256": "948301dfb4e772350045c79c5f8f72da9d3ba51a6ed74457aa61d01d28916eac",
+      "native_depth_npz": 19
+    },
+    "NEH_DME39": {
+      "n": 18,
+      "label": 1,
+      "sha256": "07d9836061a7d78fed02fdea601904ea0142431351eec1d490fab78709736cba",
+      "native_depth_npz": 18
+    },
+    "NEH_DME40": {
+      "n": 18,
+      "label": 1,
+      "sha256": "0bcbb007733257c42d45014250d12a40d419fde747011f6b2af5f602349968c4",
+      "native_depth_npz": 18
+    },
+    "NEH_DME41": {
+      "n": 18,
+      "label": 1,
+      "sha256": "5ee2b141b2fb2fa485848a0d6041b934c9e229745e2cde068f85a652576786eb",
+      "native_depth_npz": 18
+    },
+    "NEH_DME42": {
+      "n": 18,
+      "label": 1,
+      "sha256": "72f712bc46b51952a4ec3afc4f6ff7060b7fa6130312603d05e8575fc55ee286",
+      "native_depth_npz": 18
+    },
+    "NEH_DME43": {
+      "n": 18,
+      "label": 1,
+      "sha256": "78d55ef02c6001f8ab89fdb6630aa0b3a1772635e758b128aa20019772bf68d0",
+      "native_depth_npz": 18
+    },
+    "NEH_DME44": {
+      "n": 19,
+      "label": 1,
+      "sha256": "c82322e0deef50db0f61674e3060e098b92e0cf1e0a41e657ad7ea3a73e39fcc",
+      "native_depth_npz": 19
+    },
+    "NEH_DME45": {
+      "n": 18,
+      "label": 1,
+      "sha256": "88087dcdf4ff634740d48508317daa16b1f85a298e4b1dd353d1aa38aa43a01e",
+      "native_depth_npz": 18
+    },
+    "NEH_DME46": {
+      "n": 19,
+      "label": 1,
+      "sha256": "08ec78b192df914e4c0457de56094c14a930c3ad8299958a2167565c84bdff4a",
+      "native_depth_npz": 19
+    },
+    "NEH_DME47": {
+      "n": 30,
+      "label": 1,
+      "sha256": "07827d28fb3c4d7173964c5b006959f6b861d96125dabfaa452764f932a8ad9d",
+      "native_depth_npz": 30
+    },
+    "NEH_DME48": {
+      "n": 19,
+      "label": 1,
+      "sha256": "6c2203678d83b3da6257c2da17fd35a18c109ffbefeffcc109e7146945d67a6e",
+      "native_depth_npz": 19
+    },
+    "NEH_DME49": {
+      "n": 61,
+      "label": 1,
+      "sha256": "526245b65f56cafbffbeb5c44df54eda8c455e79d168917327b64346656fbcbd",
+      "native_depth_npz": 61
+    },
+    "NEH_DME50": {
+      "n": 17,
+      "label": 1,
+      "sha256": "8def2fca758aaaf0c3a6c3e00e56c82554acd6ec998b15856923fdb9f9f36fe5",
+      "native_depth_npz": 17
+    },
+    "NEH_NORM01": {
+      "n": 30,
+      "label": 0,
+      "sha256": "a5bf01b29df2f160ce7f89914c3834101903caacbf9f9bf8c76401677d7a6aba",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM02": {
+      "n": 30,
+      "label": 0,
+      "sha256": "018c90f910cf3ad19f930252e4cba1281145659f59d3ba5bc8aa2c99f0a2e5b2",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM03": {
+      "n": 30,
+      "label": 0,
+      "sha256": "f5e8a1e16d7d17a12ac291ba21c9464586d1e5e78540a7cf9941164ab63908b4",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM04": {
+      "n": 19,
+      "label": 0,
+      "sha256": "5de49b036c356762779306ba25445dfcebb077f88ea226d78edc1476fc3d5296",
+      "native_depth_npz": 19
+    },
+    "NEH_NORM05": {
+      "n": 18,
+      "label": 0,
+      "sha256": "733214abc4e0bbd16d8364b514b9833061ce6ad9605b3a6fac3c386aaa763632",
+      "native_depth_npz": 18
+    },
+    "NEH_NORM06": {
+      "n": 19,
+      "label": 0,
+      "sha256": "74f2d0777bfc1f37fea29fd41c5f732f2f47f48bd0403075309fa9bf0c7cb156",
+      "native_depth_npz": 19
+    },
+    "NEH_NORM07": {
+      "n": 19,
+      "label": 0,
+      "sha256": "fba758fa6cf20fc8b8b5e82a732c04adc2a6fa2f7750732738b15ac9dd7b12a6",
+      "native_depth_npz": 19
+    },
+    "NEH_NORM08": {
+      "n": 30,
+      "label": 0,
+      "sha256": "533f815541d60b9550b13961ebaee2e05b4657fa1a7187387df2053604ef0876",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM09": {
+      "n": 30,
+      "label": 0,
+      "sha256": "af89e446d88ebd95c6f03f40c3899f95f46e3a7d5ef0cad62f7985f492ba76b4",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM10": {
+      "n": 19,
+      "label": 0,
+      "sha256": "fb3df076e0b4c92cac3193f8c0aa6edbb26c9416861875f1060e04c310c8f59c",
+      "native_depth_npz": 19
+    },
+    "NEH_NORM11": {
+      "n": 61,
+      "label": 0,
+      "sha256": "6fd8f78ee262df1d4af6e78d7783475b7b9a9159b12ddcc8d01f3d1a289db109",
+      "native_depth_npz": 61
+    },
+    "NEH_NORM12": {
+      "n": 36,
+      "label": 0,
+      "sha256": "5d3497c40629a7460747f83743633b1cb7aeaf8058c3a32907232b1f539b8c23",
+      "native_depth_npz": 36
+    },
+    "NEH_NORM13": {
+      "n": 18,
+      "label": 0,
+      "sha256": "9a8484fd694a4ec30750bd41b121b8e70c6850424036cdfa8fb4cc3c114ec218",
+      "native_depth_npz": 18
+    },
+    "NEH_NORM14": {
+      "n": 18,
+      "label": 0,
+      "sha256": "fb74c06a500d4e54589e311d87ac8ae3180a45c488b915442655bd0f852fc238",
+      "native_depth_npz": 18
+    },
+    "NEH_NORM15": {
+      "n": 18,
+      "label": 0,
+      "sha256": "954298c65e984944698b1053b43473734f2be3f4f20e30b2a3bf34eede20c00b",
+      "native_depth_npz": 18
+    },
+    "NEH_NORM16": {
+      "n": 30,
+      "label": 0,
+      "sha256": "4e38d29a4f32dc8186bec710bf0076201d0fcdbb3e06004cfe5eb87a8d842c45",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM17": {
+      "n": 30,
+      "label": 0,
+      "sha256": "a964a003786e275d85fd65c142c583e3ddf9c633c55afedb40e960291a8cf92e",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM18": {
+      "n": 19,
+      "label": 0,
+      "sha256": "316b6d193617061da61bf56e1de1622e300d118a2aec61623eccd58418afb58d",
+      "native_depth_npz": 19
+    },
+    "NEH_NORM19": {
+      "n": 18,
+      "label": 0,
+      "sha256": "d92bbde8cd908357f08106ac85fac37e89a0cfa999fe80688b204e1f9c902a9e",
+      "native_depth_npz": 18
+    },
+    "NEH_NORM20": {
+      "n": 60,
+      "label": 0,
+      "sha256": "4bec60781054004687983b99604caba436070b9cb000e7384793cd02013f972b",
+      "native_depth_npz": 60
+    },
+    "NEH_NORM21": {
+      "n": 60,
+      "label": 0,
+      "sha256": "5193d180b09f5d62e55a61329e18e832d3d1297049dba1e86388550192482b07",
+      "native_depth_npz": 60
+    },
+    "NEH_NORM22": {
+      "n": 60,
+      "label": 0,
+      "sha256": "f6b6663d36f637d408e390a158fa4e94c06493f3fae218dd18e52f5a00561af9",
+      "native_depth_npz": 60
+    },
+    "NEH_NORM23": {
+      "n": 59,
+      "label": 0,
+      "sha256": "b9e15464bc0841bcc54566887055a080928135c1ddcae5d991c95cd51e1fb3cb",
+      "native_depth_npz": 59
+    },
+    "NEH_NORM24": {
+      "n": 60,
+      "label": 0,
+      "sha256": "77495459f70061b409fec685dd62e8f3a828ebf020f94ee1220a54cd01eaf324",
+      "native_depth_npz": 60
+    },
+    "NEH_NORM25": {
+      "n": 60,
+      "label": 0,
+      "sha256": "52880a3234cc4417e17226f246637c9bc1db27b3346d11bce1e4389249628da1",
+      "native_depth_npz": 60
+    },
+    "NEH_NORM26": {
+      "n": 30,
+      "label": 0,
+      "sha256": "69c5253c71cc0830fc62b5b455878c329b3286a83994c5c7707c749ce1f7e11a",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM27": {
+      "n": 19,
+      "label": 0,
+      "sha256": "6ef9ee3479c45946af43046ab84a47f1230a1c77b217c5f671679e643b623f0a",
+      "native_depth_npz": 19
+    },
+    "NEH_NORM28": {
+      "n": 30,
+      "label": 0,
+      "sha256": "69011f16bfad627b06317d1143ed326d4a69f5ec8de6d98ba56508ad52b0ac88",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM29": {
+      "n": 30,
+      "label": 0,
+      "sha256": "226e9f37813746e5f557d0c2c61888a1bdd31a5875b68859f9744fa0e4faa0d4",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM30": {
+      "n": 30,
+      "label": 0,
+      "sha256": "2a4bfa9c87f402d77a3d315919b581e977a48c5c3197fb804ea6a18b3afe328f",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM31": {
+      "n": 30,
+      "label": 0,
+      "sha256": "9a9e8989cd50b74212fde9e148e6246b9850fe789a9a4980d47fc0bdd9b752ab",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM32": {
+      "n": 59,
+      "label": 0,
+      "sha256": "44e9c58e25a09ee0c68e168752fe5568f27e7fc9b9c139689c24241c53e5e062",
+      "native_depth_npz": 59
+    },
+    "NEH_NORM33": {
+      "n": 59,
+      "label": 0,
+      "sha256": "bb4d0bbdfe8c83ad546ffb6a05e4b07333a18168695164fef3db07780b94fb0f",
+      "native_depth_npz": 59
+    },
+    "NEH_NORM34": {
+      "n": 19,
+      "label": 0,
+      "sha256": "efc062fd3f315058df26e9613911dba7437a2c5bd443ef55116793c4a2a54316",
+      "native_depth_npz": 19
+    },
+    "NEH_NORM35": {
+      "n": 19,
+      "label": 0,
+      "sha256": "54c5423dbbe56fad21dbf7f2ee2a8e49253c27cebe157cded9ba1996464cfc0e",
+      "native_depth_npz": 19
+    },
+    "NEH_NORM36": {
+      "n": 18,
+      "label": 0,
+      "sha256": "246bbc7784fce57beab654d3452ea3e674ba9e5fede501e82031e84eebea18e7",
+      "native_depth_npz": 18
+    },
+    "NEH_NORM37": {
+      "n": 24,
+      "label": 0,
+      "sha256": "a72a5eede5e360f85eaf56740e060b4f140b768ea722b8094394f7a6a455d64b",
+      "native_depth_npz": 24
+    },
+    "NEH_NORM38": {
+      "n": 24,
+      "label": 0,
+      "sha256": "695357acc684de84f5e86f0c1e118b114626a2a2a21d425b739a12561eae205f",
+      "native_depth_npz": 24
+    },
+    "NEH_NORM39": {
+      "n": 19,
+      "label": 0,
+      "sha256": "fd17a182f0b5f457335bfcc541e59a90c941d81a167db9319f421df6f4e4a323",
+      "native_depth_npz": 19
+    },
+    "NEH_NORM40": {
+      "n": 19,
+      "label": 0,
+      "sha256": "48f9882cf49a2bb4e73228c3e29b78dfbca009a5107ee994a1dabc28ad42bd64",
+      "native_depth_npz": 19
+    },
+    "NEH_NORM41": {
+      "n": 19,
+      "label": 0,
+      "sha256": "0b443907ec70090e8f45824f5e514e91797767ffde417466298a95216346e89f",
+      "native_depth_npz": 19
+    },
+    "NEH_NORM42": {
+      "n": 18,
+      "label": 0,
+      "sha256": "7f0f1916c89b795a430ed0e8a3857ab16c14cd4b1b78f0944e95dee2965a0be7",
+      "native_depth_npz": 18
+    },
+    "NEH_NORM43": {
+      "n": 30,
+      "label": 0,
+      "sha256": "80e59f9745fc5563cc1075ef42687c01ab650ed518fc9510e718f250424e4d52",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM44": {
+      "n": 30,
+      "label": 0,
+      "sha256": "0a8e827e29168995957a44518d7bd0dd595b7da689a893ee5e6d46df6f2cb822",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM45": {
+      "n": 18,
+      "label": 0,
+      "sha256": "0f08051c568753f991b6e5d74ef62c2c8eeb8ee888e893f70fcebd87aed8ae28",
+      "native_depth_npz": 18
+    },
+    "NEH_NORM46": {
+      "n": 59,
+      "label": 0,
+      "sha256": "7f1da7f88b033d8a1a37c98ec26c3ba0e81257afa2fdbf5480e842934390b30f",
+      "native_depth_npz": 59
+    },
+    "NEH_NORM47": {
+      "n": 60,
+      "label": 0,
+      "sha256": "edb092c64593b62c646e1998114b84f520fdce7fce2e9025b77377559866e5b6",
+      "native_depth_npz": 60
+    },
+    "NEH_NORM48": {
+      "n": 17,
+      "label": 0,
+      "sha256": "d52311f2257e7142edc366884b1998da6a4eba3c6199663e9661c956c7f04bbe",
+      "native_depth_npz": 17
+    },
+    "NEH_NORM49": {
+      "n": 30,
+      "label": 0,
+      "sha256": "b4a328b2e528dc9678e465b2edb7b1c86a89f2a4c7e599bdd5d5bff48752da9c",
+      "native_depth_npz": 30
+    },
+    "NEH_NORM50": {
+      "n": 24,
+      "label": 0,
+      "sha256": "2915a0ce779e4913ff4d8d8f4905ecab42497b1d831c0ca8291f605c2dbebaf4",
+      "native_depth_npz": 24
+    }
+  },
+  "n_files": 148,
+  "wall_sec": 45.49068749998696
+}

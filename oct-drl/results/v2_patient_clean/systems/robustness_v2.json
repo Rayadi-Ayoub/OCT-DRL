@@ -1,0 +1,227 @@
+{
+  "label": "VALIDATION-ONLY (V2 patient-clean; test split sealed and never read)",
+  "status": "OK",
+  "section": "v2_patient_clean/systems/robustness-lite",
+  "encoder_reproduction": {
+    "volume_id": "AMD0101",
+    "threshold_max_abs_diff": 0.001,
+    "preprocessing": "uint8 -> float32 / 255.0 -> (N,1,224,224); no ImageNet normalization",
+    "encoding": "encode_volume, batch_size=64, eval mode, CPU",
+    "encoder_candidate": "checkpoints/v2/classifier.pt['encoder'] (fine-tuned V2 probe encoder)",
+    "stored_emb_shape": [
+      512,
+      512
+    ],
+    "raw_imgs_shape": [
+      512,
+      224,
+      224
+    ],
+    "reencoded_emb_shape": [
+      512,
+      512
+    ],
+    "max_abs_diff": 0.0,
+    "reproduces": true,
+    "status": "OK"
+  },
+  "perturbation": {
+    "condition": "gaussian_noise:5",
+    "kind": "gaussian_noise",
+    "sigma": 5.0,
+    "domain": "uint8, clipped to [0,255], rounded",
+    "rationale": "sigma=5 was the worst V1 condition; robustness-lite runs only it (tasking)",
+    "rng": {
+      "seed": 2026,
+      "scheme": "one fresh np.random.default_rng(2026) stream; volumes consumed in fixed cohort order"
+    }
+  },
+  "comparison_reference": "all vs-clean comparisons use the re-encoded clean condition so encoding noise is separated from perturbation effects; 'stored' is the stored-embedding clean reference row set",
+  "conditions_run": [
+    "clean",
+    "gaussian_noise:5",
+    "stored"
+  ],
+  "models": [
+    "R12_seed0",
+    "R12_seed1",
+    "R12_seed2"
+  ],
+  "agent_provenance": {
+    "R12_seed0": {
+      "checkpoint_path": "runs\\v2_patient_clean\\R12_lesion5_ptrunc2_gamma099\\seed0\\checkpoints\\agent_final.pt",
+      "checkpoint_sha256": "38af8d8affa390d5883dd8a9d70ee2fc2f7dbd4078320219f65d2447f1d7d10d",
+      "training_seed": 0,
+      "episodes": 5000,
+      "classifier_md5": "9fd5392341f14204cb4a7b10e7047af9"
+    },
+    "R12_seed1": {
+      "checkpoint_path": "runs\\v2_patient_clean\\R12_lesion5_ptrunc2_gamma099\\seed1\\checkpoints\\agent_final.pt",
+      "checkpoint_sha256": "c6253eb3a7c6f51115c241ccfb7789107bbfdb3eef6ded095c66a2608328d85e",
+      "training_seed": 1,
+      "episodes": 5000,
+      "classifier_md5": "9fd5392341f14204cb4a7b10e7047af9"
+    },
+    "R12_seed2": {
+      "checkpoint_path": "runs\\v2_patient_clean\\R12_lesion5_ptrunc2_gamma099\\seed2\\checkpoints\\agent_final.pt",
+      "checkpoint_sha256": "e49c187b5c4aa60113f45ab212e3079559c10872aa8c368723263483c53b1a56",
+      "training_seed": 2,
+      "episodes": 5000,
+      "classifier_md5": "9fd5392341f14204cb4a7b10e7047af9"
+    }
+  },
+  "classifier_md5": "9fd5392341f14204cb4a7b10e7047af9",
+  "env_kwargs": {
+    "max_steps": 64,
+    "gamma": 0.99,
+    "w_clinical": 1.0,
+    "w_lesion": 5.0,
+    "beta": 0.05,
+    "step_cost": 0.01,
+    "revisit_pen": 0.05,
+    "w_term_q": 1.0,
+    "kappa": 0.03,
+    "trunc_pen": 2.0,
+    "invalid_pen": 0.05
+  },
+  "schedule": {
+    "start_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "controlled_reset_seeds": [
+      4501,
+      4502,
+      4503
+    ],
+    "start_pos": "min(N-1, floor(f*N)) (adaptivity_analysis.compute_start_pos)"
+  },
+  "n_volumes": 18,
+  "volume_ids": [
+    "AMD0101",
+    "AMD0301",
+    "AMD0401",
+    "AMD1101",
+    "AMD1601",
+    "AMD2201",
+    "AMD3001",
+    "AMD3002",
+    "AMD3401",
+    "AMD3901",
+    "AMD4001",
+    "DME0401",
+    "DME0801",
+    "DME1201",
+    "DME1301",
+    "DME1601",
+    "DME1801",
+    "DME2401"
+  ],
+  "hardware_info": {
+    "cpu_model": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "cpu_cores_physical": 8,
+    "cpu_cores_logical": 16,
+    "ram_total_gb": 63.12,
+    "gpu_model": null,
+    "gpu_vram_gb": null,
+    "cuda_available": false,
+    "os": "Windows 2022Server (10.0.20348)",
+    "python_version": "3.12.10",
+    "torch_version": "2.14.1+cpu",
+    "torch_threads": 8,
+    "measurement_device": "cpu"
+  },
+  "runtime_seconds": 263.91015458106995,
+  "per_condition": {
+    "clean": {
+      "n_trajectories": 162,
+      "per_model": {
+        "R12_seed0": {
+          "accuracy": 0.5555555555555556,
+          "n_correct": 10,
+          "n_evaluable_volumes": 18
+        },
+        "R12_seed1": {
+          "accuracy": 0.8333333333333334,
+          "n_correct": 15,
+          "n_evaluable_volumes": 18
+        },
+        "R12_seed2": {
+          "accuracy": 0.7777777777777778,
+          "n_correct": 14,
+          "n_evaluable_volumes": 18
+        }
+      },
+      "accuracy_mean_over_models": 0.7222222222222222,
+      "mean_n_unique_visited": 21.895061728395063,
+      "mean_n_selected": 3.5555555555555554,
+      "truncation_rate": 0.35185185185185186,
+      "trajectory_divergence_vs_clean": null,
+      "mean_jaccard_vs_clean": null,
+      "mean_action_seq_equal_vs_clean": null,
+      "mean_stop_pos_shift_vs_clean": null,
+      "mean_abs_conf_shift_vs_clean": null,
+      "vs_clean_note": "reference condition; comparisons undefined"
+    },
+    "gaussian_noise:5": {
+      "n_trajectories": 162,
+      "per_model": {
+        "R12_seed0": {
+          "accuracy": 0.6666666666666666,
+          "n_correct": 12,
+          "n_evaluable_volumes": 18
+        },
+        "R12_seed1": {
+          "accuracy": 0.7222222222222222,
+          "n_correct": 13,
+          "n_evaluable_volumes": 18
+        },
+        "R12_seed2": {
+          "accuracy": 0.7777777777777778,
+          "n_correct": 14,
+          "n_evaluable_volumes": 18
+        }
+      },
+      "accuracy_mean_over_models": 0.7222222222222222,
+      "mean_n_unique_visited": 21.25925925925926,
+      "mean_n_selected": 3.7222222222222223,
+      "truncation_rate": 0.36419753086419754,
+      "trajectory_divergence_vs_clean": 0.9567901234567902,
+      "mean_jaccard_vs_clean": 0.33548587900439747,
+      "mean_action_seq_equal_vs_clean": 0.043209876543209874,
+      "mean_stop_pos_shift_vs_clean": -15.701149425287356,
+      "mean_abs_conf_shift_vs_clean": 0.04134420811394115
+    },
+    "stored": {
+      "n_trajectories": 162,
+      "per_model": {
+        "R12_seed0": {
+          "accuracy": 0.5555555555555556,
+          "n_correct": 10,
+          "n_evaluable_volumes": 18
+        },
+        "R12_seed1": {
+          "accuracy": 0.8333333333333334,
+          "n_correct": 15,
+          "n_evaluable_volumes": 18
+        },
+        "R12_seed2": {
+          "accuracy": 0.7777777777777778,
+          "n_correct": 14,
+          "n_evaluable_volumes": 18
+        }
+      },
+      "accuracy_mean_over_models": 0.7222222222222222,
+      "mean_n_unique_visited": 21.895061728395063,
+      "mean_n_selected": 3.5555555555555554,
+      "truncation_rate": 0.35185185185185186,
+      "trajectory_divergence_vs_clean": 0.0,
+      "mean_jaccard_vs_clean": 1.0,
+      "mean_action_seq_equal_vs_clean": 1.0,
+      "mean_stop_pos_shift_vs_clean": 0.0,
+      "mean_abs_conf_shift_vs_clean": 0.0
+    }
+  },
+  "deferred_to_post_unseal": "full Phase-N robustness grid (all conditions + test cohort) belongs to the post-unseal final evaluation"
+}

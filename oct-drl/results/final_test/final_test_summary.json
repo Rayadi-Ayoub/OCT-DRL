@@ -1,0 +1,863 @@
+{
+ "protocol_commit": "d97dae3",
+ "infrastructure_commit": "3e8ec5a",
+ "final_config": "C4_step_high",
+ "test_eval_seed": 0,
+ "n_restarts": 3,
+ "BASELINE_SEED": 42,
+ "RANDOM_POLICY_SEED": 43,
+ "N_BASELINE_DRAWS": 1000,
+ "BOOTSTRAP_SEED": 44,
+ "N_BOOTSTRAP": 10000,
+ "unseal_utc": "2026-10-23T17:47:02.834487+00:00",
+ "models": {},
+ "central1": {
+  "summary": {
+   "diagnostic": {
+    "n_volumes": 21,
+    "n_evaluable_volumes": 21,
+    "diagnostic_complete": true,
+    "accuracy": 1.0,
+    "accuracy_denominator": 21,
+    "amd_recall": 1.0,
+    "pred_amd_count": 11,
+    "dme_recall": 1.0,
+    "pred_dme_count": 10
+   },
+   "diagnostic_full_denominator": {
+    "convention": "full cohort denominators; a volume without a prediction counts as incorrect (A1); labels: 0=AMD, 1=DME",
+    "accuracy_full_denominator": 1.0,
+    "amd_recall_full": 1.0,
+    "dme_recall_full": 1.0,
+    "balanced_accuracy": 1.0,
+    "specificity": 1.0,
+    "f1_amd": 1.0,
+    "f1_dme": 1.0,
+    "macro_f1": 1.0,
+    "confusion_matrix": {
+     "matrix": [
+      [
+       11,
+       0
+      ],
+      [
+       0,
+       10
+      ]
+     ],
+     "n_evaluable": 21,
+     "n_unevaluable": 0
+    },
+    "roc_auc": 1.0,
+    "roc_auc_n_scored": 21
+   }
+  },
+  "bootstrap": {
+   "bootstrap_seed": 44,
+   "n_bootstrap": 10000,
+   "resampling_unit": "oct_volume",
+   "note": "descriptive 95% percentile CIs only; NOT pass/fail gates, equivalence margins, or significance tests",
+   "accuracy": {
+    "estimate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_volumes": 21,
+    "n_bootstrap": 10000,
+    "seed": 44,
+    "n_defined_resamples": 10000,
+    "resampling_unit": "oct_volume",
+    "descriptive_only": true
+   },
+   "balanced_accuracy": {
+    "estimate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_volumes": 21,
+    "n_bootstrap": 10000,
+    "seed": 44,
+    "n_defined_resamples": 10000,
+    "resampling_unit": "oct_volume",
+    "descriptive_only": true
+   }
+  },
+  "metadata": {
+   "baseline": "central1",
+   "central_index_rule": "N//2 (deterministic, no adjustment)",
+   "classifier_path": "checkpoints/classifier.pt",
+   "classifier_md5": "76b468f6c7690f2669bb39de64f77fcd",
+   "split": "data\\splits\\test.csv",
+   "split_basename": "test.csv",
+   "n_volumes": 21,
+   "git_hash": "3e8ec5aa5a1afe7bb5e56987f2cab330bc4e051b"
+  }
+ },
+ "random_action_reference": {
+  "revisit_rate": 0.17323775388291518,
+  "n_revisits_total": 145,
+  "n_steps_total": 837,
+  "inspection_ratio_mean": 0.017361111111111112
+ },
+ "paired_comparisons": {},
+ "across_seed": {
+  "accuracy": {
+   "mean": 1.0,
+   "sd": 0.0,
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "balanced_accuracy": {
+   "mean": 1.0,
+   "sd": 0.0,
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "amd_recall": {
+   "mean": 1.0,
+   "sd": 0.0,
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "dme_recall": {
+   "mean": 1.0,
+   "sd": 0.0,
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "macro_f1": {
+   "mean": 1.0,
+   "sd": 0.0,
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "roc_auc": {
+   "mean": 1.0,
+   "sd": 0.0,
+   "per_seed": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "inspection_ratio": {
+   "mean": 0.00836020171957672,
+   "sd": 0.0006097932577683509,
+   "per_seed": [
+    0.00886656746031746,
+    0.007502480158730158,
+    0.008711557539682542
+   ]
+  },
+  "selection_ratio": {
+   "mean": 0.0020667989417989417,
+   "sd": 3.8666267637792976e-05,
+   "per_seed": [
+    0.0021081349206349205,
+    0.002015128968253968,
+    0.002077132936507937
+   ]
+  },
+  "n_unique_visited": {
+   "mean": 4.280423280423281,
+   "sd": 0.31221414797739566,
+   "per_seed": [
+    4.5396825396825395,
+    3.841269841269841,
+    4.460317460317461
+   ]
+  },
+  "n_selected": {
+   "mean": 1.0582010582010581,
+   "sd": 0.019797129030550004,
+   "per_seed": [
+    1.0793650793650793,
+    1.0317460317460316,
+    1.0634920634920637
+   ]
+  },
+  "revisit_fraction": {
+   "mean": 0.24443504388407122,
+   "sd": 0.15082723314912652,
+   "per_seed": [
+    0.4543918918918919,
+    0.17204301075268819,
+    0.10687022900763359
+   ]
+  },
+  "lesion_coverage": {
+   "mean": 0.006766754656515716,
+   "sd": 0.0008903592557118303,
+   "per_seed": [
+    0.006085453528802762,
+    0.008024455375151297,
+    0.006190355065593087
+   ]
+  },
+  "coverage_advantage_vs_random_k": {
+   "mean": 0.004688746866296109,
+   "sd": 0.000924839166355165,
+   "per_seed": [
+    0.00397250681286444,
+    0.005994622855711163,
+    0.004099110930312724
+   ]
+  },
+  "accuracy_minus_random_m": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "per_seed": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "random_action_reference_identical_across_models": true,
+ "classifier_md5": "76b468f6c7690f2669bb39de64f77fcd",
+ "test_cohort_size": 21,
+ "model_identities": [
+  {
+   "model_id": "C4-S1",
+   "checkpoint_path": "runs/5c_level6/C4_step_high/seed1/checkpoints/agent_ep3000.pt",
+   "checkpoint_size": 5376401,
+   "checkpoint_sha256": "7dd9c56958226430500f59d3efbb5c7498146a22a3754097f4b883ef9f5b7609",
+   "training_seed": 1,
+   "checkpoint_episode": 3000,
+   "classifier_path": "checkpoints/classifier.pt",
+   "classifier_md5": "76b468f6c7690f2669bb39de64f77fcd",
+   "split": "data\\splits\\test.csv",
+   "split_basename": "test.csv",
+   "test_eval_seed": 0,
+   "n_restarts": 3,
+   "n_volumes": 21,
+   "env_config": {
+    "reward_version": "v2",
+    "w_clinical": 1.0,
+    "w_lesion": 2.0,
+    "step_cost": 0.02,
+    "revisit_pen": 0.05,
+    "w_terminal": 1.0,
+    "invalid_pen": 0.05,
+    "evidence_noise": 0.0,
+    "max_steps": 64
+   },
+   "device": "cpu",
+   "git_hash": "3e8ec5aa5a1afe7bb5e56987f2cab330bc4e051b"
+  },
+  {
+   "model_id": "C4-S2",
+   "checkpoint_path": "runs/5c_level6/C4_step_high/seed2/checkpoints/agent_ep4500.pt",
+   "checkpoint_size": 5376401,
+   "checkpoint_sha256": "cdd7844517dbfaf9603e8dc8745a347a86cc059af2d05305ce32c0bb70c28d00",
+   "training_seed": 2,
+   "checkpoint_episode": 4500,
+   "classifier_path": "checkpoints/classifier.pt",
+   "classifier_md5": "76b468f6c7690f2669bb39de64f77fcd",
+   "split": "data\\splits\\test.csv",
+   "split_basename": "test.csv",
+   "test_eval_seed": 0,
+   "n_restarts": 3,
+   "n_volumes": 21,
+   "env_config": {
+    "reward_version": "v2",
+    "w_clinical": 1.0,
+    "w_lesion": 2.0,
+    "step_cost": 0.02,
+    "revisit_pen": 0.05,
+    "w_terminal": 1.0,
+    "invalid_pen": 0.05,
+    "evidence_noise": 0.0,
+    "max_steps": 64
+   },
+   "device": "cpu",
+   "git_hash": "3e8ec5aa5a1afe7bb5e56987f2cab330bc4e051b"
+  },
+  {
+   "model_id": "C4-S3",
+   "checkpoint_path": "runs/5c_level6/C4_step_high/seed3/checkpoints/agent_ep4000.pt",
+   "checkpoint_size": 5376401,
+   "checkpoint_sha256": "b4bc1724324a4f9e29519eb201d156763c291d2d705193223e8203677e0479ef",
+   "training_seed": 3,
+   "checkpoint_episode": 4000,
+   "classifier_path": "checkpoints/classifier.pt",
+   "classifier_md5": "76b468f6c7690f2669bb39de64f77fcd",
+   "split": "data\\splits\\test.csv",
+   "split_basename": "test.csv",
+   "test_eval_seed": 0,
+   "n_restarts": 3,
+   "n_volumes": 21,
+   "env_config": {
+    "reward_version": "v2",
+    "w_clinical": 1.0,
+    "w_lesion": 2.0,
+    "step_cost": 0.02,
+    "revisit_pen": 0.05,
+    "w_terminal": 1.0,
+    "invalid_pen": 0.05,
+    "evidence_noise": 0.0,
+    "max_steps": 64
+   },
+   "device": "cpu",
+   "git_hash": "3e8ec5aa5a1afe7bb5e56987f2cab330bc4e051b"
+  }
+ ],
+ "per_model": {
+  "C4-S1": {
+   "diagnostic": {
+    "n_volumes": 21,
+    "n_evaluable_volumes": 21,
+    "diagnostic_complete": true,
+    "accuracy": 1.0,
+    "accuracy_denominator": 21,
+    "amd_recall": 1.0,
+    "pred_amd_count": 11,
+    "dme_recall": 1.0,
+    "pred_dme_count": 10
+   },
+   "diagnostic_full_denominator": {
+    "convention": "full cohort denominators; a volume without a prediction counts as incorrect (A1); labels: 0=AMD, 1=DME",
+    "accuracy_full_denominator": 1.0,
+    "amd_recall_full": 1.0,
+    "dme_recall_full": 1.0,
+    "balanced_accuracy": 1.0,
+    "specificity": 1.0,
+    "f1_amd": 1.0,
+    "f1_dme": 1.0,
+    "macro_f1": 1.0,
+    "confusion_matrix": {
+     "matrix": [
+      [
+       11,
+       0
+      ],
+      [
+       0,
+       10
+      ]
+     ],
+     "n_evaluable": 21,
+     "n_unevaluable": 0
+    },
+    "roc_auc": 1.0,
+    "roc_auc_n_scored": 21
+   },
+   "acquisition": {
+    "n_steps_mean": 9.396825396825397,
+    "n_steps_median": 5.333333333333333,
+    "n_unique_visited_mean": 4.5396825396825395,
+    "n_unique_visited_median": 4.0,
+    "n_selected_mean": 1.0793650793650793,
+    "n_selected_median": 1.0,
+    "n_revisits_mean": 4.26984126984127,
+    "n_revisits_median": 0.0,
+    "inspection_ratio_mean": 0.00886656746031746,
+    "inspection_ratio_median": 0.0078125,
+    "selection_ratio_mean": 0.0021081349206349205,
+    "selection_ratio_median": 0.001953125,
+    "n_selected_per_max_steps_mean": 0.016865079365079364,
+    "n_selected_per_max_steps_median": 0.015625,
+    "revisit_fraction_mean_cohort_mean": 0.08577921108163045,
+    "revisit_fraction_mean_cohort_median": 0.0,
+    "invalid_stop_count_mean_cohort_mean": 0.0,
+    "invalid_stop_count_mean_cohort_median": 0.0,
+    "lesion_coverage_mean": 0.006085453528802762,
+    "lesion_coverage_n_defined": 21,
+    "stop_step_mean": 5.694915254237288,
+    "stop_step_n_valid_stops": 59
+   },
+   "protocol_rates": {
+    "invalid_stop_rate": 0.0,
+    "truncation_rate": 0.06349206349206349,
+    "volume_truncation_fraction_mean": 0.06349206349206349,
+    "revisit_rate": 0.4543918918918919,
+    "stop_fraction": 0.9365079365079365
+   },
+   "bootstrap": {
+    "bootstrap_seed": 44,
+    "n_bootstrap": 10000,
+    "resampling_unit": "oct_volume",
+    "note": "descriptive 95% percentile CIs only; NOT pass/fail gates, equivalence margins, or significance tests; a CI containing zero is not proof of equivalence",
+    "accuracy": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    },
+    "balanced_accuracy": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    },
+    "inspection_ratio": {
+     "estimate": 0.00886656746031746,
+     "ci95": [
+      0.006510416666666668,
+      0.011657521081349195
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    },
+    "selection_ratio": {
+     "estimate": 0.0021081349206349205,
+     "ci95": [
+      0.0018911210317460315,
+      0.00248015873015873
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    },
+    "lesion_coverage": {
+     "estimate": 0.006085453528802762,
+     "ci95": [
+      0.0037122840658288013,
+      0.008812709632400738
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    }
+   },
+   "baseline_cohort": {
+    "random_k_coverage_bar": 0.0021129467159383226,
+    "inspection_matched_accuracy": 1.0,
+    "inspection_coverage_mean": 0.008858869296273802,
+    "n_volumes": 21,
+    "n_coverage_defined": 21,
+    "inspection_matched_amd_recall": 1.0,
+    "inspection_matched_dme_recall": 1.0
+   },
+   "paired_coverage_advantage": {
+    "estimate": 0.00397250681286444,
+    "ci95": [
+     0.0016799108232853756,
+     0.006629630686694068
+    ],
+    "n_volumes": 21,
+    "n_bootstrap": 10000,
+    "seed": 44,
+    "n_defined_resamples": 10000,
+    "resampling_unit": "oct_volume",
+    "descriptive_only": true,
+    "statistic_difference": true
+   },
+   "paired_accuracy_vs_random_m": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_volumes": 21,
+    "n_bootstrap": 10000,
+    "seed": 44,
+    "n_defined_resamples": 10000,
+    "resampling_unit": "oct_volume",
+    "descriptive_only": true,
+    "statistic_difference": true
+   }
+  },
+  "C4-S2": {
+   "diagnostic": {
+    "n_volumes": 21,
+    "n_evaluable_volumes": 21,
+    "diagnostic_complete": true,
+    "accuracy": 1.0,
+    "accuracy_denominator": 21,
+    "amd_recall": 1.0,
+    "pred_amd_count": 11,
+    "dme_recall": 1.0,
+    "pred_dme_count": 10
+   },
+   "diagnostic_full_denominator": {
+    "convention": "full cohort denominators; a volume without a prediction counts as incorrect (A1); labels: 0=AMD, 1=DME",
+    "accuracy_full_denominator": 1.0,
+    "amd_recall_full": 1.0,
+    "dme_recall_full": 1.0,
+    "balanced_accuracy": 1.0,
+    "specificity": 1.0,
+    "f1_amd": 1.0,
+    "f1_dme": 1.0,
+    "macro_f1": 1.0,
+    "confusion_matrix": {
+     "matrix": [
+      [
+       11,
+       0
+      ],
+      [
+       0,
+       10
+      ]
+     ],
+     "n_evaluable": 21,
+     "n_unevaluable": 0
+    },
+    "roc_auc": 1.0,
+    "roc_auc_n_scored": 21
+   },
+   "acquisition": {
+    "n_steps_mean": 7.380952380952381,
+    "n_steps_median": 4.666666666666667,
+    "n_unique_visited_mean": 3.841269841269841,
+    "n_unique_visited_median": 3.3333333333333335,
+    "n_selected_mean": 1.0317460317460316,
+    "n_selected_median": 1.0,
+    "n_revisits_mean": 1.26984126984127,
+    "n_revisits_median": 0.0,
+    "inspection_ratio_mean": 0.007502480158730158,
+    "inspection_ratio_median": 0.006510416666666667,
+    "selection_ratio_mean": 0.002015128968253968,
+    "selection_ratio_median": 0.001953125,
+    "n_selected_per_max_steps_mean": 0.016121031746031744,
+    "n_selected_per_max_steps_median": 0.015625,
+    "revisit_fraction_mean_cohort_mean": 0.030768999518999522,
+    "revisit_fraction_mean_cohort_median": 0.0,
+    "invalid_stop_count_mean_cohort_mean": 0.2857142857142857,
+    "invalid_stop_count_mean_cohort_median": 0.0,
+    "lesion_coverage_mean": 0.008024455375151297,
+    "lesion_coverage_n_defined": 21,
+    "stop_step_mean": 4.55,
+    "stop_step_n_valid_stops": 60
+   },
+   "protocol_rates": {
+    "invalid_stop_rate": 0.03870967741935484,
+    "truncation_rate": 0.047619047619047616,
+    "volume_truncation_fraction_mean": 0.047619047619047616,
+    "revisit_rate": 0.17204301075268819,
+    "stop_fraction": 0.9523809523809523
+   },
+   "bootstrap": {
+    "bootstrap_seed": 44,
+    "n_bootstrap": 10000,
+    "resampling_unit": "oct_volume",
+    "note": "descriptive 95% percentile CIs only; NOT pass/fail gates, equivalence margins, or significance tests; a CI containing zero is not proof of equivalence",
+    "accuracy": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    },
+    "balanced_accuracy": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    },
+    "inspection_ratio": {
+     "estimate": 0.007502480158730158,
+     "ci95": [
+      0.005859375000000002,
+      0.009238591269841268
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    },
+    "selection_ratio": {
+     "estimate": 0.002015128968253968,
+     "ci95": [
+      0.0018911210317460315,
+      0.0021391369047619045
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    },
+    "lesion_coverage": {
+     "estimate": 0.008024455375151297,
+     "ci95": [
+      0.005082516284934374,
+      0.011493715475817904
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    }
+   },
+   "baseline_cohort": {
+    "random_k_coverage_bar": 0.0020298325194401338,
+    "inspection_matched_accuracy": 1.0,
+    "inspection_coverage_mean": 0.007553436830002919,
+    "n_volumes": 21,
+    "n_coverage_defined": 21,
+    "inspection_matched_amd_recall": 1.0,
+    "inspection_matched_dme_recall": 1.0
+   },
+   "paired_coverage_advantage": {
+    "estimate": 0.005994622855711163,
+    "ci95": [
+     0.0031037151040456804,
+     0.009421443596497724
+    ],
+    "n_volumes": 21,
+    "n_bootstrap": 10000,
+    "seed": 44,
+    "n_defined_resamples": 10000,
+    "resampling_unit": "oct_volume",
+    "descriptive_only": true,
+    "statistic_difference": true
+   },
+   "paired_accuracy_vs_random_m": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_volumes": 21,
+    "n_bootstrap": 10000,
+    "seed": 44,
+    "n_defined_resamples": 10000,
+    "resampling_unit": "oct_volume",
+    "descriptive_only": true,
+    "statistic_difference": true
+   }
+  },
+  "C4-S3": {
+   "diagnostic": {
+    "n_volumes": 21,
+    "n_evaluable_volumes": 21,
+    "diagnostic_complete": true,
+    "accuracy": 1.0,
+    "accuracy_denominator": 21,
+    "amd_recall": 1.0,
+    "pred_amd_count": 11,
+    "dme_recall": 1.0,
+    "pred_dme_count": 10
+   },
+   "diagnostic_full_denominator": {
+    "convention": "full cohort denominators; a volume without a prediction counts as incorrect (A1); labels: 0=AMD, 1=DME",
+    "accuracy_full_denominator": 1.0,
+    "amd_recall_full": 1.0,
+    "dme_recall_full": 1.0,
+    "balanced_accuracy": 1.0,
+    "specificity": 1.0,
+    "f1_amd": 1.0,
+    "f1_dme": 1.0,
+    "macro_f1": 1.0,
+    "confusion_matrix": {
+     "matrix": [
+      [
+       11,
+       0
+      ],
+      [
+       0,
+       10
+      ]
+     ],
+     "n_evaluable": 21,
+     "n_unevaluable": 0
+    },
+    "roc_auc": 1.0,
+    "roc_auc_n_scored": 21
+   },
+   "acquisition": {
+    "n_steps_mean": 8.317460317460316,
+    "n_steps_median": 5.0,
+    "n_unique_visited_mean": 4.460317460317461,
+    "n_unique_visited_median": 4.333333333333333,
+    "n_selected_mean": 1.0634920634920637,
+    "n_selected_median": 1.0,
+    "n_revisits_mean": 0.8888888888888887,
+    "n_revisits_median": 0.0,
+    "inspection_ratio_mean": 0.008711557539682542,
+    "inspection_ratio_median": 0.008463541666666666,
+    "selection_ratio_mean": 0.002077132936507937,
+    "selection_ratio_median": 0.001953125,
+    "n_selected_per_max_steps_mean": 0.016617063492063495,
+    "n_selected_per_max_steps_median": 0.015625,
+    "revisit_fraction_mean_cohort_mean": 0.016286375661375658,
+    "revisit_fraction_mean_cohort_median": 0.0,
+    "invalid_stop_count_mean_cohort_mean": 0.9682539682539681,
+    "invalid_stop_count_mean_cohort_median": 0.0,
+    "lesion_coverage_mean": 0.006190355065593087,
+    "lesion_coverage_n_defined": 21,
+    "stop_step_mean": 4.5423728813559325,
+    "stop_step_n_valid_stops": 59
+   },
+   "protocol_rates": {
+    "invalid_stop_rate": 0.11641221374045801,
+    "truncation_rate": 0.06349206349206349,
+    "volume_truncation_fraction_mean": 0.06349206349206349,
+    "revisit_rate": 0.10687022900763359,
+    "stop_fraction": 0.9365079365079365
+   },
+   "bootstrap": {
+    "bootstrap_seed": 44,
+    "n_bootstrap": 10000,
+    "resampling_unit": "oct_volume",
+    "note": "descriptive 95% percentile CIs only; NOT pass/fail gates, equivalence margins, or significance tests; a CI containing zero is not proof of equivalence",
+    "accuracy": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    },
+    "balanced_accuracy": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    },
+    "inspection_ratio": {
+     "estimate": 0.008711557539682542,
+     "ci95": [
+      0.006448412698412698,
+      0.011222718253968254
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    },
+    "selection_ratio": {
+     "estimate": 0.002077132936507937,
+     "ci95": [
+      0.0019221230158730155,
+      0.0022941468253968255
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    },
+    "lesion_coverage": {
+     "estimate": 0.006190355065593087,
+     "ci95": [
+      0.003855646351806484,
+      0.008965030081354332
+     ],
+     "n_volumes": 21,
+     "n_bootstrap": 10000,
+     "seed": 44,
+     "n_defined_resamples": 10000,
+     "resampling_unit": "oct_volume",
+     "descriptive_only": true
+    }
+   },
+   "baseline_cohort": {
+    "random_k_coverage_bar": 0.0020912441352803628,
+    "inspection_matched_accuracy": 1.0,
+    "inspection_coverage_mean": 0.008744088710112513,
+    "n_volumes": 21,
+    "n_coverage_defined": 21,
+    "inspection_matched_amd_recall": 1.0,
+    "inspection_matched_dme_recall": 1.0
+   },
+   "paired_coverage_advantage": {
+    "estimate": 0.004099110930312724,
+    "ci95": [
+     0.0017844751276340192,
+     0.006857136529491345
+    ],
+    "n_volumes": 21,
+    "n_bootstrap": 10000,
+    "seed": 44,
+    "n_defined_resamples": 10000,
+    "resampling_unit": "oct_volume",
+    "descriptive_only": true,
+    "statistic_difference": true
+   },
+   "paired_accuracy_vs_random_m": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_volumes": 21,
+    "n_bootstrap": 10000,
+    "seed": 44,
+    "n_defined_resamples": 10000,
+    "resampling_unit": "oct_volume",
+    "descriptive_only": true,
+    "statistic_difference": true
+   }
+  }
+ },
+ "note": "No TEST-based model selection was performed; all three fixed replicates reported regardless of outcome.",
+ "summary_correction_note": "Across-seed fields accuracy/amd_recall/dme_recall/revisit_fraction/accuracy_minus_random_m were filled from the already-recorded per-model artifacts after a key-name bookkeeping defect in the orchestration; no re-evaluation, no re-read of TEST, no metric change. All other fields unchanged."
+}

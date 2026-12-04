@@ -1,0 +1,36 @@
+{
+  "name": "M1_fractional",
+  "description": "F1 ACTIONS only: fractional action space {+-1/16, +-1/64, +-1 scan, SELECT, STOP} on the V2 baseline (reversal-only advisory masking, 1042-dim state, R12 reward, legacy penalties reachable). Isolates the action-space factor.",
+  "env": {
+    "fractional": true,
+    "full_mask": false,
+    "state_sel": false,
+    "legacy_penalties": true,
+    "phi_terminal_zero": false,
+    "w_clinical": 1.0,
+    "w_lesion": 5.0,
+    "beta": 0.05,
+    "step_cost": 0.01,
+    "revisit_pen": 0.05,
+    "w_term_q": 1.0,
+    "kappa": 0.03,
+    "trunc_pen": 2.0,
+    "invalid_pen": 0.05,
+    "gamma": 0.99
+  },
+  "agent": {
+    "state_dim": 1042,
+    "gamma": 0.99,
+    "double": true,
+    "dueling": true,
+    "lr": 1e-4,
+    "batch": 64,
+    "buffer": 50000,
+    "target_sync": 500,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay": 0.9995
+  },
+  "max_steps": 64,
+  "seeds": [0, 1, 2]
+}

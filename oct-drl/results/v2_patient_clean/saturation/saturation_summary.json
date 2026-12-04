@@ -1,0 +1,365 @@
+{
+ "classifier": "checkpoints/v2/classifier.pt",
+ "classifier_md5": "9fd5392341f14204cb4a7b10e7047af9",
+ "classifier_val_acc_at_selection": 0.667,
+ "classifier_val_auc": 0.933,
+ "cohort": {
+  "n_volumes": 83,
+  "splits": {
+   "train": 65,
+   "val": 18
+  },
+  "diseases": {
+   "AMD": 49,
+   "DME": 34
+  },
+  "test_volumes": "SEALED \u2014 never read (21 volumes)",
+  "n_slices": 42127
+ },
+ "seed": 42,
+ "slice_accuracy": {
+  "train": 0.7406338306341345,
+  "val": 0.6369357638888888
+ },
+ "slice_accuracy_all": 0.7179481092885798,
+ "slice_accuracy_by_disease": {
+  "train": {
+   "AMD": 0.7913240131578947,
+   "DME": 0.6673355629877369
+  },
+  "val": {
+   "AMD": 0.7592329545454546,
+   "DME": 0.4447544642857143
+  }
+ },
+ "volume_macro_frac_correct": {
+  "train": {
+   "n_volumes": 65,
+   "mean_frac_correct": 0.7390436633039091,
+   "median_frac_correct": 0.79296875,
+   "sd": 0.2087340604428633,
+   "min": 0.158203125,
+   "max": 1.0,
+   "boot_mean": 0.7390982881383985,
+   "boot_ci95": [
+    0.6877182628270806,
+    0.7878690376733921
+   ]
+  },
+  "val": {
+   "n_volumes": 18,
+   "mean_frac_correct": 0.6369357638888888,
+   "median_frac_correct": 0.6611328125,
+   "sd": 0.2523130239266183,
+   "min": 0.16015625,
+   "max": 0.98828125,
+   "boot_mean": 0.6363015842013888,
+   "boot_ci95": [
+    0.5194173177083333,
+    0.7466389973958333
+   ]
+  },
+  "all": {
+   "n_volumes": 83,
+   "mean_frac_correct": 0.7168997815030614,
+   "median_frac_correct": 0.767578125
+  }
+ },
+ "true_class_prob": {
+  "train": {
+   "mean_of_means": 0.72404944896698,
+   "median": 0.9288060665130615,
+   "mean_of_max": 0.9787948131561279,
+   "mean_of_min": 0.08089734613895416
+  },
+  "val": {
+   "mean_of_means": 0.628703773021698,
+   "median": 0.8619875907897949,
+   "mean_of_max": 0.9783197045326233,
+   "mean_of_min": 0.06067431718111038
+  }
+ },
+ "baselines": [
+  {
+   "split": "train",
+   "n_reps": 1000,
+   "seed": 42,
+   "mean_acc": 0.7398769230769231,
+   "std_acc": 0.0466017649562913,
+   "p2_5": 0.6461538461538462,
+   "p97_5": 0.8307692307692308,
+   "n_volumes_x": 65,
+   "central1_acc": 0.7692307692307693,
+   "n_volumes_y": 65,
+   "oracle1_acc": 1.0,
+   "mean_best_slice_prob": 0.9787948131561279
+  },
+  {
+   "split": "val",
+   "n_reps": 1000,
+   "seed": 42,
+   "mean_acc": 0.6414444444444445,
+   "std_acc": 0.09272759787359644,
+   "p2_5": 0.4444444444444444,
+   "p97_5": 0.8333333333333334,
+   "n_volumes_x": 18,
+   "central1_acc": 0.6111111111111112,
+   "n_volumes_y": 18,
+   "oracle1_acc": 1.0,
+   "mean_best_slice_prob": 0.9783197045326233
+  }
+ ],
+ "uniform_k": [
+  {
+   "K": 1,
+   "split": "train",
+   "n_volumes": 65,
+   "acc": 0.7692307692307693
+  },
+  {
+   "K": 1,
+   "split": "val",
+   "n_volumes": 18,
+   "acc": 0.6111111111111112
+  },
+  {
+   "K": 1,
+   "split": "all_AMD",
+   "n_volumes": 49,
+   "acc": 1.0
+  },
+  {
+   "K": 1,
+   "split": "all_DME",
+   "n_volumes": 34,
+   "acc": 0.35294117647058826
+  },
+  {
+   "K": 1,
+   "split": "all",
+   "n_volumes": 83,
+   "acc": 0.7349397590361446
+  },
+  {
+   "K": 2,
+   "split": "train",
+   "n_volumes": 65,
+   "acc": 0.8
+  },
+  {
+   "K": 2,
+   "split": "val",
+   "n_volumes": 18,
+   "acc": 0.7222222222222222
+  },
+  {
+   "K": 2,
+   "split": "all_AMD",
+   "n_volumes": 49,
+   "acc": 0.9591836734693877
+  },
+  {
+   "K": 2,
+   "split": "all_DME",
+   "n_volumes": 34,
+   "acc": 0.5294117647058824
+  },
+  {
+   "K": 2,
+   "split": "all",
+   "n_volumes": 83,
+   "acc": 0.7831325301204819
+  },
+  {
+   "K": 5,
+   "split": "train",
+   "n_volumes": 65,
+   "acc": 0.8153846153846154
+  },
+  {
+   "K": 5,
+   "split": "val",
+   "n_volumes": 18,
+   "acc": 0.6666666666666666
+  },
+  {
+   "K": 5,
+   "split": "all_AMD",
+   "n_volumes": 49,
+   "acc": 1.0
+  },
+  {
+   "K": 5,
+   "split": "all_DME",
+   "n_volumes": 34,
+   "acc": 0.47058823529411764
+  },
+  {
+   "K": 5,
+   "split": "all",
+   "n_volumes": 83,
+   "acc": 0.7831325301204819
+  },
+  {
+   "K": 10,
+   "split": "train",
+   "n_volumes": 65,
+   "acc": 0.8307692307692308
+  },
+  {
+   "K": 10,
+   "split": "val",
+   "n_volumes": 18,
+   "acc": 0.6666666666666666
+  },
+  {
+   "K": 10,
+   "split": "all_AMD",
+   "n_volumes": 49,
+   "acc": 1.0
+  },
+  {
+   "K": 10,
+   "split": "all_DME",
+   "n_volumes": 34,
+   "acc": 0.5
+  },
+  {
+   "K": 10,
+   "split": "all",
+   "n_volumes": 83,
+   "acc": 0.7951807228915663
+  }
+ ],
+ "full_volume": [
+  {
+   "split": "train",
+   "n_volumes": 65,
+   "acc": 0.8
+  },
+  {
+   "split": "val",
+   "n_volumes": 18,
+   "acc": 0.6666666666666666
+  },
+  {
+   "split": "all_AMD",
+   "n_volumes": 49,
+   "acc": 1.0
+  },
+  {
+   "split": "all_DME",
+   "n_volumes": 34,
+   "acc": 0.4411764705882353
+  },
+  {
+   "split": "all",
+   "n_volumes": 83,
+   "acc": 0.7710843373493976
+  }
+ ],
+ "lesion_strata": [
+  {
+   "disease": "AMD",
+   "lesion_positive": false,
+   "n_slices": 18415,
+   "accuracy": 0.7104534346999728,
+   "mean_true_class_prob": 0.7244260311126709,
+   "median_true_class_prob": 0.9545488953590393
+  },
+  {
+   "disease": "AMD",
+   "lesion_positive": true,
+   "n_slices": 6673,
+   "accuracy": 0.9874119586392927,
+   "mean_true_class_prob": 0.9866654276847839,
+   "median_true_class_prob": 1.0
+  },
+  {
+   "disease": "DME",
+   "lesion_positive": false,
+   "n_slices": 11158,
+   "accuracy": 0.6839935472306865,
+   "mean_true_class_prob": 0.6287382245063782,
+   "median_true_class_prob": 0.8300228118896484
+  },
+  {
+   "disease": "DME",
+   "lesion_positive": true,
+   "n_slices": 5881,
+   "accuracy": 0.5000850195544976,
+   "mean_true_class_prob": 0.4668281674385071,
+   "median_true_class_prob": 0.5003374814987183
+  }
+ ],
+ "spearman_burden_confidence": [
+  {
+   "group": "AMD",
+   "spearman_rho": 0.634577835056372,
+   "p_value": 0.0,
+   "n_slices": 25088
+  },
+  {
+   "group": "DME",
+   "spearman_rho": -0.19345868021836551,
+   "p_value": 2.407698606060112e-143,
+   "n_slices": 17039
+  },
+  {
+   "group": "ALL",
+   "spearman_rho": 0.2358435878555051,
+   "p_value": 0.0,
+   "n_slices": 42127
+  }
+ ],
+ "central_vs_peripheral": [
+  {
+   "disease": "AMD",
+   "zone": "central",
+   "n_slices": 4998,
+   "accuracy": 0.9941976790716287,
+   "mean_true_class_prob": 0.9913046360015869,
+   "mean_pred_class_prob": 0.9942570924758911
+  },
+  {
+   "disease": "AMD",
+   "zone": "peripheral",
+   "n_slices": 5096,
+   "accuracy": 0.5879120879120879,
+   "mean_true_class_prob": 0.6141283512115479,
+   "mean_pred_class_prob": 0.8407403826713562
+  },
+  {
+   "disease": "DME",
+   "zone": "central",
+   "n_slices": 3395,
+   "accuracy": 0.4459499263622975,
+   "mean_true_class_prob": 0.4201783835887909,
+   "mean_pred_class_prob": 0.8970091342926025
+  },
+  {
+   "disease": "DME",
+   "zone": "peripheral",
+   "n_slices": 3460,
+   "accuracy": 0.753757225433526,
+   "mean_true_class_prob": 0.6777649521827698,
+   "mean_pred_class_prob": 0.8479825258255005
+  },
+  {
+   "disease": "ALL",
+   "zone": "central",
+   "n_slices": 8393,
+   "accuracy": 0.7724294054569284,
+   "mean_true_class_prob": 0.7602818608283997,
+   "mean_pred_class_prob": 0.9549198746681213
+  },
+  {
+   "disease": "ALL",
+   "zone": "peripheral",
+   "n_slices": 8556,
+   "accuracy": 0.6549789621318373,
+   "mean_true_class_prob": 0.6398626565933228,
+   "mean_pred_class_prob": 0.843669056892395
+  }
+ ]
+}

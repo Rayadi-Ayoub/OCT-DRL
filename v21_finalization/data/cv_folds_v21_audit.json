@@ -1,0 +1,143 @@
+{
+  "n_volumes": 192,
+  "n_unique_names": 192,
+  "n_case_keys": 135,
+  "key_multiplicity": {
+    "keys_x1": 90,
+    "keys_x2": 33,
+    "keys_x3": 12
+  },
+  "strata_full_release": {
+    "AMD|labeled=True": {
+      "keys": 43,
+      "vols": 62
+    },
+    "AMD|labeled=False": {
+      "keys": 30,
+      "vols": 44
+    },
+    "DME|labeled=True": {
+      "keys": 37,
+      "vols": 42
+    },
+    "DME|labeled=False": {
+      "keys": 25,
+      "vols": 44
+    }
+  },
+  "labeled_keys": 80,
+  "labeled_vols": 104,
+  "labeled_patient_count_paper": {
+    "AMD": 36,
+    "DME": 33,
+    "total": 69
+  },
+  "straddling_case_keys": [],
+  "straddling_naive_case_ids": [],
+  "straddling_case_eye_pairs": [],
+  "patient_level_straddle": "UNIDENTIFIABLE from the release: ~16 fellow-eye pairs exist in the source dataset (~15 expected among the 135 released keys); expected ~8.3 pairs (~6.6 labeled) straddle V2 splits (v2_provenance.md \u00a76). No case/patient manifest, timestamps and image fingerprints are both inconclusive.",
+  "fold_stats": [
+    {
+      "fold": 0,
+      "vols": 32,
+      "keys": 22,
+      "AMD_lab": 10,
+      "AMD_unlab": 8,
+      "DME_lab": 6,
+      "DME_unlab": 8
+    },
+    {
+      "fold": 1,
+      "vols": 32,
+      "keys": 21,
+      "AMD_lab": 10,
+      "AMD_unlab": 8,
+      "DME_lab": 7,
+      "DME_unlab": 7
+    },
+    {
+      "fold": 2,
+      "vols": 32,
+      "keys": 22,
+      "AMD_lab": 10,
+      "AMD_unlab": 8,
+      "DME_lab": 7,
+      "DME_unlab": 7
+    },
+    {
+      "fold": 3,
+      "vols": 32,
+      "keys": 22,
+      "AMD_lab": 9,
+      "AMD_unlab": 8,
+      "DME_lab": 7,
+      "DME_unlab": 8
+    },
+    {
+      "fold": 4,
+      "vols": 32,
+      "keys": 21,
+      "AMD_lab": 10,
+      "AMD_unlab": 7,
+      "DME_lab": 7,
+      "DME_unlab": 8
+    }
+  ],
+  "fellow_eye_sensitivity": {
+    "AMD|labeled=False": {
+      "keys": 26,
+      "keys_per_fold": [
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "p_cofold": 0.1692,
+      "expected_pairs_in_pool": 1.24,
+      "expected_straddling_pairs": 1.03
+    },
+    "AMD|labeled=True": {
+      "keys": 32,
+      "keys_per_fold": [
+        6,
+        7,
+        7,
+        6,
+        6
+      ],
+      "p_cofold": 0.1754,
+      "expected_pairs_in_pool": 3.88,
+      "expected_straddling_pairs": 3.2
+    },
+    "DME|labeled=False": {
+      "keys": 21,
+      "keys_per_fold": [
+        5,
+        4,
+        4,
+        4,
+        4
+      ],
+      "p_cofold": 0.1619,
+      "expected_pairs_in_pool": 1.69,
+      "expected_straddling_pairs": 1.41
+    },
+    "DME|labeled=True": {
+      "keys": 29,
+      "keys_per_fold": [
+        6,
+        5,
+        6,
+        6,
+        6
+      ],
+      "p_cofold": 0.1724,
+      "expected_pairs_in_pool": 2.46,
+      "expected_straddling_pairs": 2.03
+    }
+  },
+  "expected_straddling_pairs_total": 7.68,
+  "seed": 202610244,
+  "n_folds": 5
+}

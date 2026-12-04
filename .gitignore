@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Large artefacts (download / rebuild; see README "Large artefacts")
+*.npz
+*.pt
+*.pth
+*.7z
+*.tif
+*.tiff
+data/raw/
+oct-drl/data/processed/*.npz
+oct-drl/data/embeddings*/**/*.pt
+v21/data/embeddings*/**/*.pt
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# raw training logs (too large)
+episode_logs.jsonl

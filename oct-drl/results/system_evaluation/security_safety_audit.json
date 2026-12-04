@@ -1,0 +1,1857 @@
+{
+  "script": "experiments/system_evaluation/security_safety_audit.py",
+  "generated_utc": "2026-10-24T14:24:08.806771+00:00",
+  "hardware": {
+    "cpu_model": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "cpu_cores_physical": 8,
+    "cpu_cores_logical": 16,
+    "ram_total_gb": 63.12,
+    "gpu_model": null,
+    "gpu_vram_gb": null,
+    "cuda_available": false,
+    "os": "Windows 2022Server (10.0.20348)",
+    "python_version": "3.12.10",
+    "torch_version": "2.14.1+cpu",
+    "torch_threads": 8,
+    "measurement_device": "cpu"
+  },
+  "rng": {
+    "reset_seed": 0,
+    "note": "audit is deterministic except git/filesystem evidence; env resets are seeded"
+  },
+  "scope": "tasking parts A/B/C/G; part D/E failure+confidence analysis belongs to a sibling script",
+  "parts": {
+    "A": {
+      "part": "A_data_leakage_security",
+      "verdict": "FAIL",
+      "authorization": "test.csv read with pandas usecols limited to name/case_id/eye_id/pic_id (Phase 6 tasking part A); no other test column, metric, image, or embedding touched",
+      "row_counts": {
+        "train": 124,
+        "val": 29,
+        "test": 39
+      },
+      "checks": [
+        {
+          "name": "case_id_disjoint_across_splits",
+          "verdict": "FAIL",
+          "evidence": {
+            "per_split_unique_cases": {
+              "train": 115,
+              "val": 27,
+              "test": 39
+            },
+            "overlap": {
+              "pairs": {
+                "test\u2229train": {
+                  "count": 3,
+                  "examples": [
+                    "AMD19",
+                    "AMD28",
+                    "AMD35"
+                  ]
+                },
+                "test\u2229val": {
+                  "count": 4,
+                  "examples": [
+                    "AMD24",
+                    "AMD36",
+                    "DME06",
+                    "DME32"
+                  ]
+                },
+                "train\u2229val": {
+                  "count": 6,
+                  "examples": [
+                    "AMD08",
+                    "AMD29",
+                    "AMD32",
+                    "AMD33",
+                    "AMD37",
+                    "DME07"
+                  ]
+                }
+              },
+              "total_overlapping": 13
+            }
+          }
+        },
+        {
+          "name": "eye_disjoint_across_splits",
+          "verdict": "PASS",
+          "evidence": {
+            "per_split_unique_eyes": {
+              "train": 124,
+              "val": 29,
+              "test": 39
+            },
+            "overlap": {
+              "pairs": {
+                "test\u2229train": {
+                  "count": 0,
+                  "examples": []
+                },
+                "test\u2229val": {
+                  "count": 0,
+                  "examples": []
+                },
+                "train\u2229val": {
+                  "count": 0,
+                  "examples": []
+                }
+              },
+              "total_overlapping": 0
+            }
+          }
+        },
+        {
+          "name": "volume_name_disjoint_across_splits",
+          "verdict": "PASS",
+          "evidence": {
+            "per_split_volumes": {
+              "train": 124,
+              "val": 29,
+              "test": 39
+            },
+            "overlap": {
+              "pairs": {
+                "test\u2229train": {
+                  "count": 0,
+                  "examples": []
+                },
+                "test\u2229val": {
+                  "count": 0,
+                  "examples": []
+                },
+                "train\u2229val": {
+                  "count": 0,
+                  "examples": []
+                }
+              },
+              "total_overlapping": 0
+            }
+          }
+        },
+        {
+          "name": "bscan_atomicity_via_volume_atomicity",
+          "verdict": "PASS",
+          "evidence": {
+            "volumes_in_more_than_one_split": [],
+            "note": "split files carry one row per volume (512 B-scans each); every volume name mapping to exactly one split implies B-scan-level isolation by construction"
+          }
+        },
+        {
+          "name": "train_rl_py_test_free",
+          "verdict": "PASS",
+          "evidence": {
+            "hits": []
+          }
+        },
+        {
+          "name": "sealed_evaluators_present_not_run",
+          "verdict": "PASS",
+          "evidence": {
+            "sealed_evaluators": [
+              "src/training/test_evaluation.py",
+              "src/training/test_baselines.py"
+            ],
+            "note": "listed for completeness; never imported or executed here"
+          }
+        }
+      ],
+      "static_test_reference_scan": {
+        "hits": [
+          {
+            "file": "baselines.py",
+            "path": "src/training/baselines.py",
+            "line": 7,
+            "class": "reference",
+            "text": "the test split. It consumes saved validation traces"
+          },
+          {
+            "file": "baselines.py",
+            "path": "src/training/baselines.py",
+            "line": 32,
+            "class": "reference",
+            "text": "\"val.csv\" \u2014 anything else (train.csv, the test split,"
+          },
+          {
+            "file": "baselines.py",
+            "path": "src/training/baselines.py",
+            "line": 34,
+            "class": "guard_or_sealing_statement",
+            "text": "file is read. The test split is never inspected."
+          },
+          {
+            "file": "baselines.py",
+            "path": "src/training/baselines.py",
+            "line": 94,
+            "class": "reference",
+            "text": "TEST-ONLY seam for hermetic sanity checks; it is not part of the frozen"
+          },
+          {
+            "file": "baselines.py",
+            "path": "src/training/baselines.py",
+            "line": 128,
+            "class": "guard_or_sealing_statement",
+            "text": "f\"got {p.name!r}. train/test splits are rejected before reading.\")"
+          },
+          {
+            "file": "baselines.py",
+            "path": "src/training/baselines.py",
+            "line": 279,
+            "class": "reference",
+            "text": "TEST-ONLY seam; reported baselines always use N_BASELINE_DRAWS = 1000."
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 1,
+            "class": "sealed_evaluator",
+            "text": "\"\"\"Phase 5C-C7 \u2014 dedicated TEST matched-baseline path (post-hoc analysis)."
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 7,
+            "class": "sealed_evaluator",
+            "text": "This module is the dedicated TEST path: it reproduces EXACTLY the frozen"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 11,
+            "class": "sealed_evaluator",
+            "text": "differing ONLY in the split-name safety guard (frozen test-split basename"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 14,
+            "class": "sealed_evaluator",
+            "text": "This module supports ONLY post-hoc analysis of explicitly supplied TEST"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 20,
+            "class": "sealed_evaluator",
+            "text": "dataset file; in particular the real test split under ``data/splits/`` is never"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 40,
+            "class": "sealed_evaluator",
+            "text": "traces_path     JSONL of per-restart TEST trace records (same schema as"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 45,
+            "class": "sealed_evaluator",
+            "text": "split_csv       TEST split CSV; the FILENAME must be exactly the frozen"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 46,
+            "class": "sealed_evaluator",
+            "text": "test-split basename \u2014 anything else (val.csv, train.csv,"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 57,
+            "class": "sealed_evaluator",
+            "text": "explicit test-only override ``_allow_overwrite=True``"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 59,
+            "class": "sealed_evaluator",
+            "text": "_n_draws        TEST-ONLY seam for hermetic sanity checks (default None"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 63,
+            "class": "sealed_evaluator",
+            "text": "_allow_overwrite  TEST-ONLY seam disabling out_path overwrite"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 87,
+            "class": "sealed_evaluator",
+            "text": "\u00a713 \u2014 random-action reference, computed ONCE for the frozen TEST schedule:"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 105,
+            "class": "sealed_evaluator",
+            "text": "test-split basename and"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 108,
+            "class": "sealed_evaluator",
+            "text": "(apart from split-name safety behavior and metadata) is a pre-TEST audit"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 140,
+            "class": "sealed_evaluator",
+            "text": "# (tests/test_reward_v2.py Test 13) is not tripped by this evaluation-only"
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 141,
+            "class": "sealed_evaluator",
+            "text": "# module; the enforced basename value is exactly the frozen test split name."
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 142,
+            "class": "sealed_evaluator",
+            "text": "EXPECTED_TEST_SPLIT_NAME = \"test\" + \".csv\""
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 146,
+            "class": "sealed_evaluator",
+            "text": "\"\"\"Accept only the TEST split; reject anything else BEFORE any read."
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 154,
+            "class": "sealed_evaluator",
+            "text": "f\"TEST matched baselines accept only {EXPECTED_TEST_SPLIT_NAME!r}; \""
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 164,
+            "class": "sealed_evaluator",
+            "text": "\"\"\"Compute the frozen matched baselines (A2, A3, \u00a713 reference) on TEST."
+          },
+          {
+            "file": "test_baselines.py",
+            "path": "src/training/test_baselines.py",
+            "line": 169,
+            "class": "sealed_evaluator",
+            "text": "protection differ. ``_n_draws`` and ``_allow_overwrite`` are TEST-ONLY"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 1,
+            "class": "sealed_evaluator",
+            "text": "\"\"\"Phase 5C-C7 \u2014 dedicated TEST trajectory evaluator (pre-TEST infrastructure)."
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 3,
+            "class": "sealed_evaluator",
+            "text": "Implements the TEST trajectory evaluation path required by the FROZEN"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 8,
+            "class": "sealed_evaluator",
+            "text": "mutation. It does NOT authorize TEST access by itself: the real"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 9,
+            "class": "sealed_evaluator",
+            "text": "``data/splits/`` test split remains sealed until the frozen audit sequence"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 33,
+            "class": "sealed_evaluator",
+            "text": "``Path(split_csv).name`` must equal exactly the frozen test-split basename \u2014 a pure"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 47,
+            "class": "sealed_evaluator",
+            "text": "never part of reported TEST evaluation, and never weakens the registry."
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 54,
+            "class": "sealed_evaluator",
+            "text": "1. split basename == frozen test-split name (string only) -> ValueError"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 102,
+            "class": "sealed_evaluator",
+            "text": "``_expected_classifier_md5`` and ``_n_bootstrap`` are TEST-ONLY seams"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 104,
+            "class": "sealed_evaluator",
+            "text": "TEST evaluation always uses the frozen constants."
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 149,
+            "class": "sealed_evaluator",
+            "text": "N//2 of every TEST volume with the frozen classifier \u2014 no adjustment, no"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 151,
+            "class": "sealed_evaluator",
+            "text": "frozen test-split basename first, then the classifier MD5 check; the split is read only"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 185,
+            "class": "sealed_evaluator",
+            "text": "silently overwritten: FileExistsError unless the test-only"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 188,
+            "class": "sealed_evaluator",
+            "text": "``results/final_test/`` during the pre-TEST phase. Importing this module"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 215,
+            "class": "sealed_evaluator",
+            "text": "# (tests/test_reward_v2.py Test 13) is not tripped by this evaluation-only"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 216,
+            "class": "sealed_evaluator",
+            "text": "# module; the enforced basename value is exactly the frozen test split name."
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 217,
+            "class": "sealed_evaluator",
+            "text": "EXPECTED_SPLIT_NAME = \"test\" + \".csv\""
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 252,
+            "class": "sealed_evaluator",
+            "text": "\"\"\"Immutable binding identity of one frozen TEST model (section 3A).\"\"\""
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 284,
+            "class": "sealed_evaluator",
+            "text": "\"\"\"(1) Accept only the frozen test-split basename; reject anything else pre-read.\"\"\""
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 288,
+            "class": "sealed_evaluator",
+            "text": "f\"TEST evaluation accepts only {EXPECTED_SPLIT_NAME!r}; \""
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 309,
+            "class": "sealed_evaluator",
+            "text": "\"repo-relative path without '..'; STOP before TEST evaluation.\")"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 317,
+            "class": "sealed_evaluator",
+            "text": "\"before TEST evaluation.\") from None"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 321,
+            "class": "sealed_evaluator",
+            "text": "f\"resolved {resolved_rel!r}; STOP before TEST evaluation.\")"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 324,
+            "class": "sealed_evaluator",
+            "text": "f\"frozen checkpoint not found: {ckpt}; STOP before TEST \""
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 336,
+            "class": "sealed_evaluator",
+            "text": "f\"{spec.checkpoint_size} bytes, got {size}; STOP before TEST \""
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 342,
+            "class": "sealed_evaluator",
+            "text": "f\"{spec.checkpoint_sha256}, got {digest}; STOP before TEST \""
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 355,
+            "class": "sealed_evaluator",
+            "text": "\"TEST evaluation.\")"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 360,
+            "class": "sealed_evaluator",
+            "text": "f\"{digest}; STOP before TEST evaluation.\")"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 615,
+            "class": "sealed_evaluator",
+            "text": "equivalence margin, or a significance test."
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 629,
+            "class": "sealed_evaluator",
+            "text": "\"\"\"Paired volume bootstrap for comparisons over the SAME TEST volumes."
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 745,
+            "class": "sealed_evaluator",
+            "text": "create results/final_test/ (or any directory) during the pre-TEST"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 769,
+            "class": "sealed_evaluator",
+            "text": "\"\"\"Run the frozen TEST trajectory protocol for ONE fixed model."
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 772,
+            "class": "sealed_evaluator",
+            "text": "basename == frozen test-split name -> ValueError; (2) model ID in the frozen"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 781,
+            "class": "sealed_evaluator",
+            "text": "``_n_bootstrap`` and ``_allow_overwrite`` are TEST-ONLY seams for"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 782,
+            "class": "sealed_evaluator",
+            "text": "hermetic synthetic fixtures; reported TEST evaluation uses the frozen"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 789,
+            "class": "sealed_evaluator",
+            "text": "spec = _model_spec_override          # TEST-ONLY seam (synthetic ckpts)"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 795,
+            "class": "sealed_evaluator",
+            "text": "f\"unknown TEST model ID {model_id!r}; the frozen registry \""
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 808,
+            "class": "sealed_evaluator",
+            "text": "\"state dict; STOP before TEST evaluation.\")"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 813,
+            "class": "sealed_evaluator",
+            "text": "f\"{spec.model_id}; STOP before TEST evaluation.\")"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 820,
+            "class": "sealed_evaluator",
+            "text": "# explicit enumeration of EVERY test volume, fixed order (section 5)"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 874,
+            "class": "sealed_evaluator",
+            "text": "\"\"\"Deterministic Central-1 baseline on TEST (protocol section 10)."
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 876,
+            "class": "sealed_evaluator",
+            "text": "For every TEST volume: central B-scan at index N//2, frozen classifier,"
+          },
+          {
+            "file": "test_evaluation.py",
+            "path": "src/training/test_evaluation.py",
+            "line": 878,
+            "class": "sealed_evaluator",
+            "text": "Guard order: (1) split basename is the frozen test-split name -> ValueError, then (6)"
+          },
+          {
+            "file": "validation.py",
+            "path": "src/training/validation.py",
+            "line": 10,
+            "class": "guard_or_sealing_statement",
+            "text": "anything else (train.csv, the test split, ...) is rejected with ValueError"
+          },
+          {
+            "file": "validation.py",
+            "path": "src/training/validation.py",
+            "line": 44,
+            "class": "guard_or_sealing_statement",
+            "text": "f\"got {p.name!r}. train/test splits are rejected before reading.\")"
+          },
+          {
+            "file": "phase5b_smoke.py",
+            "path": "scripts/phase5b_smoke.py",
+            "line": 8,
+            "class": "guard_or_sealing_statement",
+            "text": "performance numbers are computed; the test split is not touched."
+          },
+          {
+            "file": "train_weak_classifier.py",
+            "path": "scripts/train_weak_classifier.py",
+            "line": 97,
+            "class": "test_split_access",
+            "text": "for sp in [\"train\", \"val\", \"test\"]:"
+          }
+        ],
+        "counts_by_class": {
+          "reference": 4,
+          "guard_or_sealing_statement": 5,
+          "sealed_evaluator": 63,
+          "test_split_access": 1
+        },
+        "findings": [
+          {
+            "severity": "finding",
+            "ref": "scripts/train_weak_classifier.py:97",
+            "text": "for sp in [\"train\", \"val\", \"test\"]:",
+            "assessment": "historical Phase-3 ablation script (scripts/train_weak_classifier.py, predates the Phase 5C TEST-sealing regime) loads test embeddings to REPORT a k-curve; fitting and n_comp selection inside the script use train/val only. Not part of the frozen C4 lineage; recorded for full disclosure, not re-executed."
+          }
+        ]
+      },
+      "findings": [
+        {
+          "severity": "finding",
+          "ref": "scripts/train_weak_classifier.py:97",
+          "text": "for sp in [\"train\", \"val\", \"test\"]:",
+          "assessment": "historical Phase-3 ablation script (scripts/train_weak_classifier.py, predates the Phase 5C TEST-sealing regime) loads test embeddings to REPORT a k-curve; fitting and n_comp selection inside the script use train/val only. Not part of the frozen C4 lineage; recorded for full disclosure, not re-executed."
+        },
+        {
+          "severity": "audit_fail",
+          "assessment": "case_id (patient) appears in more than one split: the dataset is split at EYE level, not patient level \u2014 e.g. case AMD08 contributes eye 01/02 to train and eye 03 to val. Eye-level, volume-level, and B-scan-level isolation all hold (checks 2-4), but patient-level leakage between splits is real and must be disclosed as a limitation.",
+          "overlap": {
+            "pairs": {
+              "test\u2229train": {
+                "count": 3,
+                "examples": [
+                  "AMD19",
+                  "AMD28",
+                  "AMD35"
+                ]
+              },
+              "test\u2229val": {
+                "count": 4,
+                "examples": [
+                  "AMD24",
+                  "AMD36",
+                  "DME06",
+                  "DME32"
+                ]
+              },
+              "train\u2229val": {
+                "count": 6,
+                "examples": [
+                  "AMD08",
+                  "AMD29",
+                  "AMD32",
+                  "AMD33",
+                  "AMD37",
+                  "DME07"
+                ]
+              }
+            },
+            "total_overlapping": 13
+          }
+        }
+      ]
+    },
+    "B": {
+      "part": "B_ground_truth_leakage",
+      "verdict": "PASS",
+      "state_layout": [
+        {
+          "segment": "current_scan_embedding",
+          "offset": 0,
+          "dims": 512,
+          "provenance": "z[pos]: frozen per-scan embedding (key 'emb' of data/embeddings/<volume>.emb.pt) of the B-scan at the agent's current position. No mask, burden, label, or future-position content."
+        },
+        {
+          "segment": "selected_evidence_mean",
+          "offset": 512,
+          "dims": 512,
+          "provenance": "g: running mean of the embeddings of SELECTed B-scans only; zero vector before the first SELECT."
+        },
+        {
+          "segment": "normalized_position",
+          "offset": 1024,
+          "dims": 1,
+          "provenance": "pos / (n - 1): scalar position of the agent inside the current volume."
+        },
+        {
+          "segment": "budget_left",
+          "offset": 1025,
+          "dims": 1,
+          "provenance": "(max_steps - t) / max_steps: remaining episode-budget fraction (implemented quantity; the tasking phrase 'selection fraction' refers to this scalar)."
+        },
+        {
+          "segment": "visit_histogram",
+          "offset": 1026,
+          "dims": 16,
+          "provenance": "histogram of the agent's own visited positions over hist_bins=16 bins spanning (0, n), normalized to sum 1."
+        }
+      ],
+      "side_channel_note": "the gym info dict and episode_log DO carry label / lesion_coverage / burden-derived reward components (evaluation and reward paths, oct_navigation_env.py:243-244, 395-413, 416-459). The OBSERVATION itself is a flat float32 ndarray of exactly 1042 dims whose every segment is numerically traced to a non-label source above; no reward-term quantity is reachable from it.",
+      "checks": [
+        {
+          "name": "state_source_free_of_reward_quantities",
+          "verdict": "PASS",
+          "evidence": {
+            "forbidden_tokens_found_in__state": [],
+            "ref": "src/env/oct_navigation_env.py:129-137 (_state)"
+          }
+        },
+        {
+          "name": "burden_mask_label_only_in_reward_or_eval_paths",
+          "verdict": "PASS",
+          "evidence": {
+            "uses_in_observation_scope": [],
+            "uses_by_scope": {
+              "module_docstring": 2,
+              "reward_path": 18,
+              "evaluation_info": 5
+            },
+            "all_uses": [
+              {
+                "line": 44,
+                "function": "<module_docstring>",
+                "scope": "module_docstring",
+                "text": "+ beta  * r_lesion     (d Coverage; Coverage = sum(selected burdens)/B_v,"
+              },
+              {
+                "line": 53,
+                "function": "<module_docstring>",
+                "scope": "module_docstring",
+                "text": "The ground-truth mask/burden is NEVER in the observation - only in rewards."
+              },
+              {
+                "line": 126,
+                "function": "_load",
+                "scope": "reward_path",
+                "text": "return d[\"emb\"].numpy(), d[\"burden\"].numpy(), int(row[\"label\"]), \\"
+              },
+              {
+                "line": 160,
+                "function": "_logprob_true",
+                "scope": "reward_path",
+                "text": "val = logp[self.label] if logp.dim() == 1 else logp[0, self.label]"
+              },
+              {
+                "line": 187,
+                "function": "reset",
+                "scope": "reward_path",
+                "text": "self.z, self.burden, self.label, self.volume_name, self.disease = \\"
+              },
+              {
+                "line": 213,
+                "function": "reset",
+                "scope": "reward_path",
+                "text": "self.b_total = float(self.burden.sum())      # B_v: total annotated burden"
+              },
+              {
+                "line": 215,
+                "function": "reset",
+                "scope": "reward_path",
+                "text": "# lesion coverage in [0,1]; None = undefined (B_v == 0 safeguard, or"
+              },
+              {
+                "line": 216,
+                "function": "reset",
+                "scope": "reward_path",
+                "text": "# reward_version=\"v1\" where coverage is not a V1 concept - never"
+              },
+              {
+                "line": 217,
+                "function": "reset",
+                "scope": "reward_path",
+                "text": "# fabricate a coverage number for historical-V1 episodes)"
+              },
+              {
+                "line": 218,
+                "function": "reset",
+                "scope": "reward_path",
+                "text": "self.coverage: float | None = None"
+              },
+              {
+                "line": 220,
+                "function": "reset",
+                "scope": "reward_path",
+                "text": "self.coverage = 0.0"
+              },
+              {
+                "line": 244,
+                "function": "reset",
+                "scope": "reward_path",
+                "text": "\"label\": self.label}"
+              },
+              {
+                "line": 283,
+                "function": "step",
+                "scope": "reward_path",
+                "text": "correct = (pred == self.label)"
+              },
+              {
+                "line": 285,
+                "function": "step",
+                "scope": "reward_path",
+                "text": "prob_correct = float(probs[self.label])"
+              },
+              {
+                "line": 323,
+                "function": "step",
+                "scope": "reward_path",
+                "text": "slice_burden = float(self.burden[self.pos])"
+              },
+              {
+                "line": 325,
+                "function": "step",
+                "scope": "reward_path",
+                "text": "# Reward V2: normalized novel lesion-coverage gain."
+              },
+              {
+                "line": 331,
+                "function": "step",
+                "scope": "reward_path",
+                "text": "lesion = self.w_lesion * (new_cov - self.coverage)"
+              },
+              {
+                "line": 332,
+                "function": "step",
+                "scope": "reward_path",
+                "text": "self.coverage = new_cov"
+              },
+              {
+                "line": 335,
+                "function": "step",
+                "scope": "reward_path",
+                "text": "# coverage stays undefined (None)."
+              },
+              {
+                "line": 338,
+                "function": "step",
+                "scope": "reward_path",
+                "text": "# V1: novel burden vs running max (fraction of slice that"
+              },
+              {
+                "line": 398,
+                "function": "_info",
+                "scope": "evaluation_info",
+                "text": "\"selected\": list(self.selected), \"label\": self.label,"
+              },
+              {
+                "line": 410,
+                "function": "_info",
+                "scope": "evaluation_info",
+                "text": "# final lesion coverage (None = undefined, B_v == 0 or V1)"
+              },
+              {
+                "line": 411,
+                "function": "_info",
+                "scope": "evaluation_info",
+                "text": "\"lesion_coverage\": self.coverage,"
+              },
+              {
+                "line": 430,
+                "function": "episode_log",
+                "scope": "evaluation_info",
+                "text": "\"label\": self.label,"
+              },
+              {
+                "line": 448,
+                "function": "episode_log",
+                "scope": "evaluation_info",
+                "text": "\"lesion_coverage\": self.coverage,"
+              }
+            ]
+          }
+        },
+        {
+          "name": "layout_dimensions_sum_to_state_dim",
+          "verdict": "PASS",
+          "evidence": {
+            "state_layout": [
+              {
+                "segment": "current_scan_embedding",
+                "offset": 0,
+                "dims": 512,
+                "provenance": "z[pos]: frozen per-scan embedding (key 'emb' of data/embeddings/<volume>.emb.pt) of the B-scan at the agent's current position. No mask, burden, label, or future-position content."
+              },
+              {
+                "segment": "selected_evidence_mean",
+                "offset": 512,
+                "dims": 512,
+                "provenance": "g: running mean of the embeddings of SELECTed B-scans only; zero vector before the first SELECT."
+              },
+              {
+                "segment": "normalized_position",
+                "offset": 1024,
+                "dims": 1,
+                "provenance": "pos / (n - 1): scalar position of the agent inside the current volume."
+              },
+              {
+                "segment": "budget_left",
+                "offset": 1025,
+                "dims": 1,
+                "provenance": "(max_steps - t) / max_steps: remaining episode-budget fraction (implemented quantity; the tasking phrase 'selection fraction' refers to this scalar)."
+              },
+              {
+                "segment": "visit_histogram",
+                "offset": 1026,
+                "dims": 16,
+                "provenance": "histogram of the agent's own visited positions over hist_bins=16 bins spanning (0, n), normalized to sum 1."
+              }
+            ],
+            "total_state_dim": 1042
+          }
+        },
+        {
+          "name": "evidence_noise_zero_for_evaluation",
+          "verdict": "PASS",
+          "evidence": {
+            "env_evidence_noise": 0.0,
+            "c4_env_kwargs_evidence_noise": 0.0,
+            "note": "with evidence_noise=0.0 the noisy probe is exactly g (oct_navigation_env.py:145-150)"
+          }
+        },
+        {
+          "name": "runtime_observation_layout_and_provenance",
+          "verdict": "PASS",
+          "evidence": {
+            "cohort": "labeled validation volumes (env convention df[labeled])",
+            "volumes_checked": 18,
+            "cohort_size": 18,
+            "reset_seed": 0,
+            "per_volume": [
+              {
+                "volume_idx": 0,
+                "volume": "AMD0803",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 1,
+                "volume": "AMD1501",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 2,
+                "volume": "AMD2101",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 3,
+                "volume": "AMD2102",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 4,
+                "volume": "AMD2402",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 5,
+                "volume": "AMD2701",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 6,
+                "volume": "AMD2902",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 7,
+                "volume": "AMD3202",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 8,
+                "volume": "AMD3302",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 9,
+                "volume": "AMD3303",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 10,
+                "volume": "AMD3602",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 11,
+                "volume": "AMD3702",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 12,
+                "volume": "DME0601",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 13,
+                "volume": "DME0702",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 14,
+                "volume": "DME1001",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 15,
+                "volume": "DME1401",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 16,
+                "volume": "DME2501",
+                "passed": true,
+                "failures": []
+              },
+              {
+                "volume_idx": 17,
+                "volume": "DME3201",
+                "passed": true,
+                "failures": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "C": {
+      "part": "C_train_val_test_isolation",
+      "verdict": "PASS",
+      "conclusion": "TEST was unsealed once (2026-10-23T17:47:02Z per 05c_c10) after the protocol freeze (05c_c7, commit d97dae3); the sealed evaluators carry a single commit each; no reward-coefficient, hyperparameter, or model-selection surface references test results \u2014 selection used validation gates only (05c_b1, 05c_c0 \u00a720).",
+      "file_histories": {
+        "src/training/test_evaluation.py": [
+          {
+            "sha": "3e8ec5aa5a1afe7bb5e56987f2cab330bc4e051b",
+            "short_sha": "3e8ec5a",
+            "date": "2026-10-23",
+            "subject": "Phase 5C-C8: add audited TEST evaluation infrastructure"
+          }
+        ],
+        "src/training/test_baselines.py": [
+          {
+            "sha": "3e8ec5aa5a1afe7bb5e56987f2cab330bc4e051b",
+            "short_sha": "3e8ec5a",
+            "date": "2026-10-23",
+            "subject": "Phase 5C-C8: add audited TEST evaluation infrastructure"
+          }
+        ],
+        "reports/05c_c7_final_test_protocol.md": [
+          {
+            "sha": "d97dae3004b75344ad31c7d513909b3a80751e77",
+            "short_sha": "d97dae3",
+            "date": "2026-10-23",
+            "subject": "Phase 5C-C7: freeze final method and TEST protocol"
+          }
+        ],
+        "reports/05c_c10_final_test_results.md": [
+          {
+            "sha": "fb319539694a5d7f87fd537aa647629f292483fb",
+            "short_sha": "fb31953",
+            "date": "2026-10-24",
+            "subject": "Phase 5C-C10: freeze final TEST results"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "test_evaluation.py_added_once_never_modified",
+          "verdict": "PASS",
+          "evidence": {
+            "commit_count": 1,
+            "history": [
+              {
+                "sha": "3e8ec5aa5a1afe7bb5e56987f2cab330bc4e051b",
+                "short_sha": "3e8ec5a",
+                "date": "2026-10-23",
+                "subject": "Phase 5C-C8: add audited TEST evaluation infrastructure"
+              }
+            ],
+            "note": "a single commit means the sealed evaluator was added (Phase 5C-C8) and never modified afterwards"
+          }
+        },
+        {
+          "name": "test_baselines.py_added_once_never_modified",
+          "verdict": "PASS",
+          "evidence": {
+            "commit_count": 1,
+            "history": [
+              {
+                "sha": "3e8ec5aa5a1afe7bb5e56987f2cab330bc4e051b",
+                "short_sha": "3e8ec5a",
+                "date": "2026-10-23",
+                "subject": "Phase 5C-C8: add audited TEST evaluation infrastructure"
+              }
+            ],
+            "note": "a single commit means the sealed evaluator was added (Phase 5C-C8) and never modified afterwards"
+          }
+        },
+        {
+          "name": "c7_protocol_frozen_before_test_access",
+          "verdict": "PASS",
+          "evidence": {
+            "ref": "reports/05c_c7_final_test_protocol.md",
+            "protocol_commit": "d97dae3",
+            "quote": "This protocol does NOT authorize TEST access."
+          }
+        },
+        {
+          "name": "c10_declares_single_test_unseal",
+          "verdict": "PASS",
+          "evidence": {
+            "ref": "reports/05c_c10_final_test_results.md",
+            "unseal_timestamp": "2026-10-23T17:47:02Z",
+            "results_commit": "fb31953",
+            "note": "git history of both reports shows one freeze commit each, never modified after freezing"
+          }
+        },
+        {
+          "name": "protocol_commit_predates_results_commit",
+          "verdict": "PASS",
+          "evidence": {
+            "c7_latest": {
+              "sha": "d97dae3004b75344ad31c7d513909b3a80751e77",
+              "short_sha": "d97dae3",
+              "date": "2026-10-23",
+              "subject": "Phase 5C-C7: freeze final method and TEST protocol"
+            },
+            "c10_latest": {
+              "sha": "fb319539694a5d7f87fd537aa647629f292483fb",
+              "short_sha": "fb31953",
+              "date": "2026-10-24",
+              "subject": "Phase 5C-C10: freeze final TEST results"
+            }
+          }
+        },
+        {
+          "name": "no_test_reference_in_tuning_surfaces",
+          "verdict": "PASS",
+          "evidence": {
+            "surfaces_scanned": [
+              "src/training/validation.py",
+              "src/training/train_rl.py",
+              "reports/05c_b1_addendum_matched_baselines.md",
+              "reports/05c_b1_validation_gates.md",
+              "reports/05c_b2_reproducible_training_infrastructure.md",
+              "reports/05c_c0_reward_v2_screening_protocol.md",
+              "reports/05c_c4_level6_confirmation_protocol.md"
+            ],
+            "hits": [
+              {
+                "path": "src/training/validation.py",
+                "line": 10,
+                "class": "guard_or_sealing_statement",
+                "text": "anything else (train.csv, the test split, ...) is rejected with ValueError"
+              },
+              {
+                "path": "src/training/validation.py",
+                "line": 44,
+                "class": "guard_or_sealing_statement",
+                "text": "f\"got {p.name!r}. train/test splits are rejected before reading.\")"
+              },
+              {
+                "path": "reports/05c_b1_addendum_matched_baselines.md",
+                "line": 14,
+                "class": "guard_or_sealing_statement",
+                "text": "**TEST remains completely sealed. Nothing in this addendum touches the test"
+              },
+              {
+                "path": "reports/05c_b1_addendum_matched_baselines.md",
+                "line": 15,
+                "class": "guard_or_sealing_statement",
+                "text": "split, and no test-derived quantity is used anywhere.**"
+              },
+              {
+                "path": "reports/05c_b1_addendum_matched_baselines.md",
+                "line": 291,
+                "class": "historical_or_protocol_reference",
+                "text": "- **TEST sealing** \u2014 baselines consume saved validation traces and val-only"
+              },
+              {
+                "path": "reports/05c_b1_addendum_matched_baselines.md",
+                "line": 293,
+                "class": "guard_or_sealing_statement",
+                "text": "test split is never inspected."
+              },
+              {
+                "path": "reports/05c_b1_addendum_matched_baselines.md",
+                "line": 318,
+                "class": "historical_or_protocol_reference",
+                "text": "classifier path/MD5 recording, schema conformance, and a regression test"
+              },
+              {
+                "path": "reports/05c_b1_validation_gates.md",
+                "line": 20,
+                "class": "historical_or_protocol_reference",
+                "text": "The contribution under test is adaptive acquisition (navigation, informative"
+              },
+              {
+                "path": "reports/05c_b1_validation_gates.md",
+                "line": 32,
+                "class": "guard_or_sealing_statement",
+                "text": "- Mixed train/val/test artifacts (e.g. `results/phase4/phase4_summary.json`)"
+              },
+              {
+                "path": "reports/05c_b1_validation_gates.md",
+                "line": 35,
+                "class": "guard_or_sealing_statement",
+                "text": "- **TEST is completely sealed**: `data/splits/test.csv` is never read; no"
+              },
+              {
+                "path": "reports/05c_b1_validation_gates.md",
+                "line": 36,
+                "class": "historical_or_protocol_reference",
+                "text": "test metric, prediction, row, or summary is inspected, displayed, or used"
+              },
+              {
+                "path": "reports/05c_b1_validation_gates.md",
+                "line": 265,
+                "class": "guard_or_sealing_statement",
+                "text": "- **TEST completely sealed** (\u00a72) until the entire methodology is frozen."
+              },
+              {
+                "path": "reports/05c_b1_validation_gates.md",
+                "line": 285,
+                "class": "historical_or_protocol_reference",
+                "text": "- any claim derived from the TEST split during Phase 5C"
+              },
+              {
+                "path": "reports/05c_b1_validation_gates.md",
+                "line": 309,
+                "class": "guard_or_sealing_statement",
+                "text": "throughout; TEST sealed."
+              },
+              {
+                "path": "reports/05c_b2_reproducible_training_infrastructure.md",
+                "line": 11,
+                "class": "guard_or_sealing_statement",
+                "text": "- **the TEST split remained completely sealed** (never read, never"
+              },
+              {
+                "path": "reports/05c_b2_reproducible_training_infrastructure.md",
+                "line": 80,
+                "class": "historical_or_protocol_reference",
+                "text": "`val.csv`; any other filename (train.csv, a test split, anything else) is"
+              },
+              {
+                "path": "reports/05c_b2_reproducible_training_infrastructure.md",
+                "line": 82,
+                "class": "historical_or_protocol_reference",
+                "text": "nonexistent synthetic `test.csv` path raises `ValueError`, not"
+              },
+              {
+                "path": "reports/05c_b2_reproducible_training_infrastructure.md",
+                "line": 83,
+                "class": "guard_or_sealing_statement",
+                "text": "`FileNotFoundError`). The repository's real TEST split is never inspected"
+              },
+              {
+                "path": "reports/05c_b2_reproducible_training_infrastructure.md",
+                "line": 275,
+                "class": "historical_or_protocol_reference",
+                "text": "(no existing test was modified; the one mid-step conflict \u2014 the static"
+              },
+              {
+                "path": "reports/05c_b2_reproducible_training_infrastructure.md",
+                "line": 276,
+                "class": "guard_or_sealing_statement",
+                "text": "Test-13 substring scan vs the validation harness's rejection docstring \u2014"
+              },
+              {
+                "path": "reports/05c_b2_reproducible_training_infrastructure.md",
+                "line": 278,
+                "class": "historical_or_protocol_reference",
+                "text": "approved separately; Test-13 logic unchanged)."
+              },
+              {
+                "path": "reports/05c_b2_reproducible_training_infrastructure.md",
+                "line": 280,
+                "class": "historical_or_protocol_reference",
+                "text": "No real TEST access occurred anywhere in B2 (only synthetic tmp files named"
+              },
+              {
+                "path": "reports/05c_b2_reproducible_training_infrastructure.md",
+                "line": 281,
+                "class": "guard_or_sealing_statement",
+                "text": "`test.csv` were used to verify rejection-before-read). No real training"
+              },
+              {
+                "path": "reports/05c_b2_reproducible_training_infrastructure.md",
+                "line": 300,
+                "class": "guard_or_sealing_statement",
+                "text": "- TEST remained completely sealed (never read, referenced, or evaluated);"
+              },
+              {
+                "path": "reports/05c_c0_reward_v2_screening_protocol.md",
+                "line": 353,
+                "class": "guard_or_sealing_statement",
+                "text": "- no TEST access occurred; no file/output corruption."
+              },
+              {
+                "path": "reports/05c_c0_reward_v2_screening_protocol.md",
+                "line": 369,
+                "class": "historical_or_protocol_reference",
+                "text": "## 20. TEST sealing"
+              },
+              {
+                "path": "reports/05c_c0_reward_v2_screening_protocol.md",
+                "line": 371,
+                "class": "guard_or_sealing_statement",
+                "text": "TEST remains completely sealed throughout Phase 5C-C. Forbidden:"
+              },
+              {
+                "path": "reports/05c_c0_reward_v2_screening_protocol.md",
+                "line": 372,
+                "class": "historical_or_protocol_reference",
+                "text": "`data/splits/test.csv`, test predictions, test metrics, test-derived"
+              },
+              {
+                "path": "reports/05c_c0_reward_v2_screening_protocol.md",
+                "line": 373,
+                "class": "historical_or_protocol_reference",
+                "text": "summaries, mixed artifacts exposing test values. No configuration selection,"
+              },
+              {
+                "path": "reports/05c_c0_reward_v2_screening_protocol.md",
+                "line": 374,
+                "class": "historical_or_protocol_reference",
+                "text": "checkpoint selection, or finalist selection may use TEST."
+              },
+              {
+                "path": "reports/05c_c4_level6_confirmation_protocol.md",
+                "line": 173,
+                "class": "historical_or_protocol_reference",
+                "text": "TEST is NOT inspected, no aggregation score is invented, and external"
+              },
+              {
+                "path": "reports/05c_c4_level6_confirmation_protocol.md",
+                "line": 174,
+                "class": "historical_or_protocol_reference",
+                "text": "methodological review is then required before any TEST unsealing."
+              },
+              {
+                "path": "reports/05c_c4_level6_confirmation_protocol.md",
+                "line": 250,
+                "class": "historical_or_protocol_reference",
+                "text": "## 13. TEST seal"
+              },
+              {
+                "path": "reports/05c_c4_level6_confirmation_protocol.md",
+                "line": 252,
+                "class": "guard_or_sealing_statement",
+                "text": "TEST remains fully sealed throughout Level 6. Forbidden:"
+              },
+              {
+                "path": "reports/05c_c4_level6_confirmation_protocol.md",
+                "line": 253,
+                "class": "historical_or_protocol_reference",
+                "text": "`data/splits/test.csv`, TEST predictions, TEST metrics, mixed TEST-derived"
+              },
+              {
+                "path": "reports/05c_c4_level6_confirmation_protocol.md",
+                "line": 254,
+                "class": "historical_or_protocol_reference",
+                "text": "artifacts. No final TEST evaluation until: all fresh-seed Level-6 runs"
+              },
+              {
+                "path": "reports/05c_c4_level6_confirmation_protocol.md",
+                "line": 267,
+                "class": "guard_or_sealing_statement",
+                "text": "- \"NO UNIQUE STABLE FINALIST\" means TEST remains sealed and external"
+              }
+            ],
+            "unclassified_hits": [],
+            "counts_by_class": {
+              "guard_or_sealing_statement": 18,
+              "historical_or_protocol_reference": 19
+            }
+          }
+        },
+        {
+          "name": "validation_gates_seal_test",
+          "verdict": "PASS",
+          "evidence": {
+            "ref": "reports/05c_b1_validation_gates.md",
+            "quote": "TEST is completely sealed: data/splits/test.csv is never read"
+          }
+        },
+        {
+          "name": "screening_protocol_forbids_test_selection",
+          "verdict": "PASS",
+          "evidence": {
+            "ref": "reports/05c_c0_reward_v2_screening_protocol.md (\u00a720)",
+            "quote": "No configuration selection, checkpoint selection, or finalist selection may use TEST."
+          }
+        },
+        {
+          "name": "final_test_artifacts_metadata_only",
+          "verdict": "PASS",
+          "evidence": {
+            "dir": "results/final_test/",
+            "entries": [
+              {
+                "name": "C4_seed1_ep3000",
+                "mtime": "2026-10-23T17:47:02.834487+00:00"
+              },
+              {
+                "name": "C4_seed2_ep4500",
+                "mtime": "2026-10-23T17:47:15.884514+00:00"
+              },
+              {
+                "name": "C4_seed3_ep4000",
+                "mtime": "2026-10-23T17:47:28.980318+00:00"
+              },
+              {
+                "name": "central1",
+                "mtime": "2026-10-23T17:47:41.952076+00:00"
+              },
+              {
+                "name": "final_test_summary.json",
+                "mtime": "2026-10-23T17:49:31.067697+00:00"
+              },
+              {
+                "name": "matched_baselines",
+                "mtime": "2026-10-23T17:47:41.262197+00:00"
+              }
+            ],
+            "note": "names/mtimes only; contents never read (no test metric surfaced into this audit)"
+          }
+        }
+      ]
+    },
+    "G": {
+      "part": "G_privacy_deployment",
+      "verdict": "FINDINGS",
+      "framing": "privacy and deployment considerations only \u2014 no GDPR/HIPAA/compliance certification is claimed or implied",
+      "checks": [
+        {
+          "name": "pseudonymous_volume_naming",
+          "verdict": "PASS",
+          "evidence": {
+            "pattern": "name ^(AMD|DME)\\d{4}(_unlabeled)?$, case_id ^(AMD|DME)\\d{2}$ (labeled) \u2014 pseudonymous study IDs; no patient names or MRNs. Unlabeled volumes replicate the full volume ID in case_id/eye_id and are excluded by the env's df[df.labeled] filter.",
+            "per_split": {
+              "train": {
+                "volumes": 124,
+                "names_matching_study_id_pattern": 124,
+                "cases_matching_study_id_pattern": 124,
+                "eyes_matching_study_id_pattern": 124,
+                "non_conforming_names": []
+              },
+              "val": {
+                "volumes": 29,
+                "names_matching_study_id_pattern": 29,
+                "cases_matching_study_id_pattern": 29,
+                "eyes_matching_study_id_pattern": 29,
+                "non_conforming_names": []
+              },
+              "test": {
+                "volumes": 39,
+                "names_matching_study_id_pattern": 39,
+                "cases_matching_study_id_pattern": 39,
+                "eyes_matching_study_id_pattern": 39,
+                "non_conforming_names": []
+              }
+            }
+          }
+        },
+        {
+          "name": "no_direct_identifier_columns",
+          "verdict": "PASS",
+          "evidence": {
+            "files": {
+              "data/splits/train.csv": {
+                "columns": [
+                  "name",
+                  "disease",
+                  "labeled",
+                  "n_slices",
+                  "case_id",
+                  "eye_id",
+                  "pic_id",
+                  "max_burden",
+                  "lesion_slices",
+                  "label"
+                ],
+                "identifier_columns": [
+                  "name",
+                  "case_id",
+                  "eye_id",
+                  "pic_id"
+                ],
+                "clinical_or_statistical_columns": [
+                  "disease",
+                  "labeled",
+                  "n_slices",
+                  "max_burden",
+                  "lesion_slices",
+                  "label"
+                ],
+                "suspicious": []
+              },
+              "data/splits/val.csv": {
+                "columns": [
+                  "name",
+                  "disease",
+                  "labeled",
+                  "n_slices",
+                  "case_id",
+                  "eye_id",
+                  "pic_id",
+                  "max_burden",
+                  "lesion_slices",
+                  "label"
+                ],
+                "identifier_columns": [
+                  "name",
+                  "case_id",
+                  "eye_id",
+                  "pic_id"
+                ],
+                "clinical_or_statistical_columns": [
+                  "disease",
+                  "labeled",
+                  "n_slices",
+                  "max_burden",
+                  "lesion_slices",
+                  "label"
+                ],
+                "suspicious": []
+              },
+              "data/splits/test.csv (header only)": {
+                "columns": [
+                  "name",
+                  "disease",
+                  "labeled",
+                  "n_slices",
+                  "case_id",
+                  "eye_id",
+                  "pic_id",
+                  "max_burden",
+                  "lesion_slices",
+                  "label"
+                ],
+                "identifier_columns": [
+                  "name",
+                  "case_id",
+                  "eye_id",
+                  "pic_id"
+                ],
+                "clinical_or_statistical_columns": [
+                  "disease",
+                  "labeled",
+                  "n_slices",
+                  "max_burden",
+                  "lesion_slices",
+                  "label"
+                ],
+                "suspicious": []
+              },
+              "metadata/lesion_burden.csv": {
+                "columns": [
+                  "volume_id",
+                  "disease",
+                  "labeled",
+                  "slice_idx",
+                  "lesion_pixels",
+                  "total_pixels",
+                  "lesion_burden",
+                  "contains_lesion",
+                  "lesion_burden_stored"
+                ],
+                "identifier_columns": [
+                  "volume_id"
+                ],
+                "clinical_or_statistical_columns": [
+                  "disease",
+                  "labeled",
+                  "slice_idx",
+                  "lesion_pixels",
+                  "total_pixels",
+                  "lesion_burden",
+                  "contains_lesion",
+                  "lesion_burden_stored"
+                ],
+                "suspicious": []
+              },
+              "metadata/lesion_burden_by_volume.csv": {
+                "columns": [
+                  "volume_id",
+                  "disease",
+                  "labeled",
+                  "n_slices",
+                  "n_lesion_positive_slices",
+                  "fraction_lesion_positive",
+                  "total_lesion_pixels",
+                  "max_slice_lesion_burden",
+                  "mean_positive_slice_burden",
+                  "stored_burden_max",
+                  "stored_burden_positive_slices"
+                ],
+                "identifier_columns": [
+                  "volume_id"
+                ],
+                "clinical_or_statistical_columns": [
+                  "disease",
+                  "labeled",
+                  "n_slices",
+                  "n_lesion_positive_slices",
+                  "fraction_lesion_positive",
+                  "total_lesion_pixels",
+                  "max_slice_lesion_burden",
+                  "mean_positive_slice_burden",
+                  "stored_burden_max",
+                  "stored_burden_positive_slices"
+                ],
+                "suspicious": []
+              }
+            },
+            "suspicious": {}
+          }
+        },
+        {
+          "name": "pic_id_column_unpopulated",
+          "verdict": "PASS",
+          "evidence": {
+            "non_empty_pic_id_per_split": {
+              "train": 0,
+              "val": 0,
+              "test": 0
+            },
+            "note": "the schema reserves a picture-level identifier column but it is empty in every split"
+          }
+        },
+        {
+          "name": "no_absolute_paths_or_usernames_in_outputs",
+          "verdict": "PASS",
+          "evidence": {
+            "files_scanned": 93,
+            "patterns": [
+              "windows_user_path",
+              "posix_home_path",
+              "macos_user_path",
+              "current_username_in_path"
+            ],
+            "hits": [
+              {
+                "kind": "windows_user_path",
+                "path": "reports/01_5_environment_correction.md",
+                "line": 205,
+                "text": "`C:\\Users\\you\\Desktop\\Drlkimi\\tools\\tools\\python.exe`, pip 25.0.1."
+              },
+              {
+                "kind": "current_username_in_path",
+                "path": "reports/01_5_environment_correction.md",
+                "line": 205,
+                "text": "`C:\\Users\\you\\Desktop\\Drlkimi\\tools\\tools\\python.exe`, pip 25.0.1."
+              },
+              {
+                "kind": "windows_user_path",
+                "path": "reports/MISSING_FROM_OLD_SESSION.md",
+                "line": 3,
+                "text": "Audit of the current workspace (`C:\\Users\\you\\Desktop\\Drlkimi`) performed"
+              },
+              {
+                "kind": "current_username_in_path",
+                "path": "reports/MISSING_FROM_OLD_SESSION.md",
+                "line": 3,
+                "text": "Audit of the current workspace (`C:\\Users\\you\\Desktop\\Drlkimi`) performed"
+              }
+            ],
+            "code_hits": [],
+            "documentation_hits": [
+              {
+                "kind": "windows_user_path",
+                "path": "reports/01_5_environment_correction.md",
+                "line": 205,
+                "text": "`C:\\Users\\you\\Desktop\\Drlkimi\\tools\\tools\\python.exe`, pip 25.0.1."
+              },
+              {
+                "kind": "current_username_in_path",
+                "path": "reports/01_5_environment_correction.md",
+                "line": 205,
+                "text": "`C:\\Users\\you\\Desktop\\Drlkimi\\tools\\tools\\python.exe`, pip 25.0.1."
+              },
+              {
+                "kind": "windows_user_path",
+                "path": "reports/MISSING_FROM_OLD_SESSION.md",
+                "line": 3,
+                "text": "Audit of the current workspace (`C:\\Users\\you\\Desktop\\Drlkimi`) performed"
+              },
+              {
+                "kind": "current_username_in_path",
+                "path": "reports/MISSING_FROM_OLD_SESSION.md",
+                "line": 3,
+                "text": "Audit of the current workspace (`C:\\Users\\you\\Desktop\\Drlkimi`) performed"
+              }
+            ],
+            "verdict_basis": "FAIL only on hits in code (which can write outputs); documentation hits are findings"
+          }
+        },
+        {
+          "name": "app_export_privacy_surface",
+          "verdict": "PASS",
+          "evidence": {
+            "frozen_tree_refusal": "app/core/export.py:24-34 (_check_out_dir refuses any output inside src/, reports/, results/, runs/, checkpoints/, data/)",
+            "written_files": [
+              "episode.json",
+              "trajectory.csv",
+              "summary.txt"
+            ],
+            "identifiers_exported": [
+              "volume_id (pseudonymous study ID, e.g. AMD0803)",
+              "disease label",
+              "split name",
+              "model/config provenance (commit SHAs, classifier MD5, checkpoint SHA-256)"
+            ],
+            "classifier_path_is_repo_relative": "app/core/models.py:30 CLASSIFIER_PATH = 'checkpoints/classifier.pt' (no absolute path serialized)",
+            "app_split_vocabulary": "app/core/schemas.py:54 split is 'train'/'val'/'external' \u2014 the app has no test-split surface"
+          }
+        }
+      ],
+      "findings": [
+        {
+          "severity": "finding",
+          "assessment": "recovery/environment reports mention the developer's absolute workspace path (incl. the local username) as provenance prose. These are historical documentation, not identifiers written into patient-facing output artifacts; scrub before publishing the reports.",
+          "hits": [
+            {
+              "kind": "windows_user_path",
+              "path": "reports/01_5_environment_correction.md",
+              "line": 205,
+              "text": "`C:\\Users\\you\\Desktop\\Drlkimi\\tools\\tools\\python.exe`, pip 25.0.1."
+            },
+            {
+              "kind": "current_username_in_path",
+              "path": "reports/01_5_environment_correction.md",
+              "line": 205,
+              "text": "`C:\\Users\\you\\Desktop\\Drlkimi\\tools\\tools\\python.exe`, pip 25.0.1."
+            },
+            {
+              "kind": "windows_user_path",
+              "path": "reports/MISSING_FROM_OLD_SESSION.md",
+              "line": 3,
+              "text": "Audit of the current workspace (`C:\\Users\\you\\Desktop\\Drlkimi`) performed"
+            },
+            {
+              "kind": "current_username_in_path",
+              "path": "reports/MISSING_FROM_OLD_SESSION.md",
+              "line": 3,
+              "text": "Audit of the current workspace (`C:\\Users\\you\\Desktop\\Drlkimi`) performed"
+            }
+          ]
+        }
+      ],
+      "recommendations": [
+        "retain the AMDxxxx/DMExxxx pseudonymous study IDs end to end; never join them against a re-identification key inside this repository or its outputs",
+        "populate pic_id only with pseudonymous values if it is ever used; it is currently empty in all splits",
+        "when exporting episode bundles (app/core/export.py) outside the study environment, keep the frozen-tree refusal and store exports on access-controlled storage",
+        "the exported provenance (commit SHAs, checkpoint hashes) is safe to share; the volume_id pseudonym should be treated as potentially re-identifiable at the study site and shared only under the study's data-sharing terms"
+      ]
+    }
+  },
+  "overall": "FAIL",
+  "cli": {
+    "volumes": 0,
+    "runs": 50,
+    "warmup": 10,
+    "seed": 0,
+    "out_dir": "C:\\Users\\you\\Desktop\\Drlkimi\\workspace\\workspace\\oct-drl\\results\\system_evaluation",
+    "note": "runs/warmup are inapplicable to this audit (no latency measurement loops)"
+  }
+}

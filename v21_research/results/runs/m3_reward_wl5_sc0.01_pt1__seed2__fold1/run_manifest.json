@@ -1,0 +1,85 @@
+{
+  "run_id": "m3_reward_wl5_sc0.01_pt1__seed2__fold1",
+  "config": "m3_reward_wl5_sc0.01_pt1",
+  "phase": "final",
+  "seed": 2,
+  "fold": 1,
+  "episodes_planned": 5000,
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-10-27T15:17:18.866732+00:00",
+  "config_path": "configs\\m3_reward.json",
+  "config_sha256": "16a9711bfa07e2a9dc24e8466b16b53ab78cc071e1ec279f8bd58d34e2e5abfd",
+  "resolved_config": {
+    "name": "m3_reward_wl5_sc0.01_pt1",
+    "description": "F1+F2+F3: M2 plus the R12.1 reward correction (Phi(terminal)=0 on STOP and truncation paths) and the predeclared coefficient re-screen grid (protocol section 5: w_lesion in {2,5}, step_cost in {0.005,0.01}, P_trunc in {1,2}; all others frozen at R12 values). reward_grid is a sweep hook: the runner expands it into 8 concrete configs, one run per grid point per seed.",
+    "env": {
+      "fractional": true,
+      "full_mask": true,
+      "state_sel": true,
+      "legacy_penalties": false,
+      "phi_terminal_zero": true,
+      "w_clinical": 1.0,
+      "w_lesion": 5.0,
+      "beta": 0.05,
+      "step_cost": 0.01,
+      "revisit_pen": 0.05,
+      "w_term_q": 1.0,
+      "kappa": 0.03,
+      "trunc_pen": 1.0,
+      "invalid_pen": 0.05,
+      "gamma": 0.99
+    },
+    "agent": {
+      "state_dim": 1059,
+      "gamma": 0.99,
+      "double": true,
+      "dueling": true,
+      "lr": 0.0001,
+      "batch": 64,
+      "buffer": 50000,
+      "target_sync": 500,
+      "eps_start": 1.0,
+      "eps_end": 0.05,
+      "eps_decay": 0.9995
+    },
+    "max_steps": 64,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "grid_point": {
+      "w_lesion": 5.0,
+      "step_cost": 0.01,
+      "trunc_pen": 1.0
+    }
+  },
+  "git_head": "9ace6c3a707f03e4df90894c29658c082f793696",
+  "git_dirty": true,
+  "probe_path": "data\\probes\\fold1\\classifier.pt",
+  "probe_md5": "00174c69cc52828acef81b2e6c509314",
+  "embeddings_dir": "data\\embeddings_folds\\fold1",
+  "embeddings_count": 160,
+  "val_every": 100,
+  "val_protocol": "greedy masked rollouts over all held-out-fold volumes, fixed order, env.reset(seed=i, options={volume_idx: i}); selection = best mean validation reward, ties -> earlier episode",
+  "torch_threads": 2,
+  "torch_version": "2.14.1+cpu",
+  "python": "3.12.10",
+  "episodes_completed": 5000,
+  "finished_utc": "2026-10-27T15:45:57.005365+00:00",
+  "wall_time_sec": 1718.1808074999135,
+  "final_epsilon": 0.05,
+  "n_updates": 261055,
+  "buffer_size": 50000,
+  "best_val": {
+    "episode": 3700,
+    "mean_reward": 15.54097109891332,
+    "trunc_rate": 0.9411764705882353
+  },
+  "checkpoints": {
+    "best": "ckpt_best.pt",
+    "last": "ckpt_last.pt"
+  },
+  "checkpoint_check": "both load; finite Q on a sample state"
+}

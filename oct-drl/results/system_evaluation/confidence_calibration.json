@@ -1,0 +1,1033 @@
+{
+  "metadata": {
+    "script": "experiments/system_evaluation/failure_analysis.py",
+    "parts": [
+      "D: failure-mode frequencies",
+      "E: confidence / calibration"
+    ],
+    "hardware": {
+      "cpu_model": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+      "cpu_cores_physical": 8,
+      "cpu_cores_logical": 16,
+      "ram_total_gb": 63.12,
+      "gpu_model": null,
+      "gpu_vram_gb": null,
+      "cuda_available": false,
+      "os": "Windows 2022Server (10.0.20348)",
+      "python_version": "3.12.10",
+      "torch_version": "2.14.1+cpu",
+      "torch_threads": 8,
+      "measurement_device": "cpu"
+    },
+    "cohort": {
+      "source": "common.load_labeled_val_volumes() (data/splits/val.csv, labeled rows)",
+      "n_volumes": 18,
+      "volume_ids": [
+        "AMD0803",
+        "AMD1501",
+        "AMD2101",
+        "AMD2102",
+        "AMD2402",
+        "AMD2701",
+        "AMD2902",
+        "AMD3202",
+        "AMD3302",
+        "AMD3303",
+        "AMD3602",
+        "AMD3702",
+        "DME0601",
+        "DME0702",
+        "DME1001",
+        "DME1401",
+        "DME2501",
+        "DME3201"
+      ],
+      "n_amd": 12,
+      "n_dme": 6
+    },
+    "models": {
+      "C4-S1": {
+        "path": "runs\\5c_level6\\C4_step_high\\seed1\\val_traces_ep3000.jsonl",
+        "sha256": "1642cbedb8a56b46cc6259fff06a641609d08a090bee7aafd6397b40c03eab9b",
+        "n_traces_total": 54,
+        "frozen_checkpoint_episode": 3000,
+        "frozen_checkpoint_path": "runs/5c_level6/C4_step_high/seed1/checkpoints/agent_ep3000.pt",
+        "frozen_checkpoint_sha256": "7dd9c56958226430500f59d3efbb5c7498146a22a3754097f4b883ef9f5b7609"
+      },
+      "C4-S2": {
+        "path": "runs\\5c_level6\\C4_step_high\\seed2\\val_traces_ep4500.jsonl",
+        "sha256": "6f1a24409d4e028b56e1b8e85011948c9c3c419ba292066ebad773c6e9e6f253",
+        "n_traces_total": 54,
+        "frozen_checkpoint_episode": 4500,
+        "frozen_checkpoint_path": "runs/5c_level6/C4_step_high/seed2/checkpoints/agent_ep4500.pt",
+        "frozen_checkpoint_sha256": "cdd7844517dbfaf9603e8dc8745a347a86cc059af2d05305ce32c0bb70c28d00"
+      },
+      "C4-S3": {
+        "path": "runs\\5c_level6\\C4_step_high\\seed3\\val_traces_ep4000.jsonl",
+        "sha256": "75efe2493bbbe87fd2f2d2977c4b01ff2a7162886f9e5a4b19c7ac591dd9432b",
+        "n_traces_total": 54,
+        "frozen_checkpoint_episode": 4000,
+        "frozen_checkpoint_path": "runs/5c_level6/C4_step_high/seed3/checkpoints/agent_ep4000.pt",
+        "frozen_checkpoint_sha256": "b4bc1724324a4f9e29519eb201d156763c291d2d705193223e8203677e0479ef"
+      }
+    },
+    "adaptivity_14a_artifacts": {
+      "C4-S1": {
+        "path": "results\\5d_adaptivity\\C4-S1\\adaptivity_result.json",
+        "sha256": "16e47ab3fa2b01493b16c5d4c9dcec0bb02487278a01dc26f66f2ca533088720",
+        "n_trajectories_total": 54,
+        "frozen_checkpoint_episode": 3000,
+        "frozen_checkpoint_sha256": "7dd9c56958226430500f59d3efbb5c7498146a22a3754097f4b883ef9f5b7609"
+      },
+      "C4-S2": {
+        "path": "results\\5d_adaptivity\\C4-S2\\adaptivity_result.json",
+        "sha256": "87dc73b251f15c7e2f494e53b9e47b2a78c06097b8a32b7a24f543b84e48c582",
+        "n_trajectories_total": 54,
+        "frozen_checkpoint_episode": 4500,
+        "frozen_checkpoint_sha256": "cdd7844517dbfaf9603e8dc8745a347a86cc059af2d05305ce32c0bb70c28d00"
+      },
+      "C4-S3": {
+        "path": "results\\5d_adaptivity\\C4-S3\\adaptivity_result.json",
+        "sha256": "85799d282020ab66385eba86a205fbc07f880fe46282f64df01c9de1422701c3",
+        "n_trajectories_total": 54,
+        "frozen_checkpoint_episode": 4000,
+        "frozen_checkpoint_sha256": "b4bc1724324a4f9e29519eb201d156763c291d2d705193223e8203677e0479ef"
+      }
+    },
+    "terminal_probs_source": {
+      "C4-S1": "trace terminal_probs (stored by src/training/validation.py._terminal_probs at the frozen checkpoint; no recomputation performed)",
+      "C4-S2": "trace terminal_probs (stored by src/training/validation.py._terminal_probs at the frozen checkpoint; no recomputation performed)",
+      "C4-S3": "trace terminal_probs (stored by src/training/validation.py._terminal_probs at the frozen checkpoint; no recomputation performed)"
+    },
+    "coverage_consistency_check": {
+      "definition": "post-hoc coverage recomputed from common.load_embeddings burden vs the trace's stored lesion_coverage (same env definition)",
+      "n_mismatches_gt_1e-6": 0
+    },
+    "descriptive_thresholds": {
+      "low_confidence_max_prob": 0.6,
+      "premature_stop_min_selections": 2,
+      "very_low_coverage": 0.1,
+      "n_calibration_bins": 10,
+      "note": "all thresholds are a-priori descriptive conventions fixed by the tasking; none were tuned"
+    },
+    "rng": null,
+    "rng_note": "no randomness anywhere: deterministic aggregation of frozen traces and artifacts",
+    "seed_policy": "all three C4 seeds are equal replicates; no best-seed selection is made or implied"
+  },
+  "per_volume_predictions": [
+    {
+      "model_id": "C4-S1",
+      "volume_id": "AMD0803",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9881162643432617,
+        0.01188373196576246
+      ],
+      "confidence": 0.9881162643432617,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "AMD1501",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9101084669431051,
+        0.08989151202452679
+      ],
+      "confidence": 0.9101084669431051,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "AMD2101",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9999969402949015,
+        3.0299544538555287e-06
+      ],
+      "confidence": 0.9999969402949015,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "AMD2102",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.7416545997063319,
+        0.25834539673463536
+      ],
+      "confidence": 0.7416545997063319,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "AMD2402",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.798473964134852,
+        0.201526020343105
+      ],
+      "confidence": 0.798473964134852,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "AMD2701",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.6759920020898184,
+        0.32400798952827853
+      ],
+      "confidence": 0.6759920020898184,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "AMD2902",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9760589996973673,
+        0.023940956220030785
+      ],
+      "confidence": 0.9760589996973673,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "AMD3202",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.808033267656962,
+        0.19196674270552141
+      ],
+      "confidence": 0.808033267656962,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "AMD3302",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9999513228734335,
+        4.868650165313256e-05
+      ],
+      "confidence": 0.9999513228734335,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "AMD3303",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9101073344548544,
+        0.08989268111478656
+      ],
+      "confidence": 0.9101073344548544,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "AMD3602",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9999385277430216,
+        6.144745531232523e-05
+      ],
+      "confidence": 0.9999385277430216,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "AMD3702",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.21654018387198448,
+        0.7834598422050476
+      ],
+      "confidence": 0.7834598422050476,
+      "volume_pred": 1,
+      "correct": false,
+      "n_valid_diagnostic_restarts": 2
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "DME0601",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.00039844554172911256,
+        0.9996015826861063
+      ],
+      "confidence": 0.9996015826861063,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "DME0702",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.01040855100867096,
+        0.9895914196968079
+      ],
+      "confidence": 0.9895914196968079,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "DME1001",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.04466649144887924,
+        0.9553334911664327
+      ],
+      "confidence": 0.9553334911664327,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "DME1401",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.04649071133462712,
+        0.9535092711448669
+      ],
+      "confidence": 0.9535092711448669,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "DME2501",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.02973439854880174,
+        0.9702656070391337
+      ],
+      "confidence": 0.9702656070391337,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S1",
+      "volume_id": "DME3201",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.11365286509195964,
+        0.8863471547762553
+      ],
+      "confidence": 0.8863471547762553,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "AMD0803",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9911860426266988,
+        0.008813955544970517
+      ],
+      "confidence": 0.9911860426266988,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "AMD1501",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9963959654172262,
+        0.0036040381140386066
+      ],
+      "confidence": 0.9963959654172262,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "AMD2101",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9999933242797852,
+        6.64251160742424e-06
+      ],
+      "confidence": 0.9999933242797852,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "AMD2102",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9997768004735311,
+        0.00022324323765587906
+      ],
+      "confidence": 0.9997768004735311,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "AMD2402",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.977540910243988,
+        0.022459023050032556
+      ],
+      "confidence": 0.977540910243988,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 2
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "AMD2701",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.660761775293698,
+        0.3392382279659311
+      ],
+      "confidence": 0.660761775293698,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "AMD2902",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9849627216657003,
+        0.015037231457730135
+      ],
+      "confidence": 0.9849627216657003,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "AMD3202",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9999997615814209,
+        2.492386308820353e-07
+      ],
+      "confidence": 0.9999997615814209,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "AMD3302",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        1.0,
+        9.27196545930098e-09
+      ],
+      "confidence": 1.0,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "AMD3303",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.7766142388184866,
+        0.22338572757522002
+      ],
+      "confidence": 0.7766142388184866,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "AMD3602",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9999510447184244,
+        4.8938016594398996e-05
+      ],
+      "confidence": 0.9999510447184244,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "AMD3702",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.4856002703309059,
+        0.5143997321526209
+      ],
+      "confidence": 0.5143997321526209,
+      "volume_pred": 1,
+      "correct": false,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "DME0601",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.003984017430563351,
+        0.9960159858067831
+      ],
+      "confidence": 0.9960159858067831,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "DME0702",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.0029369712607755596,
+        0.9970630009969076
+      ],
+      "confidence": 0.9970630009969076,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "DME1001",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.02636809569473068,
+        0.9736318985621134
+      ],
+      "confidence": 0.9736318985621134,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "DME1401",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.00029596211364453967,
+        0.9997040232022604
+      ],
+      "confidence": 0.9997040232022604,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "DME2501",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.02973439854880174,
+        0.9702656070391337
+      ],
+      "confidence": 0.9702656070391337,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S2",
+      "volume_id": "DME3201",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.0017498419135032843,
+        0.9982501665751139
+      ],
+      "confidence": 0.9982501665751139,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "AMD0803",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9546510378519694,
+        0.04534894029626457
+      ],
+      "confidence": 0.9546510378519694,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "AMD1501",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9905273715655009,
+        0.00947266297104458
+      ],
+      "confidence": 0.9905273715655009,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "AMD2101",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9999832312266032,
+        1.672132930252701e-05
+      ],
+      "confidence": 0.9999832312266032,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "AMD2102",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9999998211860657,
+        1.5111136519863066e-07
+      ],
+      "confidence": 0.9999998211860657,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 2
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "AMD2402",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9985177318255106,
+        0.0014822133064929706
+      ],
+      "confidence": 0.9985177318255106,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "AMD2701",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.7001121093829473,
+        0.2998878716365046
+      ],
+      "confidence": 0.7001121093829473,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "AMD2902",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9897952477137247,
+        0.010204801025489965
+      ],
+      "confidence": 0.9897952477137247,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "AMD3202",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9999997615814209,
+        2.492386308820353e-07
+      ],
+      "confidence": 0.9999997615814209,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "AMD3302",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        1.0,
+        2.449352165997028e-08
+      ],
+      "confidence": 1.0,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "AMD3303",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.9690128763516744,
+        0.030987100857743144
+      ],
+      "confidence": 0.9690128763516744,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "AMD3602",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.6978143925468127,
+        0.30218557775152116
+      ],
+      "confidence": 0.6978143925468127,
+      "volume_pred": 0,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "AMD3702",
+      "disease": "AMD",
+      "true_label": 0,
+      "mean_terminal_probs": [
+        0.05972936004400253,
+        0.9402706623077393
+      ],
+      "confidence": 0.9402706623077393,
+      "volume_pred": 1,
+      "correct": false,
+      "n_valid_diagnostic_restarts": 1
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "DME0601",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.05636619931419773,
+        0.9436338146527609
+      ],
+      "confidence": 0.9436338146527609,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "DME0702",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.0029369712607755596,
+        0.9970630009969076
+      ],
+      "confidence": 0.9970630009969076,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "DME1001",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.04466649144887924,
+        0.9553334911664327
+      ],
+      "confidence": 0.9553334911664327,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "DME1401",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.010630895558279008,
+        0.9893690745035807
+      ],
+      "confidence": 0.9893690745035807,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "DME2501",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.02973439854880174,
+        0.9702656070391337
+      ],
+      "confidence": 0.9702656070391337,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    },
+    {
+      "model_id": "C4-S3",
+      "volume_id": "DME3201",
+      "disease": "DME",
+      "true_label": 1,
+      "mean_terminal_probs": [
+        0.0017498419135032843,
+        0.9982501665751139
+      ],
+      "confidence": 0.9982501665751139,
+      "volume_pred": 1,
+      "correct": true,
+      "n_valid_diagnostic_restarts": 3
+    }
+  ],
+  "confidence_correct_vs_incorrect": {
+    "pooled": {
+      "correct": {
+        "n": 51,
+        "mean": 0.9419514160767635,
+        "median": 0.9893690745035807,
+        "min": 0.660761775293698,
+        "max": 1.0
+      },
+      "incorrect": {
+        "n": 3,
+        "mean": 0.7460434122218026,
+        "median": 0.7834598422050476,
+        "min": 0.5143997321526209,
+        "max": 0.9402706623077393
+      }
+    },
+    "per_seed": {
+      "C4-S1": {
+        "correct": {
+          "n": 17,
+          "mean": 0.9154753068498537,
+          "median": 0.9553334911664327,
+          "min": 0.6759920020898184,
+          "max": 0.9999969402949015
+        },
+        "incorrect": {
+          "n": 1,
+          "mean": 0.7834598422050476,
+          "median": 0.7834598422050476,
+          "min": 0.7834598422050476,
+          "max": 0.7834598422050476
+        }
+      },
+      "C4-S2": {
+        "correct": {
+          "n": 17,
+          "mean": 0.9601243098412513,
+          "median": 0.9963959654172262,
+          "min": 0.660761775293698,
+          "max": 1.0
+        },
+        "incorrect": {
+          "n": 1,
+          "mean": 0.5143997321526209,
+          "median": 0.5143997321526209,
+          "min": 0.5143997321526209,
+          "max": 0.5143997321526209
+        }
+      },
+      "C4-S3": {
+        "correct": {
+          "n": 17,
+          "mean": 0.9502546315391859,
+          "median": 0.9897952477137247,
+          "min": 0.6978143925468127,
+          "max": 1.0
+        },
+        "incorrect": {
+          "n": 1,
+          "mean": 0.9402706623077393,
+          "median": 0.9402706623077393,
+          "min": 0.9402706623077393,
+          "max": 0.9402706623077393
+        }
+      }
+    }
+  },
+  "calibration": {
+    "binning": "10 equal-width bins over max-prob in [0, 1]; empty bins are null and excluded from ECE",
+    "bins": [
+      {
+        "bin_index": 0,
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null
+      },
+      {
+        "bin_index": 1,
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null
+      },
+      {
+        "bin_index": 2,
+        "lo": 0.2,
+        "hi": 0.30000000000000004,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null
+      },
+      {
+        "bin_index": 3,
+        "lo": 0.30000000000000004,
+        "hi": 0.4,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null
+      },
+      {
+        "bin_index": 4,
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null
+      },
+      {
+        "bin_index": 5,
+        "lo": 0.5,
+        "hi": 0.6000000000000001,
+        "count": 1,
+        "mean_confidence": 0.5143997321526209,
+        "empirical_accuracy": 0.0
+      },
+      {
+        "bin_index": 6,
+        "lo": 0.6000000000000001,
+        "hi": 0.7000000000000001,
+        "count": 3,
+        "mean_confidence": 0.6781893899767764,
+        "empirical_accuracy": 1.0
+      },
+      {
+        "bin_index": 7,
+        "lo": 0.7000000000000001,
+        "hi": 0.8,
+        "count": 5,
+        "mean_confidence": 0.7600629508495331,
+        "empirical_accuracy": 0.8
+      },
+      {
+        "bin_index": 8,
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 2,
+        "mean_confidence": 0.8471902112166086,
+        "empirical_accuracy": 1.0
+      },
+      {
+        "bin_index": 9,
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 43,
+        "mean_confidence": 0.9821857994841048,
+        "empirical_accuracy": 0.9767441860465116
+      }
+    ],
+    "ece": 0.04109492154366511,
+    "brier_score_full_vector": 0.08906330634516332,
+    "brier_score_predicted_class": 0.04453165452486379,
+    "brier_definition": "full vector: mean sum_c (p_c - y_c)^2 over the two classes (range [0, 2]); predicted class: mean (max_prob - correct)^2"
+  },
+  "small_sample_caveat": "n = 54 volume-level predictions total (18 volumes x 3 seeds); incorrect predictions are few, so per-bin accuracies, ECE and the correct-vs-incorrect confidence contrast are descriptive only and carry large uncertainty"
+}

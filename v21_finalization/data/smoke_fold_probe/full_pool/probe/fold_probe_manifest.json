@@ -1,0 +1,75 @@
+{
+  "fold": "full_pool",
+  "smoke": true,
+  "probe": {
+    "fold": "full_pool",
+    "mode": "full-pool final probe (V21_FINAL_MODEL_SPEC.md \u00a72): trained on ALL 160 development-pool volumes; the internal val split serves best-epoch selection only; its accuracy is a training-set-adjacent selection metric, NOT a performance estimate",
+    "seed": 20261024,
+    "git_head": "1c3eb2ccdef48b1c093315678280cf701e3f0152",
+    "procedure": "frozen V2 train_v2_classifier.py: ResNet18 encoder (ImageNet init, conv1 averaged to 1ch), 64-slice uniform subsample (training), Adam 1e-4 over encoder.features[-2:]+classifier, batch 2 volumes, BN eval mode, best-epoch by internal-val acc (ties -> later epoch)",
+    "internal_val_rule": "within each (disease,labeled) stratum of the fold!=f pool, sorted grouping keys with stratum index % 5 == 0 form internal val (key-grouped, no straddle)",
+    "train_volumes": [
+      "AMD0201",
+      "AMD0301",
+      "AMD0401",
+      "AMD0501",
+      "AMD1101",
+      "AMD1401",
+      "AMD1402",
+      "AMD1403"
+    ],
+    "internal_val_volumes": [
+      "AMD0101",
+      "AMD0801"
+    ],
+    "held_out_fold_volumes": [],
+    "n_train": 8,
+    "n_internal_val": 2,
+    "n_held_out": 0,
+    "epochs": 1,
+    "max_slices": 8,
+    "lr": 0.0001,
+    "batch": 2,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.6283446233719587,
+        "train_acc": 0.875,
+        "val_acc": 1.0,
+        "val_auc": NaN,
+        "amd_recall": 1.0,
+        "dme_recall": null
+      }
+    ],
+    "best_val_acc": 1.0,
+    "best_val_metrics": {
+      "epoch": 1,
+      "loss": 0.6283446233719587,
+      "train_acc": 0.875,
+      "val_acc": 1.0,
+      "val_auc": NaN,
+      "amd_recall": 1.0,
+      "dme_recall": null
+    },
+    "checkpoint": "C:\\Users\\you\\Desktop\\Drlkimi\\v21_finalization\\data\\smoke_fold_probe\\full_pool\\probe\\classifier.pt",
+    "classifier_md5": "398f099719f905c0b549063f44e9bc87"
+  },
+  "embeddings": {
+    "fold": "full_pool",
+    "n_extracted": 4,
+    "volumes": [
+      "AMD0101",
+      "AMD0201",
+      "AMD0301",
+      "AMD0401"
+    ],
+    "emb_dir": "C:\\Users\\you\\Desktop\\Drlkimi\\v21_finalization\\data\\smoke_fold_probe\\full_pool\\embeddings",
+    "max_slices": null,
+    "schema": [
+      "emb",
+      "burden",
+      "label",
+      "name"
+    ]
+  }
+}

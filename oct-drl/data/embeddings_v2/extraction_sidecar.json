@@ -1,0 +1,17 @@
+{
+  "script": "experiments/v2_patient_clean/extract_v2_embeddings.py",
+  "git_head": "c80cbe729bb13366b513aa4331ace3d79dae30a2",
+  "checkpoint": "checkpoints\\v2\\classifier.pt",
+  "emb_dir": "data\\embeddings_v2",
+  "max_slices": null,
+  "labeled_only": true,
+  "batch_size": 64,
+  "device": "cpu",
+  "counts": {
+    "train": 65,
+    "val": 18,
+    "test": 21
+  },
+  "total": 104,
+  "note": "Embeddings are features for downstream RL/eval; no metric computed here. Test-split volumes included only so the sealed final evaluation can run later."
+}

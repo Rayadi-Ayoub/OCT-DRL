@@ -1,0 +1,87 @@
+{
+  "run_id": "m1_fractional__seed2__final",
+  "config": "m1_fractional",
+  "phase": "final_fit",
+  "seed": 2,
+  "fold": "full_pool",
+  "episodes_planned": 5000,
+  "status": "completed",
+  "started_utc": "2026-10-29T02:22:50.361684+00:00",
+  "spec": "reports/V21_FINAL_MODEL_SPEC.md \u00a71/\u00a72 (sealed 2026-10-27)",
+  "config_path": "configs\\m1_fractional.json",
+  "config_sha256": "941189317ff5c4210f0d84fecf6f79403cebc8ffce6efe2bd19cc9e6e7e7c9bb",
+  "resolved_config": {
+    "name": "M1_fractional",
+    "description": "F1 ACTIONS only: fractional action space {+-1/16, +-1/64, +-1 scan, SELECT, STOP} on the V2 baseline (reversal-only advisory masking, 1042-dim state, R12 reward, legacy penalties reachable). Isolates the action-space factor.",
+    "env": {
+      "fractional": true,
+      "full_mask": false,
+      "state_sel": false,
+      "legacy_penalties": true,
+      "phi_terminal_zero": false,
+      "w_clinical": 1.0,
+      "w_lesion": 5.0,
+      "beta": 0.05,
+      "step_cost": 0.01,
+      "revisit_pen": 0.05,
+      "w_term_q": 1.0,
+      "kappa": 0.03,
+      "trunc_pen": 2.0,
+      "invalid_pen": 0.05,
+      "gamma": 0.99
+    },
+    "agent": {
+      "state_dim": 1042,
+      "gamma": 0.99,
+      "double": true,
+      "dueling": true,
+      "lr": 0.0001,
+      "batch": 64,
+      "buffer": 50000,
+      "target_sync": 500,
+      "eps_start": 1.0,
+      "eps_end": 0.05,
+      "eps_decay": 0.9995
+    },
+    "max_steps": 64,
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "git_head": "1c3eb2ccdef48b1c093315678280cf701e3f0152",
+  "git_dirty": true,
+  "probe_path": "data\\probes\\final\\classifier.pt",
+  "probe_md5": "6296d3bdfc35c3c29cef73905675a441",
+  "probe_sha256": "f9bb35b1f3eda1573ab87b8b6066fcbb97a8ddb0df467bad308a76ae99ca6498",
+  "embeddings_dir": "data\\embeddings_final",
+  "embeddings_count": 160,
+  "train_csv": "data\\folds\\final_train.csv",
+  "val_csv": "data\\folds\\final_val.csv",
+  "val_every": 100,
+  "val_protocol": "greedy masked rollouts over ALL 160 pool volumes, fixed order, env.reset(seed=i, options={volume_idx: i}); selection = best mean validation reward, ties -> earlier episode (identical rule as Phase 1, pool-wide; internal selection signal on training data, NOT a performance estimate \u2014 spec \u00a72/\u00a73)",
+  "torch_threads": 2,
+  "torch_version": "2.14.1+cpu",
+  "python": "3.12.10",
+  "episodes_completed": 5000,
+  "finished_utc": "2026-10-29T02:51:48.609380+00:00",
+  "wall_time_sec": 1738.2916415999644,
+  "final_epsilon": 0.05,
+  "n_updates": 234003,
+  "buffer_size": 50000,
+  "best_val": {
+    "episode": 3700,
+    "mean_reward": 0.8638931005581298,
+    "trunc_rate": 0.18072289156626506
+  },
+  "checkpoints": {
+    "best": "ckpt_best.pt",
+    "last": "ckpt_last.pt"
+  },
+  "checkpoint_sha256": {
+    "ckpt_best.pt": "b10006c0f7789726a42c4669a5ec6b563989a2b74d61dd83bbbddb32afa78c0f",
+    "ckpt_last.pt": "7f1245d3fdbfe9d9c2ca615b362c8b677bbbd54c270eb9f9b1cbd5e0826c5a34"
+  },
+  "checkpoint_check": "both load; finite Q on a sample state"
+}

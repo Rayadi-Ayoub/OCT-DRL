@@ -1,0 +1,240 @@
+{
+  "criterion": "mean held-out-fold validation reward of the best-validation-reward checkpoint over screen folds {0,1}; ties -> lower truncation rate -> smaller coefficients (w_lesion, step_cost, P_trunc asc)",
+  "selected": {
+    "w_lesion": 5.0,
+    "step_cost": 0.01,
+    "trunc_pen": 1.0,
+    "token": "m3_reward_wl5_sc0.01_pt1",
+    "mean_val_reward": 13.166314852058342,
+    "mean_trunc_rate": 0.96875,
+    "folds": [
+      0,
+      1
+    ],
+    "per_fold": [
+      {
+        "fold": 0,
+        "best_val_reward": 13.41929445913932,
+        "best_val_episode": 1600,
+        "trunc_rate": 0.9375
+      },
+      {
+        "fold": 1,
+        "best_val_reward": 12.913335244977365,
+        "best_val_episode": 200,
+        "trunc_rate": 1.0
+      }
+    ]
+  },
+  "table": [
+    {
+      "w_lesion": 5.0,
+      "step_cost": 0.01,
+      "trunc_pen": 1.0,
+      "token": "m3_reward_wl5_sc0.01_pt1",
+      "mean_val_reward": 13.166314852058342,
+      "mean_trunc_rate": 0.96875,
+      "folds": [
+        0,
+        1
+      ],
+      "per_fold": [
+        {
+          "fold": 0,
+          "best_val_reward": 13.41929445913932,
+          "best_val_episode": 1600,
+          "trunc_rate": 0.9375
+        },
+        {
+          "fold": 1,
+          "best_val_reward": 12.913335244977365,
+          "best_val_episode": 200,
+          "trunc_rate": 1.0
+        }
+      ]
+    },
+    {
+      "w_lesion": 2.0,
+      "step_cost": 0.01,
+      "trunc_pen": 1.0,
+      "token": "m3_reward_wl2_sc0.01_pt1",
+      "mean_val_reward": 12.41286950949084,
+      "mean_trunc_rate": 0.9375,
+      "folds": [
+        0,
+        1
+      ],
+      "per_fold": [
+        {
+          "fold": 0,
+          "best_val_reward": 10.260567202290474,
+          "best_val_episode": 700,
+          "trunc_rate": 0.875
+        },
+        {
+          "fold": 1,
+          "best_val_reward": 14.565171816691205,
+          "best_val_episode": 400,
+          "trunc_rate": 1.0
+        }
+      ]
+    },
+    {
+      "w_lesion": 5.0,
+      "step_cost": 0.01,
+      "trunc_pen": 2.0,
+      "token": "m3_reward_wl5_sc0.01_pt2",
+      "mean_val_reward": 12.3234925198152,
+      "mean_trunc_rate": 0.84375,
+      "folds": [
+        0,
+        1
+      ],
+      "per_fold": [
+        {
+          "fold": 0,
+          "best_val_reward": 12.814948201953127,
+          "best_val_episode": 2500,
+          "trunc_rate": 0.6875
+        },
+        {
+          "fold": 1,
+          "best_val_reward": 11.832036837677276,
+          "best_val_episode": 1100,
+          "trunc_rate": 1.0
+        }
+      ]
+    },
+    {
+      "w_lesion": 5.0,
+      "step_cost": 0.005,
+      "trunc_pen": 2.0,
+      "token": "m3_reward_wl5_sc0.005_pt2",
+      "mean_val_reward": 10.825779223829972,
+      "mean_trunc_rate": 0.9375,
+      "folds": [
+        0,
+        1
+      ],
+      "per_fold": [
+        {
+          "fold": 0,
+          "best_val_reward": 9.932730022372365,
+          "best_val_episode": 1700,
+          "trunc_rate": 0.875
+        },
+        {
+          "fold": 1,
+          "best_val_reward": 11.718828425287578,
+          "best_val_episode": 1200,
+          "trunc_rate": 1.0
+        }
+      ]
+    },
+    {
+      "w_lesion": 2.0,
+      "step_cost": 0.01,
+      "trunc_pen": 2.0,
+      "token": "m3_reward_wl2_sc0.01_pt2",
+      "mean_val_reward": 10.301139455925291,
+      "mean_trunc_rate": 0.84375,
+      "folds": [
+        0,
+        1
+      ],
+      "per_fold": [
+        {
+          "fold": 0,
+          "best_val_reward": 11.323524520705714,
+          "best_val_episode": 2300,
+          "trunc_rate": 0.6875
+        },
+        {
+          "fold": 1,
+          "best_val_reward": 9.278754391144867,
+          "best_val_episode": 1600,
+          "trunc_rate": 1.0
+        }
+      ]
+    },
+    {
+      "w_lesion": 2.0,
+      "step_cost": 0.005,
+      "trunc_pen": 1.0,
+      "token": "m3_reward_wl2_sc0.005_pt1",
+      "mean_val_reward": 9.906357165329855,
+      "mean_trunc_rate": 0.9393382352941176,
+      "folds": [
+        0,
+        1
+      ],
+      "per_fold": [
+        {
+          "fold": 0,
+          "best_val_reward": 12.474102903355675,
+          "best_val_episode": 2500,
+          "trunc_rate": 0.9375
+        },
+        {
+          "fold": 1,
+          "best_val_reward": 7.338611427304034,
+          "best_val_episode": 2900,
+          "trunc_rate": 0.9411764705882353
+        }
+      ]
+    },
+    {
+      "w_lesion": 2.0,
+      "step_cost": 0.005,
+      "trunc_pen": 2.0,
+      "token": "m3_reward_wl2_sc0.005_pt2",
+      "mean_val_reward": 8.521873834827659,
+      "mean_trunc_rate": 1.0,
+      "folds": [
+        0,
+        1
+      ],
+      "per_fold": [
+        {
+          "fold": 0,
+          "best_val_reward": 15.688523400389872,
+          "best_val_episode": 1200,
+          "trunc_rate": 1.0
+        },
+        {
+          "fold": 1,
+          "best_val_reward": 1.3552242692654446,
+          "best_val_episode": 600,
+          "trunc_rate": 1.0
+        }
+      ]
+    },
+    {
+      "w_lesion": 5.0,
+      "step_cost": 0.005,
+      "trunc_pen": 1.0,
+      "token": "m3_reward_wl5_sc0.005_pt1",
+      "mean_val_reward": 6.2575237720097245,
+      "mean_trunc_rate": 0.84375,
+      "folds": [
+        0,
+        1
+      ],
+      "per_fold": [
+        {
+          "fold": 0,
+          "best_val_reward": 8.016553453549896,
+          "best_val_episode": 2300,
+          "trunc_rate": 0.6875
+        },
+        {
+          "fold": 1,
+          "best_val_reward": 4.498494090469554,
+          "best_val_episode": 700,
+          "trunc_rate": 1.0
+        }
+      ]
+    }
+  ],
+  "selected_utc": "2026-10-27T14:47:36.600446+00:00"
+}

@@ -1,0 +1,155 @@
+{
+  "runs": {
+    "m4_kappa_k0.1__seed0__fold0__screen": {
+      "config": "m4_kappa_k0.1",
+      "phase": "screen",
+      "seed": 0,
+      "fold": 0,
+      "status": "completed",
+      "episodes_completed": 3000,
+      "wall_time_sec": 909.3698559999466,
+      "best_val": {
+        "episode": 3000,
+        "mean_reward": 11.737926706207585,
+        "trunc_rate": 0.4375,
+        "premature_stop_rate": 0.0
+      },
+      "failure_class": null,
+      "failure_reason": null
+    },
+    "m4_kappa_k0.1__seed0__fold1__screen": {
+      "config": "m4_kappa_k0.1",
+      "phase": "screen",
+      "seed": 0,
+      "fold": 1,
+      "status": "completed",
+      "episodes_completed": 3000,
+      "wall_time_sec": 1027.7914155998733,
+      "best_val": {
+        "episode": 1800,
+        "mean_reward": 8.456770059506088,
+        "trunc_rate": 1.0,
+        "premature_stop_rate": 0.0
+      },
+      "failure_class": null,
+      "failure_reason": null
+    },
+    "m4_kappa_k0.3__seed0__fold0__screen": {
+      "config": "m4_kappa_k0.3",
+      "phase": "screen",
+      "seed": 0,
+      "fold": 0,
+      "status": "completed",
+      "episodes_completed": 3000,
+      "wall_time_sec": 896.9601610999089,
+      "best_val": {
+        "episode": 200,
+        "mean_reward": 4.8269903322327306,
+        "trunc_rate": 1.0,
+        "premature_stop_rate": 0.0
+      },
+      "failure_class": null,
+      "failure_reason": null
+    },
+    "m4_kappa_k0.3__seed0__fold1__screen": {
+      "config": "m4_kappa_k0.3",
+      "phase": "screen",
+      "seed": 0,
+      "fold": 1,
+      "status": "completed",
+      "episodes_completed": 3000,
+      "wall_time_sec": 1014.5261683000717,
+      "best_val": {
+        "episode": 2200,
+        "mean_reward": -0.5886757059099862,
+        "trunc_rate": 1.0,
+        "premature_stop_rate": 0.0
+      },
+      "failure_class": null,
+      "failure_reason": null
+    },
+    "m4_kappa_k1__seed0__fold0__screen": {
+      "config": "m4_kappa_k1",
+      "phase": "screen",
+      "seed": 0,
+      "fold": 0,
+      "status": "completed",
+      "episodes_completed": 3000,
+      "wall_time_sec": 842.903355000075,
+      "best_val": {
+        "episode": 3000,
+        "mean_reward": -7.478541929437126,
+        "trunc_rate": 0.375,
+        "premature_stop_rate": 0.375
+      },
+      "failure_class": null,
+      "failure_reason": null
+    },
+    "m4_kappa_k1__seed0__fold1__screen": {
+      "config": "m4_kappa_k1",
+      "phase": "screen",
+      "seed": 0,
+      "fold": 1,
+      "status": "completed",
+      "episodes_completed": 3000,
+      "wall_time_sec": 990.0982673999388,
+      "best_val": {
+        "episode": 300,
+        "mean_reward": -10.337836377203887,
+        "trunc_rate": 1.0,
+        "premature_stop_rate": 0.0
+      },
+      "failure_class": null,
+      "failure_reason": null
+    }
+  },
+  "total_episodes": 18000,
+  "episode_budget": 93000,
+  "episode_cap": 120000,
+  "total_run_wall_sec": 5681.649223399814,
+  "per_config": {
+    "m4_kappa_k0.1": {
+      "n": 2,
+      "best_val_rewards": [
+        11.737926706207585,
+        8.456770059506088
+      ],
+      "trunc_rates": [
+        0.4375,
+        1.0
+      ],
+      "best_val_mean": 10.097348382856836,
+      "best_val_sd": 2.3201281150179414,
+      "trunc_rate_mean": 0.71875
+    },
+    "m4_kappa_k0.3": {
+      "n": 2,
+      "best_val_rewards": [
+        4.8269903322327306,
+        -0.5886757059099862
+      ],
+      "trunc_rates": [
+        1.0,
+        1.0
+      ],
+      "best_val_mean": 2.1191573131613723,
+      "best_val_sd": 3.829454180212399,
+      "trunc_rate_mean": 1.0
+    },
+    "m4_kappa_k1": {
+      "n": 2,
+      "best_val_rewards": [
+        -7.478541929437126,
+        -10.337836377203887
+      ],
+      "trunc_rates": [
+        0.375,
+        1.0
+      ],
+      "best_val_mean": -8.908189153320507,
+      "best_val_sd": 2.0218264934249213,
+      "trunc_rate_mean": 0.6875
+    }
+  },
+  "summarized_utc": "2026-10-29T01:22:48.594809+00:00"
+}

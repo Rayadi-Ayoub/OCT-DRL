@@ -1,0 +1,86 @@
+{
+  "run_id": "m4_kappa_k1__seed0__fold1__screen",
+  "config": "m4_kappa_k1",
+  "phase": "screen",
+  "seed": 0,
+  "fold": 1,
+  "episodes_planned": 3000,
+  "attempt": 1,
+  "status": "completed",
+  "started_utc": "2026-10-29T01:05:35.686738+00:00",
+  "config_path": "configs\\m4_kappa.json",
+  "config_sha256": "5babbdd53d1d7a7c7a1226b2a0d675f422d34a666f1e5d7c4ba0a1809909ee4e",
+  "resolved_config": {
+    "name": "m4_kappa_k1",
+    "description": "M4 STOP-economics arm (sealed pre-registration reports/V21_FINALIZATION_PREREGISTRATION.md): base = M2 (fractional actions + full masking + selection state) with the R12.1 reward correction kept (phi_terminal_zero=true; the PBRS lesion-shaping channel is untouched, Phi(terminal)=0 stays). Only the terminal acquisition-cost coefficient kappa (part of the TERMINAL OBJECTIVE, declared as such in pre-registration section 3) is varied: reward_grid kappa in {0.1, 0.3, 1.0} (R12 kappa=0.03 covered implicitly via M2/M3 evidence). P_trunc restored to the R12 value 2.0; w_lesion=5.0; step_cost=0.01; all other coefficients frozen at R12.1 defaults. No other degrees of freedom. reward_grid is a sweep hook: scripts/train_m4.py expands it into 3 concrete configs, one run per grid point per seed/fold.",
+    "env": {
+      "fractional": true,
+      "full_mask": true,
+      "state_sel": true,
+      "legacy_penalties": false,
+      "phi_terminal_zero": true,
+      "w_clinical": 1.0,
+      "w_lesion": 5.0,
+      "beta": 0.05,
+      "step_cost": 0.01,
+      "revisit_pen": 0.05,
+      "w_term_q": 1.0,
+      "kappa": 1.0,
+      "trunc_pen": 2.0,
+      "invalid_pen": 0.05,
+      "gamma": 0.99
+    },
+    "agent": {
+      "state_dim": 1059,
+      "gamma": 0.99,
+      "double": true,
+      "dueling": true,
+      "lr": 0.0001,
+      "batch": 64,
+      "buffer": 50000,
+      "target_sync": 500,
+      "eps_start": 1.0,
+      "eps_end": 0.05,
+      "eps_decay": 0.9995
+    },
+    "max_steps": 64,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "grid_point": {
+      "kappa": 1.0
+    }
+  },
+  "git_head": "a8431f9ce65075603a98950b40fc55bc22f20ccc",
+  "git_dirty": true,
+  "data_root": "C:\\Users\\you\\Desktop\\Drlkimi\\v21_research",
+  "data_root_note": "read-only v21_research tree (pre-registration section 9)",
+  "probe_path": "C:\\Users\\you\\Desktop\\Drlkimi\\v21_research\\data\\probes\\fold1\\classifier.pt",
+  "probe_md5": "00174c69cc52828acef81b2e6c509314",
+  "embeddings_dir": "C:\\Users\\you\\Desktop\\Drlkimi\\v21_research\\data\\embeddings_folds\\fold1",
+  "embeddings_count": 160,
+  "val_every": 100,
+  "val_protocol": "greedy masked rollouts over all held-out-fold volumes, fixed order, env.reset(seed=i, options={volume_idx: i}); selection = best mean validation reward, ties -> earlier episode",
+  "torch_threads": 2,
+  "torch_version": "2.14.1+cpu",
+  "python": "3.12.10",
+  "episodes_completed": 3000,
+  "finished_utc": "2026-10-29T01:22:05.759807+00:00",
+  "wall_time_sec": 990.0982673999388,
+  "final_epsilon": 0.05,
+  "n_updates": 155897,
+  "buffer_size": 50000,
+  "best_val": {
+    "episode": 300,
+    "mean_reward": -10.337836377203887,
+    "trunc_rate": 1.0,
+    "premature_stop_rate": 0.0
+  },
+  "checkpoints": {
+    "best": "ckpt_best.pt",
+    "last": "ckpt_last.pt"
+  },
+  "checkpoint_check": "both load; finite Q on a sample state"
+}

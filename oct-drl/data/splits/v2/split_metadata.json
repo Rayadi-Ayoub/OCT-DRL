@@ -1,0 +1,130 @@
+{
+  "master_seed": 20261024,
+  "created_by": "experiments/v2_patient_clean/make_patient_split.py",
+  "grouping": "patient_id = disease prefix + first two digits of case_id; unlabeled case_ids '<patient><eye>_unlabeled' collapse to their patient",
+  "stratification": "disease x labeled-status; greedy seeded deficit assignment per stratum",
+  "targets": {
+    "labeled_val_volumes": 18,
+    "labeled_test_volumes": 21,
+    "patient_ratio": "65/15/20 train/val/test"
+  },
+  "strata": {
+    "AMD|labeled=False": {
+      "unit": "patients",
+      "sub_seed": 202610240,
+      "patients": 30,
+      "volumes": 44,
+      "targets": {
+        "train": 23,
+        "val": 3,
+        "test": 4
+      },
+      "achieved_volumes": {
+        "train": 34,
+        "val": 5,
+        "test": 5
+      }
+    },
+    "AMD|labeled=True": {
+      "unit": "vols",
+      "sub_seed": 202610241,
+      "patients": 43,
+      "volumes": 62,
+      "targets": {
+        "train": 38,
+        "val": 11,
+        "test": 13
+      },
+      "achieved_volumes": {
+        "train": 38,
+        "val": 11,
+        "test": 13
+      }
+    },
+    "DME|labeled=False": {
+      "unit": "patients",
+      "sub_seed": 202610242,
+      "patients": 25,
+      "volumes": 44,
+      "targets": {
+        "train": 18,
+        "val": 3,
+        "test": 4
+      },
+      "achieved_volumes": {
+        "train": 31,
+        "val": 7,
+        "test": 6
+      }
+    },
+    "DME|labeled=True": {
+      "unit": "vols",
+      "sub_seed": 202610243,
+      "patients": 37,
+      "volumes": 42,
+      "targets": {
+        "train": 27,
+        "val": 7,
+        "test": 8
+      },
+      "achieved_volumes": {
+        "train": 27,
+        "val": 7,
+        "test": 8
+      }
+    }
+  },
+  "splits": {
+    "train": {
+      "patients": 85,
+      "volumes": 130,
+      "eyes": 130,
+      "disease_patients": {
+        "AMD": 45,
+        "DME": 40
+      },
+      "labeled_volumes": 65,
+      "unlabeled_volumes": 65
+    },
+    "val": {
+      "patients": 23,
+      "volumes": 30,
+      "eyes": 30,
+      "disease_patients": {
+        "AMD": 13,
+        "DME": 10
+      },
+      "labeled_volumes": 18,
+      "unlabeled_volumes": 12
+    },
+    "test": {
+      "patients": 27,
+      "volumes": 32,
+      "eyes": 32,
+      "disease_patients": {
+        "AMD": 15,
+        "DME": 12
+      },
+      "labeled_volumes": 21,
+      "unlabeled_volumes": 11
+    }
+  },
+  "provenance": {
+    "derived_from": "V1 rows regrouped by patient_id; no rows added, removed, or edited",
+    "v1_md5": {
+      "train": "10c7ed26ea34ebcf2d053a112f41bca6",
+      "val": "a851e8165f72d448fa0f6fc84223c733",
+      "test": "90f79a49bfdef7e6e319a3bce4a01044"
+    },
+    "v1_rows": {
+      "train": 124,
+      "val": 29,
+      "test": 39
+    }
+  },
+  "validation": {
+    "patient_overlap_pairwise": "empty (checked pre-write)",
+    "volume_overlap_pairwise": "empty (checked pre-write)",
+    "coverage": "every V1 volume exactly once across V2 splits"
+  }
+}

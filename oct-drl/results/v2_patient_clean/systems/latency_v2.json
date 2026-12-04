@@ -1,0 +1,368 @@
+{
+  "label": "VALIDATION-ONLY (V2 patient-clean; test split sealed and never read)",
+  "section": "v2_patient_clean/systems/latency",
+  "hardware_info": {
+    "cpu_model": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "cpu_cores_physical": 8,
+    "cpu_cores_logical": 16,
+    "ram_total_gb": 63.12,
+    "gpu_model": null,
+    "gpu_vram_gb": null,
+    "cuda_available": false,
+    "os": "Windows 2022Server (10.0.20348)",
+    "python_version": "3.12.10",
+    "torch_version": "2.14.1+cpu",
+    "torch_threads": 8,
+    "measurement_device": "cpu"
+  },
+  "protocol": {
+    "warmup_runs": 10,
+    "measured_runs": 30,
+    "n_volumes": 18,
+    "cohort": [
+      "AMD0101",
+      "AMD0301",
+      "AMD0401",
+      "AMD1101",
+      "AMD1601",
+      "AMD2201",
+      "AMD3001",
+      "AMD3002",
+      "AMD3401",
+      "AMD3901",
+      "AMD4001",
+      "DME0401",
+      "DME0801",
+      "DME1201",
+      "DME1301",
+      "DME1601",
+      "DME1801",
+      "DME2401"
+    ],
+    "device": "cpu",
+    "deviation_from_phase6": "30 measured runs per (method, volume) instead of Phase-6's 50 (tasking permits; stated here)"
+  },
+  "seeds": {
+    "drl_reset_seed": 4502,
+    "drl_start_pos": "N // 2 (== controlled middle stratum R2, start_fraction 0.50, seed 4502); the greedy masked trajectory is deterministic under this fixed (seed, start_pos)",
+    "k_matching": "K per volume = ceil(mean n_selected over the frozen R12 ep5000 restart traces of that volume, POOLED over the three equal seeds); fallback K=1"
+  },
+  "frozen_artifacts": {
+    "classifier_path": "checkpoints/v2/classifier.pt",
+    "classifier_md5": "9fd5392341f14204cb4a7b10e7047af9",
+    "agents": {
+      "R12_seed0": {
+        "checkpoint_path": "runs\\v2_patient_clean\\R12_lesion5_ptrunc2_gamma099\\seed0\\checkpoints\\agent_final.pt",
+        "checkpoint_sha256": "38af8d8affa390d5883dd8a9d70ee2fc2f7dbd4078320219f65d2447f1d7d10d",
+        "training_seed": 0,
+        "episodes": 5000,
+        "classifier_md5": "9fd5392341f14204cb4a7b10e7047af9"
+      },
+      "R12_seed1": {
+        "checkpoint_path": "runs\\v2_patient_clean\\R12_lesion5_ptrunc2_gamma099\\seed1\\checkpoints\\agent_final.pt",
+        "checkpoint_sha256": "c6253eb3a7c6f51115c241ccfb7789107bbfdb3eef6ded095c66a2608328d85e",
+        "training_seed": 1,
+        "episodes": 5000,
+        "classifier_md5": "9fd5392341f14204cb4a7b10e7047af9"
+      },
+      "R12_seed2": {
+        "checkpoint_path": "runs\\v2_patient_clean\\R12_lesion5_ptrunc2_gamma099\\seed2\\checkpoints\\agent_final.pt",
+        "checkpoint_sha256": "e49c187b5c4aa60113f45ab212e3079559c10872aa8c368723263483c53b1a56",
+        "training_seed": 2,
+        "episodes": 5000,
+        "classifier_md5": "9fd5392341f14204cb4a7b10e7047af9"
+      }
+    },
+    "env_kwargs": {
+      "max_steps": 64,
+      "gamma": 0.99,
+      "w_clinical": 1.0,
+      "w_lesion": 5.0,
+      "beta": 0.05,
+      "step_cost": 0.01,
+      "revisit_pen": 0.05,
+      "w_term_q": 1.0,
+      "kappa": 0.03,
+      "trunc_pen": 2.0,
+      "invalid_pen": 0.05
+    }
+  },
+  "k_per_volume": {
+    "AMD0101": 3,
+    "AMD0301": 5,
+    "AMD0401": 4,
+    "AMD1101": 6,
+    "AMD1601": 6,
+    "AMD2201": 4,
+    "AMD3001": 2,
+    "AMD3002": 4,
+    "AMD3401": 4,
+    "AMD3901": 6,
+    "AMD4001": 4,
+    "DME0401": 5,
+    "DME0801": 4,
+    "DME1201": 4,
+    "DME1301": 3,
+    "DME1601": 5,
+    "DME1801": 3,
+    "DME2401": 3
+  },
+  "methods": {
+    "full_volume": {
+      "per_volume_mean_total_latency": {
+        "n": 18,
+        "mean_ms": 1.2451927807113088,
+        "median_ms": 0.9807066681484381,
+        "std_ms": 0.9854771424041582,
+        "min_ms": 0.9402133136366805,
+        "max_ms": 5.1702699934442835,
+        "p95_ms": 1.9692181512558158
+      },
+      "all_runs_total_latency": {
+        "n": 540,
+        "mean_ms": 1.2451927807113086,
+        "median_ms": 0.9743500268086791,
+        "std_ms": 5.4150692341917,
+        "min_ms": 0.798200024291873,
+        "max_ms": 126.6170998569578,
+        "p95_ms": 1.136610028333962
+      },
+      "all_runs_navigation_latency": null,
+      "all_runs_classifier_latency": {
+        "n": 540,
+        "mean_ms": 0.46473444198016767,
+        "median_ms": 0.4360999446362257,
+        "std_ms": 0.31247685698944755,
+        "min_ms": 0.34449994564056396,
+        "max_ms": 6.459200056269765,
+        "p95_ms": 0.5032048793509603
+      },
+      "all_runs_embedding_latency": {
+        "n": 540,
+        "mean_ms": 0.7742135143079968,
+        "median_ms": 0.5295999580994248,
+        "std_ms": 5.397388977409954,
+        "min_ms": 0.44039986096322536,
+        "max_ms": 125.95280003733933,
+        "p95_ms": 0.6329198135063052
+      },
+      "derived": {
+        "LatencyPerVolume_ms": 1.2451927807113086,
+        "LatencyPerDecision_ms": null,
+        "LatencyPerVisitedScan_ms": 0.0024320171498267745,
+        "ThroughputVolumesPerSecond": 803.0884980145454
+      }
+    },
+    "central_k": {
+      "per_volume_mean_total_latency": {
+        "n": 18,
+        "mean_ms": 0.6981074089977752,
+        "median_ms": 0.6438433231475453,
+        "std_ms": 0.11308782802019739,
+        "min_ms": 0.5204666483526429,
+        "max_ms": 0.9675300059219202,
+        "p95_ms": 0.8403501970072585
+      },
+      "all_runs_total_latency": {
+        "n": 540,
+        "mean_ms": 0.6981074089977752,
+        "median_ms": 0.6331499898806214,
+        "std_ms": 0.13252205298099481,
+        "min_ms": 0.5089000333100557,
+        "max_ms": 1.2702001258730888,
+        "p95_ms": 0.9752749814651905
+      },
+      "all_runs_navigation_latency": null,
+      "all_runs_classifier_latency": {
+        "n": 540,
+        "mean_ms": 0.14835573103347863,
+        "median_ms": 0.13619998935610056,
+        "std_ms": 0.03030023673466679,
+        "min_ms": 0.10959990322589874,
+        "max_ms": 0.3986000083386898,
+        "p95_ms": 0.20670006051659584
+      },
+      "all_runs_embedding_latency": {
+        "n": 540,
+        "mean_ms": 0.5419609257606445,
+        "median_ms": 0.48934994265437126,
+        "std_ms": 0.10618771007390788,
+        "min_ms": 0.3921000752598047,
+        "max_ms": 1.0327000636607409,
+        "p95_ms": 0.7639348856173453
+      },
+      "derived": {
+        "LatencyPerVolume_ms": 0.6981074089977752,
+        "LatencyPerDecision_ms": null,
+        "LatencyPerVisitedScan_ms": 0.18238872825742966,
+        "ThroughputVolumesPerSecond": 1432.44433035832
+      }
+    },
+    "drl_R12_seed0": {
+      "per_volume_mean_total_latency": {
+        "n": 18,
+        "mean_ms": 35.04034295824736,
+        "median_ms": 34.83920834648113,
+        "std_ms": 3.107810478295616,
+        "min_ms": 27.93344329111278,
+        "max_ms": 40.15326333077004,
+        "p95_ms": 39.9681645030311
+      },
+      "all_runs_total_latency": {
+        "n": 540,
+        "mean_ms": 35.04034295824736,
+        "median_ms": 34.22270005103201,
+        "std_ms": 8.1044151651205,
+        "min_ms": 19.542499911040068,
+        "max_ms": 53.84320020675659,
+        "p95_ms": 48.297085089143366
+      },
+      "all_runs_navigation_latency": {
+        "n": 540,
+        "mean_ms": 30.71629981363744,
+        "median_ms": 29.40250001847744,
+        "std_ms": 7.508015118447749,
+        "min_ms": 16.135700047016144,
+        "max_ms": 49.1285000462085,
+        "p95_ms": 43.221404997166246
+      },
+      "all_runs_classifier_latency": {
+        "n": 480,
+        "mean_ms": 0.17194728910302123,
+        "median_ms": 0.16390008386224508,
+        "std_ms": 0.06086801045853741,
+        "min_ms": 0.10999990627169609,
+        "max_ms": 0.9628999978303909,
+        "p95_ms": 0.256230088416487
+      },
+      "all_runs_embedding_latency": {
+        "n": 540,
+        "mean_ms": 4.166435556382769,
+        "median_ms": 3.9933500811457634,
+        "std_ms": 0.937656457328314,
+        "min_ms": 2.9066000133752823,
+        "max_ms": 9.377700043842196,
+        "p95_ms": 5.83874499425292
+      },
+      "derived": {
+        "LatencyPerVolume_ms": 35.04034295824735,
+        "LatencyPerDecision_ms": 0.5012019398472667,
+        "LatencyPerVisitedScan_ms": 2.453955818586568,
+        "ThroughputVolumesPerSecond": 28.5385334610326
+      }
+    },
+    "drl_R12_seed1": {
+      "per_volume_mean_total_latency": {
+        "n": 18,
+        "mean_ms": 33.202145187425664,
+        "median_ms": 33.486230015599475,
+        "std_ms": 3.6708714760458903,
+        "min_ms": 24.472426654150087,
+        "max_ms": 38.489313361545406,
+        "p95_ms": 37.0331528398674
+      },
+      "all_runs_total_latency": {
+        "n": 540,
+        "mean_ms": 33.20214518742567,
+        "median_ms": 32.14254986960441,
+        "std_ms": 7.75792656704169,
+        "min_ms": 18.160099862143397,
+        "max_ms": 52.6159000582993,
+        "p95_ms": 46.93182983901352
+      },
+      "all_runs_navigation_latency": {
+        "n": 540,
+        "mean_ms": 28.950702776718472,
+        "median_ms": 27.917300001718104,
+        "std_ms": 7.226366061619861,
+        "min_ms": 14.776400057598948,
+        "max_ms": 46.53999977745116,
+        "p95_ms": 41.73312485218048
+      },
+      "all_runs_classifier_latency": {
+        "n": 540,
+        "mean_ms": 0.16836685352717284,
+        "median_ms": 0.16099994536489248,
+        "std_ms": 0.05222637098070604,
+        "min_ms": 0.11109979823231697,
+        "max_ms": 0.6086998619139194,
+        "p95_ms": 0.24858514079824082
+      },
+      "all_runs_embedding_latency": {
+        "n": 540,
+        "mean_ms": 4.078280006932026,
+        "median_ms": 3.9463500725105405,
+        "std_ms": 0.8361848121757401,
+        "min_ms": 2.7991998940706253,
+        "max_ms": 6.720200181007385,
+        "p95_ms": 5.6688699638471
+      },
+      "derived": {
+        "LatencyPerVolume_ms": 33.202145187425664,
+        "LatencyPerDecision_ms": 0.49844700837514744,
+        "LatencyPerVisitedScan_ms": 6.5681124751501,
+        "ThroughputVolumesPerSecond": 30.11853584625371
+      }
+    },
+    "drl_R12_seed2": {
+      "per_volume_mean_total_latency": {
+        "n": 18,
+        "mean_ms": 31.744980188604032,
+        "median_ms": 31.235428332972027,
+        "std_ms": 4.89427002473094,
+        "min_ms": 24.34541337036838,
+        "max_ms": 46.18783999079218,
+        "p95_ms": 37.64073866031442
+      },
+      "all_runs_total_latency": {
+        "n": 540,
+        "mean_ms": 31.744980188604032,
+        "median_ms": 29.87229998689145,
+        "std_ms": 9.237432467150755,
+        "min_ms": 17.093800008296967,
+        "max_ms": 135.81179990433156,
+        "p95_ms": 46.550534816924475
+      },
+      "all_runs_navigation_latency": {
+        "n": 540,
+        "mean_ms": 27.47463851572118,
+        "median_ms": 25.788549915887415,
+        "std_ms": 8.6451961729829,
+        "min_ms": 13.988099992275238,
+        "max_ms": 131.00160006433725,
+        "p95_ms": 41.124559927266084
+      },
+      "all_runs_classifier_latency": {
+        "n": 540,
+        "mean_ms": 0.16733240336179733,
+        "median_ms": 0.1550000160932541,
+        "std_ms": 0.06133501479262812,
+        "min_ms": 0.11040014214813709,
+        "max_ms": 0.9921998716890812,
+        "p95_ms": 0.25556996697559947
+      },
+      "all_runs_embedding_latency": {
+        "n": 540,
+        "mean_ms": 4.098346478012563,
+        "median_ms": 3.8554499624297023,
+        "std_ms": 1.3382111750814414,
+        "min_ms": 2.781599760055542,
+        "max_ms": 27.71429973654449,
+        "p95_ms": 5.693089810665697
+      },
+      "derived": {
+        "LatencyPerVolume_ms": 31.744980188604032,
+        "LatencyPerDecision_ms": 0.5077113215711353,
+        "LatencyPerVisitedScan_ms": 3.052415625594288,
+        "ThroughputVolumesPerSecond": 31.5010434424207
+      }
+    }
+  },
+  "notes": [
+    "Components: A embedding load (pure torch.load); B env init+reset (includes the env-internal embedding reload); C navigation (agent forwards + env.step, incl. the frozen probe evaluations the env performs on SELECT/STOP/truncation \u2014 the deployed inference path); D terminal classifier on the pooled selected embeddings; E = A+B+C+D outer timer. The CSV embedding_latency_ms carries A+B combined for DRL runs.",
+    "CSV component columns are '' where not applicable \u2014 never 0.",
+    "A DRL episode truncating with zero selections contributes no fresh D-component timing (the forced zero-pool classification is part of C); affected runs: 60.",
+    "full_volume and central_k are recomputed on data/embeddings_v2 with the V2 probe \u2014 not reused from Phase-6."
+  ],
+  "deferred_to_post_unseal": "test-cohort latency belongs to the post-unseal final evaluation"
+}

@@ -1,0 +1,180 @@
+{
+  "seed": 42,
+  "n_reps_random1": 1000,
+  "classifier_md5": "76b468f6c7690f2669bb39de64f77fcd",
+  "cohort": {
+    "total_volumes": 104,
+    "amd": 62,
+    "dme": 42,
+    "by_split": {
+      "train": 65,
+      "test": 21,
+      "val": 18
+    },
+    "total_slices": 52879,
+    "variable_depth_volumes": [
+      "DME0101",
+      "DME1501"
+    ]
+  },
+  "slice_accuracy_by_split": {
+    "test": 0.7294456845238095,
+    "train": 0.7047795569870257,
+    "val": 0.5824652777777778
+  },
+  "volume_macro_frac_correct": {
+    "test": {
+      "mean": 0.7294456845238095,
+      "median": 0.818359375,
+      "std": 0.307562692995323,
+      "iqr": [
+        0.45703125,
+        1.0
+      ],
+      "min": 0.115234375,
+      "max": 1.0
+    },
+    "train": {
+      "mean": 0.7076217376373627,
+      "median": 0.73046875,
+      "std": 0.2850959379916625,
+      "iqr": [
+        0.46484375,
+        0.984375
+      ],
+      "min": 0.119140625,
+      "max": 1.0
+    },
+    "val": {
+      "mean": 0.5824652777777778,
+      "median": 0.5908203125,
+      "std": 0.34808750023085855,
+      "iqr": [
+        0.25390625,
+        0.97509765625
+      ],
+      "min": 0.119140625,
+      "max": 1.0
+    }
+  },
+  "random1": [
+    {
+      "split": "test",
+      "n_reps": 1000,
+      "seed": 42,
+      "mean_acc": 0.7312857142857142,
+      "std_acc": 0.06919608013225123,
+      "p2_5": 0.6190476190476191,
+      "p97_5": 0.8571428571428571
+    },
+    {
+      "split": "train",
+      "n_reps": 1000,
+      "seed": 42,
+      "mean_acc": 0.7061076923076923,
+      "std_acc": 0.043921368685628806,
+      "p2_5": 0.6153846153846154,
+      "p97_5": 0.7846153846153846
+    },
+    {
+      "split": "val",
+      "n_reps": 1000,
+      "seed": 42,
+      "mean_acc": 0.5828888888888888,
+      "std_acc": 0.08428962415826008,
+      "p2_5": 0.4444444444444444,
+      "p97_5": 0.7222222222222222
+    }
+  ],
+  "central1": [
+    {
+      "split": "test",
+      "n_volumes": 21,
+      "central1_acc": 1.0
+    },
+    {
+      "split": "train",
+      "n_volumes": 65,
+      "central1_acc": 0.9384615384615385
+    },
+    {
+      "split": "val",
+      "n_volumes": 18,
+      "central1_acc": 0.9444444444444444
+    }
+  ],
+  "oracle1_posthoc": [
+    {
+      "split": "test",
+      "n_volumes": 21,
+      "oracle1_acc": 1.0,
+      "mean_best_slice_prob": 0.9999831914901733
+    },
+    {
+      "split": "train",
+      "n_volumes": 65,
+      "oracle1_acc": 1.0,
+      "mean_best_slice_prob": 0.9950972199440002
+    },
+    {
+      "split": "val",
+      "n_volumes": 18,
+      "oracle1_acc": 1.0,
+      "mean_best_slice_prob": 0.9991772174835205
+    }
+  ],
+  "lesion_strata": [
+    {
+      "disease": "AMD",
+      "lesion_positive": false,
+      "n_slices": 22490,
+      "accuracy": 0.3265006669630947,
+      "mean_true_class_prob": 0.4868597388267517,
+      "median_true_class_prob": 0.47283756732940674
+    },
+    {
+      "disease": "AMD",
+      "lesion_positive": true,
+      "n_slices": 9254,
+      "accuracy": 0.9077155824508321,
+      "mean_true_class_prob": 0.8945038914680481,
+      "median_true_class_prob": 0.9999181032180786
+    },
+    {
+      "disease": "DME",
+      "lesion_positive": false,
+      "n_slices": 13874,
+      "accuracy": 0.9687184661957619,
+      "mean_true_class_prob": 0.7171640992164612,
+      "median_true_class_prob": 0.6936938166618347
+    },
+    {
+      "disease": "DME",
+      "lesion_positive": true,
+      "n_slices": 7261,
+      "accuracy": 0.994766561079741,
+      "mean_true_class_prob": 0.946073591709137,
+      "median_true_class_prob": 0.9975456595420837
+    }
+  ],
+  "spearman_burden_confidence": [
+    {
+      "group": "AMD",
+      "spearman_rho": 0.6849221807366817,
+      "p_value": 0.0,
+      "n_slices": 31744
+    },
+    {
+      "group": "DME",
+      "spearman_rho": 0.7043715586402112,
+      "p_value": 0.0,
+      "n_slices": 21135
+    },
+    {
+      "group": "ALL",
+      "spearman_rho": 0.6890993928410709,
+      "p_value": 0.0,
+      "n_slices": 52879
+    }
+  ]
+}
